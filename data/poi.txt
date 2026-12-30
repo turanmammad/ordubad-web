@@ -1,0 +1,320 @@
+Culfa stansiyası|r|-34701|-5453
+Şahtaxtı stansiyası|r|-80960|-49781
+Nehrəm stansiyası|r|-49024|-15849
+Ordubad stansiyası|r|-1795|3455
+Aşağı Əza stansiyası|r|-15278|-431
+Dərəşam stansiyası|r|-44014|-7586
+Başbaşı stansiyası|r|-65085|-34105
+Qıvraq stansiyası|r|-85538|-55026
+Qarğalıq stansiyası|r|-74729|-39875
+Şərur stansiyası|r|-90266|-71244
+Daşarx stansiyası|r|-86914|-65176
+Dəstə stansiyası|r|-9115|3529
+Yaycı stansiyası|r|-24284|-2808
+Salamməlik stansiyası|r|4464|3467
+Sədərək stansiyası|r|-98436|-79757
+Naxçıvan stansiyası|r|-53733|-31128
+Mebel zavodu|o|-53780|-32335
+Uşaq xəstəxanası|h|-53157|-34747
+Doğum mərkəzi|h|-53277|-34763
+Təcili yardım|h|-52926|-34965
+Olimpiya İdman Kompleksi|s|-52923|-34655
+Respublika Xəstəxanası|h|-52970|-34837
+Üzgüçülük mərkəzi|s|-52838|-34786
+Poliklinika|h|-52938|-34757
+İdman məktəbi|s|-52971|-34221
+Heydər Əliyev Muzeyi|m|-53437|-34076
+Mərkəzi Poçt|o|-53461|-33778
+Diaqnostika Mərkəzi|h|-52198|-34209
+5 nömrəli məktəb|e|-52841|-34104
+Uşaq və Gənclik Mərkəzi|m|-52980|-34303
+Hüseyn Cavid məqbərəsi|m|-52945|-33999
+Çay Evi|c|-53234|-33459
+Xarici İşlər Nazirliyi|g|-53191|-33348
+Naxçıvan Marketi|b|-53142|-33427
+Tədris Mərkəzi|e|-53086|-33367
+Mebel mağazası|b|-53005|-33375
+Park AVM|b|-53440|-33351
+Köhnə Bazar|b|-53546|-33283
+4 nömrəli məktəb|e|-53624|-33412
+Bazar Gölü kafesi|c|-53506|-33219
+Kitab Evi|m|-53320|-33283
+Səadət Evi|o|-53471|-33431
+Gənclik Mərkəzi|m|-53288|-33077
+Avtovağzal|r|-53781|-34445
+NDU Kitabxanası|e|-53632|-34968
+Bazar Kafesi|c|-53612|-33322
+Mədəniyyət Sarayı|m|-53327|-32690
+Tarix Muzeyi|m|-52924|-33643
+Dövlət Milli Dram Teatrı|m|-53171|-34086
+Cahan Ticarət Mərkəzi|b|-51863|-33062
+Elit 57|b|-51893|-32677
+Əlincə Avtoservis|o|-51889|-31856
+Sürücülük məktəbi|e|-52056|-31789
+Cahan AVM|b|-51428|-31746
+Came məscidi|w|-53371|-33249
+Avtoservis|o|-52626|-32140
+Kapital Bank|k|-53259|-33212
+Rabitəbank|k|-53283|-33452
+Ticarət Mərkəzi|b|-53526|-33348
+Arxiv İdarəsi|g|-53211|-33122
+Maliyyə Nazirliyi|g|-52585|-32471
+Müəllimlər İnstitutu|e|-53216|-32720
+Qızlar Liseyi|e|-52835|-32463
+İqtisadiyyat Nazirliyi|g|-53152|-32854
+Şəfa Tibb Mərkəzi|h|-52974|-32505
+Babək Poçt Şöbəsi|o|-50276|-27372
+Qaraçuq Poçtu|o|-54373|-31531
+Qaraxanbəyli Poçtu|o|-54250|-31097
+Qrand Naxçıvan Oteli|l|-52615|-32323
+Toğrul Oteli|l|-51962|-31584
+Peşə Liseyi|e|-53857|-32674
+Ukrayna Oteli|l|-52002|-32219
+Məktəb|e|-53366|-32220
+Babək Təhsil Şöbəsi|e|-50446|-27720
+Babək İcra Hakimiyyəti|g|-50462|-27642
+Yanacaq|o|-51595|-31873
+Metallurgiya zavodu|o|-53847|-32223
+Gəmiqaya MMC|o|-52729|-32287
+Məktəb|e|-49886|-27651
+Məktəb|e|-53615|-31696
+Babək Mərkəzi Xəstəxanası|h|-50399|-27498
+Məscid|w|-50145|-27883
+Qala Restoranı|c|-53036|-31801
+Təcili Yardım|h|-52005|-28817
+Ukrayna Restoranı|c|-51788|-32068
+Çörək sexi|b|-53542|-31094
+İmamzadə məscidi|w|-52855|-32246
+Köhnə Qala|m|-52851|-31851
+Araz Otel|l|-34465|-5232
+Sədərək kənd tam orta məktəbi|e|-98799|-88749
+Sədərək kənd xəstəxanası|h|-98794|-88514
+Cağ Kabab|c|-53452|-33389
+Karaca Home|b|-53217|-33059
+Hamam|o|-53286|-31731
+Ehtiyat hissələri|b|-53331|-31788
+Kafe|c|-34265|-5119
+Ədəbiyyat Muzeyi|m|-53522|-33914
+Hədiyyəlik|b|-52738|-33726
+Mədəniyyət Nazirliyi|g|-53245|-32786
+Kazım Ziya adına Ordubad Xalq Teatrı|m|-264|185
+Ədliyyə Nazirliyi|g|-53500|-33496
+Dövlət İmtahan Mərkəzi|g|-53517|-33771
+11 nömrəli uşaq bağçası|e|-53202|-31765
+Televiziya və Radio Komitəsi|g|-52981|-33628
+Duzdağ Fizioterapiya Mərkəzi|h|-60921|-41929
+Duzdağ Hotel|l|-59646|-40725
+Azercell|b|-562|531
+Azercell|b|-89836|-71836
+Azercell|b|-52921|-33338
+Azercell|b|-53350|-31663
+Araz Supermarket|b|-53339|-33900
+Araz Supermarket|b|-90367|-71704
+Araz Supermarket|b|-52221|-32034
+Araz Supermarket|b|-31340|-27360
+Batabat restoranı|c|-21142|-68826
+Milli Yeməklər|c|-53251|-32283
+Yeni Poçt|o|-51414|-31859
+ASAN Xidmət|g|-53610|-34716
+Qonaq evi|l|-53899|-34326
+Hostel|l|-53105|-32850
+Kapital Bank|k|-53597|-34703
+Kapital Bank|k|-89915|-71954
+Kapital Bank|k|-50070|-27719
+Kapital Bank|k|-33755|-5319
+Kapital Bank|k|-39410|-55138
+Kapital Bank|k|-101676|-90514
+Kapital Bank|k|-82251|-50421
+Kapital Bank|k|-53097|-33803
+Meyvə bağçası|b|-53390|-33763
+Trend Mobile|b|-53271|-33287
+Akademiya|e|-52589|-33145
+Avtoservis|o|-89347|-74890
+Aptek|h|-10044|2550
+Dəstə poçt bölməsi|o|-9980|2160
+Dadaş restoranı|c|-9722|1257
+14 nömrəli məktəb|e|-51719|-32295
+3 nömrəli məktəb|e|-52766|-33794
+Dövlət Texniki Kolleci|e|-53294|-33639
+Əliabad musiqi məktəbi|e|-54780|-36056
+Kamil Əliyev adına Xalça Muzeyi|m|-53334|-32704
+Motel|l|-49870|-31203
+Naxçıvan Universiteti|e|-53481|-31324
+Naxçıvan Dövlət Universiteti|e|-53736|-35265
+Heydər Əliyev adına Orta Məktəb|e|-53296|-31512
+Əvəz Sadıq adına Vənənd orta məktəbi|e|-8791|-3537
+Xan Çinar|c|-8663|-3480
+Dəmirçi Poçt Şöbəsi|o|-93552|-78031
+Köhnə Qala Restoranı|c|-52944|-32056
+Badaşqan Restoranı|c|-50489|-34451
+Kazım Qarabəkir məscidi|w|-51789|-33162
+Pirqəmiş məscidi|w|-52873|-32907
+İran məscidi|w|-53683|-33596
+Şəhər İcra Hakimiyyəti|g|-53279|-34344
+Muxtar Respublika Stadionu|s|-52858|-34520
+Sədərək kənd məscidi|w|-99002|-88857
+Yaz Market|b|-52387|-34847
+Xatirə Muzeyi|m|-53280|-32503
+Təbriz Oteli|l|-53232|-33509
+Dəstə kənd 1 nömrəli orta məktəbi|e|-9917|2087
+Dəstə kənd mərkəzi|g|-9957|2126
+Naxçıvan Beynəlxalq Hava Limanı|r|-49075|-31020
+Böyük Bağ|p|-53607|-33717
+Heydər Əliyev parkı|p|-52927|-34448
+İstirahət parkı|p|-53461|-33035
+Bayraq meydanı|p|-53835|-34742
+Əyləncə Adası Parkı|p|-51354|-31517
+Sədərək parkı|p|-101811|-90533
+Ordubad hamamı|m|-63|-208
+Sikkəxana|m|44|-83
+Məmməd Səid Ordubadinin ev-muzeyi|m|127|-123
+Qırxayaq bulağı|o|-64|154
+Sərşəhər meydanı|p|275|-384
+Bazar gölü|p|-53462|-33253
+Xədiceyi-Kübra türbəsi|m|-53201|-33248
+Cəlil Məmmədquluzadənin ev-muzeyi|m|-52956|-33090
+Pirqəmiş məscidi|w|-52906|-32914
+Zəfər parkı|p|-53295|-32996
+Heydər Əliyev parkı|p|-53385|-33060
+Açıq Səma Altında Muzey|m|-53473|-32977
+Əcəmi Naxçıvani parkı|p|-53364|-32896
+Xan bağı|p|-53510|-32849
+Aşağı Əylis meydanı|p|-3089|-2362
+İmam Zaman məscidi|w|-2760|-2243
+Ordubad Peşə Məktəbi|e|236|429
+Ordubad şəhər 1 nömrəli tam orta məktəb|e|254|554
+Ordubad şəhər 3 nömrəli tam orta məktəb|e|-512|691
+Kapital Bank, Ordubad filialı|k|-284|471
+Ordubad Rayon Məhkəməsi|g|-289|610
+Ordubad Musiqi Məktəbi|m|-244|86
+Ordubad Rayon Rabitə Evi|o|-271|184
+Ordubad Avtovağzalı|r|-334|197
+Məhəmməd Füzuli adına internat məktəbi|e|-461|1394
+Məhəmməd Tağı Sidqinin ev-muzeyi|m|86|-235
+Ordubad Rayon İcra Hakimiyyəti|g|-100|-57
+Ordubad Rayon Poçt Şöbəsi|o|-108|-347
+Dübəndi kafesi|c|-139|-266
+M. Ə. Rəsulzadə parkı|p|-112|-97
+EXPARGO kargo|o|-204|20
+Zapçast dükanı|b|-226|33
+Sizin Market|b|-193|1
+Uğur əczaxanası|h|-160|0
+Yusif Məmmədəliyev meydanı|p|-107|-250
+Azad kargo|o|-476|515
+Çinardibi çayxanası|c|-69|-181
+Emin Şadlıq Sarayı|c|-363|312
+Behrud kənd tam orta məktəbi|e|-13521|-18250
+Biləv su elektrik stansiyası|o|-17341|-11799
+Behrud kənd xidmət mərkəzi|b|-13588|-18621
+İkinci Biləv kənd məscidi|w|-14871|-18729
+Biləv gölü|p|-15877|-19238
+Şəhər bazarı: meyvə və quru meyvə|b|-566|620
+Ət satışı|b|-592|600
+Köhnə zavod|o|-595|467
+Mərkəzi Bazar|b|-574|552
+Bazar Market|b|-512|588
+Xan Store|b|-364|320
+Düz market|b|-588|781
+Baytarlıq Apteki|h|-615|603
+Aviakassa|o|-344|190
+Ordubad uşaq bağçası|e|-577|72
+Kompüter məktəbi|e|-965|868
+Aza körpüsü|m|-17427|-2312
+Karvan restoranı|c|-16991|-3074
+Biləv məktəbi və kənd mərkəzi|e|-15648|-18852
+Baş Dizə məktəbi və kənd mərkəzi|e|-17420|-8941
+Ordubad Rayon Mərkəzi Xəstəxanası|h|-800|-274
+Ordubad Şəhər Qız Liseyi|e|267|357
+Emrah Nağıyev adına Ordubad şəhər stadionu|s|182|564
+Ordubad Alban kilsəsi|o|334|531
+Şəhidlər xiyabanı|p|-480|619
+Ordubad Buzxanası|m|-341|374
+Melisa Ordubad restoranı|c|-560|528
+Hacı Məmmədəli məscidi|w|-96|41
+Gəmiqaya Holding|o|-257|1136
+Region Tədris Mərkəzi|e|-651|827
+Ambaras çinarı|p|-457|-189
+Tarix-Diyarşünaslıq Muzeyi (Qeysəriyyə)|m|-121|-184
+Samirin dükanı|b|108|-173
+STYLE MEN geyim mağazası|b|-351|288
+Sevin Luxury Restaurant|c|-1311|1293
+Ordubad Mənzərə ailəvi restoranı|c|-1283|933
+Kapital Bank bankomatı|k|-363|323
+Üçtürləngə məscidi|w|918|-673
+Akademik Rəhim Nurməmmədin evi|m|362|-405
+Qulu kafe|c|-280|-2028
+Kotam kənd orta məktəbi|e|2894|2178
+Gənzə məktəb həyəti|e|2016|-3497
+Gənzə market|b|2239|-3904
+Yuxarı məscid (Gənzə)|w|2166|-3883
+Vənənd kənd orta məktəbi|e|-8779|-3539
+Vənənd məscidi|w|-8644|-4128
+Meydan Market|b|-8643|-4160
+Səma aptek|h|-8706|-3435
+Dönər|c|-8719|-3378
+Başkənd market|b|-7941|-5768
+Dizə kənd marketi|b|-8616|-2688
+Su Səsi restoranı|c|-8632|-2745
+Xanağa kənd orta məktəbi|e|-8273|-917
+Dəstə kənd məktəbi|e|-9923|2092
+Dəstə market|b|-9911|2252
+Dəstə məscidi|w|-10029|2718
+İmam Əli meydanı|p|-10166|2890
+Təzə hamam|o|-9030|2710
+Əylis yanacaqdoldurma|o|-3692|270
+Yolüstü kafe|c|-3719|168
+Düylün kənd məktəbi|e|-12070|-5077
+Sabirkənd tam orta məktəbi|e|-17155|-4733
+OBA Market|b|-17081|-4127
+Elsun Market|b|-17187|-4541
+Karvan aptek|h|-16976|-3040
+Xalidə aptek|h|-17415|-3214
+Kələki kənd orta məktəbi|e|-3636|-10739
+Kələki market|b|-3531|-10394
+Bəhlul Market|b|-3409|-11495
+Gəmiqaya Tarix-Bədii Qoruğu Muzeyi|m|-5813|-28299
+Yaşam aptek|h|-53392|-34697
+Naxçıvan Mərkəzi Aptek|h|-53522|-34311
+Vitamin aptek|h|-53136|-33384
+Əli 65 aptek|h|-51688|-33863
+Omega aptek|h|-53000|-33528
+Elvin baytarlıq apteki|h|-51850|-33254
+Rus aptek|h|-53111|-34290
+Depo aptek|h|-50261|-33677
+Aptek 99|h|-53057|-34347
+5 nömrəli uşaq bağçası|e|-52414|-34085
+15 nömrəli uşaq bağçası|e|-54520|-35143
+Nərgiz uşaq bağçası|e|-53444|-34994
+4 nömrəli uşaq bağçası|e|-52399|-33920
+Uşaq bağçası|e|-51961|-35247
+Aza poçt|o|-17510|-2611
+Gilan türbəsi|m|-17255|-2586
+Kələntər gölü|p|-16621|-3015
+Biləv market|b|-14778|-18609
+Biləv kənd məscidi|w|-14907|-18538
+Biləv kafe|c|-14633|-18585
+Biləv kənd stadionu|s|-16731|-18415
+Bilal kəhrizi|m|22|673
+Heydər Əliyev adına tam orta məktəb|e|-53216|-31133
+Naxçıvan Musiqi Kolleci|e|-54261|-32356
+Duzdağ oteli|l|-53818|-34484
+Diaqnostika-Müalicə Mərkəzi|h|-52588|-34642
+Şahmat Məktəbi|s|-53015|-34592
+Naxçıvan Şəhər İcra Hakimiyyəti|g|-53281|-34310
+NDU, İncəsənət fakültəsi|e|-53701|-34900
+Hərbi Lisey|e|-53184|-34486
+Uşaq şəhərciyi|p|-52987|-34418
+AMEA Naxçıvan Bölməsi|e|-53635|-34076
+Gənclər və İdman Nazirliyi|g|-53572|-33868
+Tibb Kolleci|e|-53438|-33888
+Xalça Muzeyi|m|-53341|-33983
+Şəhidlər Xiyabanı|p|-53283|-32570
+Ali Məclis|g|-52530|-32319
+Grand Hotel|l|-52638|-32369
+Saat Meydanı|p|-52547|-32339
+CinemaPlus Naxçıvan|m|-52580|-32364
+Babək Rayon İcra Hakimiyyəti|g|-50220|-28302
+Babək Rayon Mədəniyyət İdarəsi|g|-49785|-27829
+Əbülfəz Elçibəyin ev-muzeyi|m|-3781|-10754
+Parağa kənd tam orta məktəbi|e|-11202|-18574
+Baba Yaqub piri|w|-8924|1632

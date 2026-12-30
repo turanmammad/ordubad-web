@@ -1,0 +1,9 @@
+import {chromium} from '/home/claude/ordubad/node_modules/playwright-core/index.mjs';import fs from 'fs';import http from 'http';import path from 'path';
+const root='/home/claude/ordubad';const mt={'.html':'text/html','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.txt':'text/plain'};
+const srv=http.createServer((q,r)=>{const f=path.join(root,q.url==='/'?'index.html':q.url.split('?')[0]);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':mt[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f))}).listen(+process.env.PORT||8123);
+const mob=process.argv[2]==='m';const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--no-sandbox']});
+const c=await b.newContext(mob?{viewport:{width:390,height:780},hasTouch:true,isMobile:true,deviceScaleFactor:1}:{viewport:{width:900,height:540}});const p=await c.newPage();
+p.on('console',m=>{if(['error','warning'].includes(m.type())&&!/GPU stall|fonts/.test(m.text()))console.log(m.type(),m.text().slice(0,900))});p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,900)));
+await p.route('https://cdn.jsdelivr.net/npm/three@0.180.0/**',r=>r.fulfill({path:root+'/node_modules/three/build/'+r.request().url().split('/').pop(),contentType:'text/javascript'}));await p.route('https://fonts.*/**',r=>r.abort());
+const t0=Date.now();await p.goto('http://localhost:'+(process.env.PORT||8123)+'/');await p.waitForFunction(()=>!document.querySelector('#go').hidden,null,{timeout:150000}).catch(e=>console.log('no start',e.message.slice(0,80)));console.log('load',Date.now()-t0);
+const steps=(await import(process.argv[3])).default;await steps(p,n=>p.screenshot({path:(process.env.OUT||'/home/claude/out/')+n+'.png',timeout:90000}));await b.close();srv.close();

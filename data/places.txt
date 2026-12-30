@@ -1,0 +1,275 @@
+Naxçıvan|3|-53415|-34320|city|81400
+Culfa|2|-34352|-5079|town|13500
+Yaycı|2|-25229|-4138|town|5857
+Dəstə|1|-10062|2756|village|696
+Sədərək|1|-98907|-89649|village|9306
+Aşağı Buzqov|1|-53724|-67534|village|
+Qıvraq|2|-78119|-54620|town|6200
+Şahbuz|2|-39502|-55030|town|4600
+Şərur|2|-89959|-71882|town|7400
+Qapıcıq|0|-1804|-27846|peak|3870
+Əlincə qalası|0|-28459|-31690|castle|
+Kömürlüdağ|0|-83466|-98308|peak|2066
+Babək|2|-50313|-27725|town|5800
+Səngər|0|-42287|-70504|peak|2916
+Cəlilkənd|1|-87707|-73755|village|
+Düdəngə|1|-88925|-73665|village|
+Zeyvə|1|-87821|-74657|village|
+Oğlanqala|1|-84369|-75411|village|
+Mahmudkənd|1|-86033|-74317|village|
+Heydər Əliyev muzeyi|0|-53437|-34076|museum|
+Tarix muzeyi|0|-52924|-33643|museum|
+Xan Sarayı|0|-53555|-32820|museum|
+Hacıniyyət|1|-52947|-30958|hamlet|
+Tumbul|1|-51854|-28815|hamlet|
+Cəhri|1|-52818|-48938|village|10600
+Gülşənabad|1|-54227|-51455|village|
+Payız|1|-55096|-55384|village|
+Gərməçataq|1|-51007|-64885|village|
+Sələsüz|1|-44974|-54112|village|
+Daylaqlı kəndi|1|-42173|-53974|village|
+Kiçik oba kəndi|1|-41278|-53641|village|
+Külüs|1|-31301|-50486|village|
+Şahbuzkənd|1|-38571|-52414|village|
+Keçili|1|-26229|-51734|village|
+Badamlı|1|-42718|-60172|village|
+Şada|1|-45724|-64149|village|
+Qızıl Qışlaq|1|-35968|-65035|village|
+Badamlı qəsəbəsi|1|-44102|-57658|village|
+Ayrınc|1|-37808|-58189|village|
+Güney Qışlaq|1|-38266|-67148|village|
+Kükü|1|-34680|-68021|village|
+Qarababa|1|-37411|-55742|village|
+Mahmudoba|1|-34366|-55819|village|
+Nursu|1|-30842|-54704|village|
+Türkeş|1|-47584|-56982|village|
+Kolanı|1|-29291|-60305|village|
+Aşağı Qışlaq|1|-27767|-61635|village|
+Yuxarı Qışlaq|1|-28389|-65116|village|
+Biçənək|1|-21898|-66338|village|
+Ağbulaq|1|-26036|-59889|village|
+Gömür|1|-23564|-61386|village|
+Xəlilli|1|-50591|-39024|village|
+Aşağı Uzunoba|1|-50345|-40948|village|
+Kültəpə|1|-49230|-40361|village|
+Şıxmahmud|1|-51675|-38028|village|
+Yuxarı Uzunoba|1|-50164|-42328|village|
+Məmmədrza Dizə|1|-47675|-43122|village|
+Şəkərabad|1|-50747|-31713|hamlet|
+Hacıvar|1|-50061|-33283|village|
+Badaşqan|1|-50336|-33889|village|
+Didivar|1|-51028|-44157|village|
+Nəzərabad|1|-51164|-44853|village|
+Məzrə|1|-48941|-44394|village|
+Xalxal|1|-48944|-47234|village|
+Vayxır|1|-48229|-49201|village|
+Sirab|1|-44707|-42668|village|
+Qahab|1|-44017|-38077|village|
+Zeynəddin|1|-48095|-37865|village|
+Kərimbəyli|1|-49278|-38394|village|
+Yarımca|1|-49801|-35702|village|
+Nəcəfli Dizə|1|-42229|-35844|village|
+Nəhəcir|1|-35431|-38569|village|
+Göynük|1|-31376|-42691|village|
+Ashabu Kəhf ziyarətgahı|0|-37687|-34479|cave|
+Nehrəm|2|-48532|-22917|town|16600
+Güznüt|1|-42754|-24326|village|
+Qaraqala|1|-47772|-42548|village|
+Heydər Əliyev abidəsi|0|-50437|-27639|memorial|
+Koroğlu abidəsi|0|-51626|-32003|memorial|
+Qoşadizə|1|-50606|-29171|hamlet|
+Nuh Peyqəmbər Türbəsi|0|-52923|-31909|museum|
+Köhnə qala|0|-52851|-31851|museum|
+Teyvaz|1|-21862|-38520|village|324
+Batabat|0|-19055|-70580|spring|
+Yağlıdərə|0|1349|-20067|peak|3825.9
+Sarıdərə|0|4452|-16339|peak|3753
+Heydərabad|2|-101809|-90496|town|1771
+Dədə Qorqud abidəsi|0|-53192|-33396|monument|
+Vənənd|1|-8730|-3963|village|
+Əbrəqunus|1|-33468|-25169|village|2328
+Xaşlıdağ|0|8972|-1226|peak|2689
+Ordubad|2|-119|233|town|10800
+Yəhərgədik|0|-79985|-95840|peak|2049
+Dəmirçi|1|-94327|-78636|village|
+Bənəniyar|1|-32130|-26476|village|3385
+Boyəhməd|1|-15334|-39876|village|317
+Camaldın|1|-36987|-20193|village|1364
+Dizə|1|-24550|-11144|village|1114
+Əlincə|1|-28257|-30021|village|694
+Ərəfsə|1|-20535|-42740|village|951
+Ərəzin|1|-38491|-22101|village|1812
+Gal|1|-24016|-23598|village|128
+Göydərə|1|-30237|-28852|village|1448
+Gülüstan|1|-37564|-8355|village|541
+Xanəgah|1|-27503|-31172|village|1283
+Xoşkeşin|1|-28344|-29034|village|411
+Kırna|1|-31771|-25488|village|1744
+Qazançı|1|-28076|-36485|village|702
+Qızılca|1|-34444|-23588|village|457
+Ləkətağ|1|-17104|-42155|village|459
+Milax|1|-24783|-39993|village|1000
+Saltaq|1|-30983|-27091|village|1680
+Şurud|1|-19397|-26370|village|172
+Gülüstan türbəsi|0|-37777|-6999|tower|
+Xanəgah türbəsi|0|-26690|-31143|tomb|
+Darıdağ suları|0|-29846|-10310|hot_spring|
+Haçadağ (İlandağ)|0|-26842|-24722|peak|2412
+Naxçıvan Muxtar Respublikası Ədəbiyyat Muzeyi|0|-53522|-33914|museum|
+Tivi|1|-11168|-24243|village|
+Parağaçay|1|-7517|-21059|village|
+Parağa|1|-11201|-18595|village|
+Behrud|1|-13657|-18501|village|
+Qaraağac|1|-100635|-87152|village|
+Böyükdüz|1|-68549|-41749|village|1504
+Çalxanqala|1|-64808|-59381|village|2181
+Xincab|1|-64636|-54419|village|640
+Xok|1|-74004|-51992|village|5234
+Qabıllı|1|-78985|-57965|village|1143
+Qarabağlar|1|-71685|-57365|village|1143
+Şahtaxtı|1|-80502|-51571|village|3092
+Təzəkənd|1|-62715|-53964|village|538
+Yeni Kərki|1|-69950|-44481|village|380
+Yurdçu|1|-75802|-55579|village|1085
+Qızılqaya|0|-79181|-91548|peak|1683
+Bist|1|-12472|-26643|village|
+Ələhi|1|-11351|-29466|village|
+Xurs|1|-10605|-33112|village|
+Nürgüt|1|-10680|-34887|village|
+Aza|1|-17175|-2448|village|
+Kilit|1|9071|3233|village|0
+Kotam|1|2727|2122|village|
+Şəhriyar|1|-1645|3275|village|
+Aşağı Əndəmic|1|-410|-2249|village|
+Yuxarı Əndəmic|1|-147|-4228|village|
+Nüsnüs|1|-17|-5463|village|
+Yuxarı Əylis|1|-3618|-4738|village|
+Aşağı Əylis|1|-2940|-2352|village|932
+Anabad|1|1196|-2552|village|
+Gənzə|1|2236|-3580|village|
+Xanağa|1|-8526|-603|village|
+Ağrı|1|-8456|-2008|village|
+Dizə|1|-8547|-2467|village|
+Vələver|1|-8337|-4915|village|
+Başkənd|1|-7973|-6136|village|
+Qoruqlar|1|-7342|-6621|village|
+Anaqut|1|-5273|-8056|village|465
+Dırnıs|1|-4132|-8806|village|1397
+Kələki|1|-3754|-10753|village|
+Unus|1|-3575|-11518|village|1611
+Pəzməri|1|-882|-13603|village|
+Düylün|1|-11648|-5178|village|
+Çənnəb|1|-10471|-11500|village|
+Üstüpü|1|-9885|-13502|village|
+Məzrə|1|-8747|-16319|village|
+Urmis|1|-4181|-18296|village|
+Azadkənd|1|-17581|-972|village|
+Darkənd|1|-17855|-2438|village|
+Kələntər Dizə|1|-16830|-3453|village|
+Sabirkənd|1|-17216|-4930|village|
+Qoşadizə|1|-16617|-4821|village|
+Baş Dizə|1|-17344|-8840|village|
+Gilançay|1|-17790|-11139|village|
+Biləv|1|-15574|-18984|village|
+Ağdərə|1|-9346|-22352|village|
+Piyazbaşı|0|-3727|-15301|peak|2612.9
+Qaranquş|0|-5756|-23952|peak|3147.1
+Dəlikdağ|0|-8206|-14226|peak|1782.2
+Sarıqaya|0|-11273|-24919|peak|1723.6
+Gülümgülüm|0|-9586|-28829|peak|2187.3
+Ələngəzdağı|0|-8642|-29882|peak|2369.9
+Potıkingədik|0|-5338|-16702|peak|2478
+Artım|0|-5225|-20708|peak|2734.9
+Ağrıdağ|0|-1625|-6966|peak|1851.5
+Arısu|0|-4525|-3264|peak|1404.6
+Xarxat|0|8555|1024|peak|2378.1
+Yusif Küseyir oğlu türbəsi|0|-52791|-32577|attraction|
+Qazançı Körpü (1551 il)|0|-27771|-36128|attraction|
+İlan Dağı Abidəsi|0|-50607|-31521|monument|
+Naxışnərgiz|1|-44240|-38798|village|
+Yuxarı Buzqov|1|-57348|-68402|village|
+Araz|1|-51999|-22859|village|
+Aşağı Yaycı|1|-81821|-79115|village|
+Dizə|1|-83420|-75238|village|
+Axura|1|-74687|-72628|village|
+Həmzəli|1|-79466|-73114|village|
+Danyeri|1|-83956|-65079|village|
+Yuxarı Yaycı|1|-77556|-79474|village|
+Gümüşlü|1|-81153|-81493|village|
+Qaraburc|1|-93849|-74740|village|
+Maxta|1|-92539|-75731|village|
+Axaməd|1|-95678|-74886|village|
+Şahbulaq|1|-75835|-82663|village|
+Şəhriyar|1|-92800|-72209|village|
+Qorçulu|1|-94929|-71765|village|
+Muğanlı|1|-95068|-70479|village|
+Alışar|1|-95299|-69356|village|
+Siyaqut|1|-86567|-69841|village|
+Yuxarı Aralıq|1|-87237|-70295|village|
+Aşağı Daşarx|1|-85501|-68158|village|
+Kürçülü|1|-93241|-73690|village|
+Kürkənd|1|-91869|-73556|village|
+Kərimbəyli|1|-96258|-76338|village|
+Havuş|1|-67599|-77153|village|
+Yengicə|1|-92063|-70927|village|
+Xələc|1|-93054|-68062|village|
+Çomaxtur|1|-90557|-69779|village|
+Aşağı Aralıq|1|-87726|-69138|village|
+Kosacan|1|-87024|-68796|village|
+Dərvişlər|1|-89128|-67746|village|
+Arbatan|1|-91299|-67947|village|
+Babəki|1|-91379|-65678|village|
+Çəmənli|1|-90168|-65823|village|
+Arpaçay|1|-89744|-66693|village|
+Çərçiboğan|1|-90080|-68763|village|
+Tənənəm|1|-74129|-66834|village|
+Yuxarı Daşarx|1|-85098|-71991|village|
+Oğuzkənd|1|-84803|-68307|village|
+Yeni Havuş|1|-82135|-67102|village|
+Xətai|1|-83238|-68302|village|
+Püsyan|1|-86113|-60183|village|
+Dərəkənd|1|-84437|-69945|village|
+Diyadin|1|-90224|-60001|village|
+Tumaslı|1|-88374|-62363|village|
+Vayxır|1|-87725|-62457|village|
+İbadulla|1|-89061|-64013|village|
+Qışlaqabbas|1|-89631|-64382|village|
+Vərməziyar|1|-88035|-65156|village|
+Ələkli|1|-87624|-66285|village|
+Təzəkənd|1|-86658|-56236|village|
+Xanlıqlar|1|-86500|-65715|village|
+Ərəbyengicə|1|-91660|-62776|village|
+Qarahəsənli|1|-92121|-63304|village|
+Sərxanlı|1|-87980|-72387|village|
+Muğancıq Müslüm|1|-87383|-71870|village|
+Muğancıq Mehrab|1|-88115|-71234|village|
+Qarxun|1|-88095|-70777|village|
+Məmmədsabir|1|-89911|-71252|village|
+Bəhruz Kəngərli|1|-86560|-78779|village|
+Camal|0|-19924|-53694|peak|3204
+Nehrəm|1|-48950|-15856|hamlet|
+Qaraburun|0|-102000|-91552|peak|945.6
+Ardıc|0|-83023|-92192|peak|2034.4
+Əliabad|1|-54413|-35551|village|3000
+Mustafa Kemal Atatürk|0|-53407|-33781|monument|
+Dövlət Bayrağı muzeyi|0|-53899|-34731|museum|
+Kərki|1|-93173|-97485|village|140
+Şəhidlər Xiyabanı|0|-53293|-32579|monument|
+Sarıdağ|0|-10626|1485|peak|
+Kamil Əliyev adına Naxçıvan Dövlət Xalça Muzeyi|0|-53334|-32704|museum|
+Ovçular təpəsi|0|-82794|-75914|archaeological_site|
+St. Gregory church|0|-31566|-50350|church|
+Möminə Xatun türbəsi|0|-53493|-32930|tomb|
+Mingis məscidi|0|107|-200|attraction|
+Ordubad Cümə məscidi|0|-76|-148|attraction|
+Qarabağlar türbəsi|0|-72009|-57938|attraction|
+Naxçıvan Hava Limanı|0|-48780|-30904|aerodrome|873
+Paradaş|0|-22812|-29201|ruins|
+Xatirə müzeyi|0|-53280|-32503|museum|
+Zərnətun|0|-23116|-63848|ruins|
+Qeysəriyyə|0|-122|-184|site|
+Ordubad stansiyası|0|-1745|3385|site|
+Ordubad avtovağzalı|0|-336|198|site|
+Şəhidlər xiyabanı (Ordubad)|0|-481|600|site|
+Ordubad Xalq Teatrı|0|-300|200|site|
+Ağrıdağ|0|-149300|-87900|peak|5137
