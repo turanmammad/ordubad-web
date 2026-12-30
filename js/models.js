@@ -16,14 +16,58 @@ const mesh = (k, m = paint) => { const o = new THREE.Mesh(k.geo(), m); o.castSha
 function side(pts, w, bevel = .08) { const s = new THREE.Shape(); pts.forEach(([x, y], i) => i ? s.lineTo(x, y) : s.moveTo(x, y)); const g = new THREE.ExtrudeGeometry(s, { depth: w - bevel * 2, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 2, curveSegments: 8 }); g.translate(0, 0, -(w - bevel * 2) / 2); g.rotateY(Math.PI / 2); return g; }
 
 export function plane() {
-  const g = new THREE.Group(), k = new Kit(), W = '#f3f0e8', T = '#1d7f86', O = '#e8853a';
-  k.add(new THREE.LatheGeometry([[0, -3.1], [.42, -3.05], [.58, -2.6], [.66, -1.4], [.66, .2], [.46, 1.8], [.22, 3.8], [.1, 4.6], [0, 4.65]].map(p => new THREE.Vector2(...p)), 18), W, { rx: Math.PI / 2, y: 0 });
-  k.add(new THREE.SphereGeometry(1, 26, 14), 0x0c1216, { y: .52, z: -.35, sx: .5, sy: .52, sz: 1.25 }, [0, .06, 0, 0]);
-  k.box(1.34, .1, 3.2, T, { y: -.05, z: .6, sx: .99 });
-  const wing = new THREE.CylinderGeometry(.5, .5, 1, 14).rotateZ(Math.PI / 2);
-  for (const s of [-1, 1]) { k.add(wing, W, { x: s * 2.7, y: -.28 + .12, z: -.5, sx: 5, sy: .17, sz: 1.55, rz: s * .05 }); k.box(.9, .15, 1.4, O, { x: s * 4.9, y: -.05, z: -.5, rz: s * .05 }); k.add(wing, W, { x: s * 1, y: .12, z: 4, sx: 1.9, sy: .09, sz: .85 }); k.box(.07, .7, .1, 0x777, { x: s * 1.05, y: -.65, z: -.5 }); k.cyl(.23, .23, .16, 0x181818, { x: s * 1.05, y: -1.05, z: -.5, rz: Math.PI / 2 }); }
-  k.add(side([[-4.7, .1], [-3.5, .1], [-4.2, 1.5], [-4.75, 1.5]], .14, .03), O); k.box(.06, .65, .1, 0x777, { y: -.7, z: -2.3 }); k.cyl(.19, .19, .14, 0x181818, { y: -1.07, z: -2.3, rz: Math.PI / 2 }); k.add(new THREE.ConeGeometry(.2, .45, 12), T, { z: -3.25, rx: -Math.PI / 2 });
-  g.add(mesh(k)); g.prop = new THREE.Group(); const b = mesh(new Kit().box(2.1, .13, .04, 0x222222)); b.castShadow = false; const disc = new THREE.Mesh(new THREE.CircleGeometry(1.05, 28), new THREE.MeshBasicMaterial({ color: 0xcccccc, transparent: true, opacity: .16, side: THREE.DoubleSide, depthWrite: false })); g.prop.add(b, disc); g.prop.position.z = -3.32; g.add(g.prop); return g;
+  // dördyerlik yüksək qanadlı yüngül təyyarə (ümumi tip, loqosuz): ön = -z, pilotun gözü (0, .95, -1.1)
+  /** P[i][j] şəbəkəsindən (i: stansiya, j: qapalı kontur) hamar səth; rəng və material üzə görə seçilir */
+  function skinGrid(k, P, paintOf, caps = [1, 1]) {
+    const n = P.length, m = P[0].length, sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], crs = (u, v) => [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], nrm = v => { const l = Math.hypot(...v) || 1; return v.map(q => q / l); };
+    const cen = P.map(r => r.reduce((a, p) => [a[0] + p[0] / m, a[1] + p[1] / m, a[2] + p[2] / m], [0, 0, 0]));
+    const N = P.map((r, i) => r.map((p, j) => { let v = nrm(crs(sub(P[Math.min(n - 1, i + 1)][j], P[Math.max(0, i - 1)][j]), sub(r[(j + 1) % m], r[(j - 1 + m) % m]))); const o = sub(p, cen[i]); if (v[0] * o[0] + v[1] * o[1] + v[2] * o[2] < 0) v = v.map(q => -q); return v; }));
+    const tri = (A, B, C, nA, nB, nC, col, M) => { const f = crs(sub(B, A), sub(C, A)), q = nA[0] + nB[0] + nC[0], w = nA[1] + nB[1] + nC[1], e = nA[2] + nB[2] + nC[2]; const L = f[0] * q + f[1] * w + f[2] * e < 0 ? [[A, nA], [C, nC], [B, nB]] : [[A, nA], [B, nB], [C, nC]]; const c = new THREE.Color(col); for (const [p, nn] of L) { k.p.push(...p); k.n.push(...nn); k.c.push(c.r, c.g, c.b); k.m.push(...M); } };
+    for (let i = 0; i < n - 1; i++) for (let j = 0; j < m; j++) { const j1 = (j + 1) % m, A = P[i][j], B = P[i + 1][j], C = P[i + 1][j1], D = P[i][j1], c = [(A[0] + C[0]) / 2, (A[1] + C[1]) / 2, (A[2] + C[2]) / 2], [col, M] = paintOf(c, i, j); tri(A, B, C, N[i][j], N[i + 1][j], N[i + 1][j1], col, M); tri(A, C, D, N[i][j], N[i + 1][j1], N[i][j1], col, M); }
+    [0, n - 1].forEach((i, e) => { if (!caps[e]) return; const r = P[i], o = cen[i], d = nrm(sub(cen[i], cen[e ? n - 2 : 1])), [col, M] = paintOf(o, i, -1); for (let j = 0; j < m; j++) tri(o, r[j], r[(j + 1) % m], d, d, d, col, M); });
+  }
+  /** NACA tipli profil: üst və alt səth, ön kənardan arxaya; qapalı kontur */
+  const foil = (t, cam = .02, q = 11) => { const up = [], lo = []; for (let i = 0; i <= q; i++) { const x = (1 - Math.cos(i / q * Math.PI)) / 2, y = 5 * t * (.2969 * Math.sqrt(x) - .126 * x - .3516 * x * x + .2843 * x ** 3 - .1036 * x ** 4), c = cam * 4 * x * (1 - x); up.push([x, c + y]); lo.push([x, c - y]); } return [...up.reverse(), ...lo.slice(1, -1)]; };
+  const rod = (k, A, B, w, d, col, M = [.6, .35, 0, 0]) => { const v = new THREE.Vector3(B[0] - A[0], B[1] - A[1], B[2] - A[2]), L = v.length(), g = new THREE.BoxGeometry(w, L, d).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.normalize())); k.add(g, col, { x: (A[0] + B[0]) / 2, y: (A[1] + B[1]) / 2, z: (A[2] + B[2]) / 2 }, M); };
+  const g = new THREE.Group(), k = new Kit(), W = '#f4f3ee', S1 = '#1f3f74', S2 = '#c8322b', GL = '#0e161c', P = [.15, .28, 0, 1], G = [0, .04, 0, 0], DK = '#2a2d30', MT = [0, .7, 0, 0];
+  /* gövdə: en kəsiklər (z, yarım en, üst, alt, künc dəyirmiliyi) */
+  const ST = [[-3.02, .3, .4, -.06, 2.2], [-2.9, .4, .5, -.16, 2.3], [-2.6, .5, .6, -.26, 2.5], [-2.0, .55, .64, -.33, 2.8], [-1.72, .56, .92, -.35, 3], [-1.38, .56, 1.2, -.35, 3], [-.6, .565, 1.25, -.35, 3], [.38, .55, 1.24, -.3, 3], [.9, .48, 1.06, -.24, 2.8], [1.5, .41, .88, -.16, 2.6], [2.4, .3, .74, -.02, 2.4], [3.4, .2, .64, .14, 2.2], [4.2, .13, .58, .3, 2.2], [4.72, .05, .54, .42, 2]];
+  const NS = 18, ring = ([z, hw, yt, yb, p]) => { const yc = (yt + yb) / 2, hh = (yt - yb) / 2, R = []; for (let j = 0; j < NS; j++) { const a = j / NS * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); R.push([hw * Math.sign(c) * Math.abs(c) ** (2 / p), yc + hh * Math.sign(s) * Math.abs(s) ** (2 / p), z]); } return R; };
+  skinGrid(k, ST.map(ring), ([x, y, z]) => {
+    if (z < -1.38 && z > -2.0 && y > .62) return [GL, G]; // ön şüşə
+    if (z > -1.32 && z < .3 && y > .7 && y < 1.13 && Math.abs(x) > .4 && Math.abs(z - -.5) > .03) return [GL, G]; // qapı və yan pəncərə
+    if (z > .42 && z < 1.4 && y > .86 && Math.abs(x) < .45) return [GL, G]; // arxa şüşə
+    if (z > .42 && z < 1.3 && y > .75 && y < 1.0 && Math.abs(x) > .38) return [GL, G];
+    return [W, P]; }, [1, 1]);
+  /* kənar zolaq: gövdə səthinə yapışan nazik lent (superellips səthindən hesablanır) */
+  const at = z => { let i = 0; while (i < ST.length - 2 && ST[i + 1][0] < z) i++; const a = ST[i], b = ST[i + 1], t = Math.min(1, Math.max(0, (z - a[0]) / (b[0] - a[0]))); return a.map((v, q) => v + (b[q] - v) * t); };
+  const band = (f0, f1, z0, z1, col) => { const pos = [], nor = [], idx = [], N = 40; for (const s of [-1, 1]) { const b0 = pos.length / 3; for (let i = 0; i <= N; i++) { const z = z0 + (z1 - z0) * i / N, [, hw, yt, yb, p] = at(z), yc = (yt + yb) / 2, hh = (yt - yb) / 2; for (const f of [f0, f1]) { const y = f(z), u = Math.min(.98, Math.abs(y - yc) / hh), x = hw * (1 - u ** p) ** (1 / p) + .006, nx = p * (x / hw) ** (p - 1) / hw, ny = p * u ** (p - 1) / hh * Math.sign(y - yc), l = Math.hypot(nx, ny); pos.push(s * x, y, z); nor.push(s * nx / l, ny / l, 0); } } for (let i = 0; i < N; i++) { const a = b0 + i * 2; s < 0 ? idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3) : idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx); k.add(g, col, {}, P); };
+  band(z => .2 + Math.max(0, z - .4) * .05, z => .3 + Math.max(0, z - .4) * .055, -2.85, 4.5, S1); band(z => .33 + Math.max(0, z - .4) * .056, z => .37 + Math.max(0, z - .4) * .058, -2.6, 4.4, S2);
+  // kapot önü: hava girişləri, egzoz, spinner yeri
+  for (const s of [-1, 1]) { k.add(new THREE.CircleGeometry(1, 12), '#111416', { x: s * .2, y: .02, z: -3.04, sx: .1, sy: .06, ry: Math.PI }, MT); k.cyl(.035, .035, .25, '#5a5d60', { x: s * .2, y: -.22, z: -2.5, rx: Math.PI / 2 }, 8, [.8, .4, 0, 0]); }
+  // panel: pilot kabinədən baxanda görünür
+  k.box(1.02, .06, .26, '#1a1c1e', { y: .6, z: -1.76 }, MT); k.box(1.0, .3, .05, '#232628', { y: .42, z: -1.64 }, MT); for (let i = 0; i < 6; i++) k.add(new THREE.CylinderGeometry(.045, .045, .012, 14).rotateX(Math.PI / 2), i % 3 === 1 ? '#e8e6dc' : '#cfd3d0', { x: -.42 + (i % 3) * .12, y: .5 - Math.floor(i / 3) * .11, z: -1.61 }, [0, .2, 1, 0]);
+  // ön şüşənin çərçivəsi: A dirəkləri, orta zolaq, yuxarı tir (içəridən də görünür)
+  for (const x of [-.5, 0, .5]) rod(k, [x, .63, -1.98], [x * 1.04, 1.2, -1.37], x ? .045 : .025, .03, x ? W : '#d8d8d2', P); k.box(1.1, .05, .06, W, { y: 1.2, z: -1.37 }, P);
+  /* qanad: bütöv, dam üstündə, 1.7° dihedral, xarici hissə daralır */
+  const F = foil(.15), wingP = [-5.5, -2.6, 0, 2.6, 5.5].map(x => { const a = Math.abs(x), o = a > 2.6 ? (a - 2.6) / 2.9 : 0, ch = 1.55 - .42 * o, le = -1.42 + .3 * o, y = 1.27 + a * .03; return F.map(([u, v]) => [x, y + v * ch, le + u * ch]); });
+  skinGrid(k, wingP, ([x, y, z], i) => [Math.abs(x) > 5.3 ? S2 : (z > -1.42 + 1.55 * .76 + (Math.abs(x) > 2.6 ? .3 * (Math.abs(x) - 2.6) / 2.9 : 0) - .01 && Math.abs(x) > .7 && y < 2) ? '#e9e8e2' : W, P]);
+  for (const s of [-1, 1]) { k.box(.05, .03, .08, s < 0 ? '#ff2a1a' : '#29e05a', { x: s * 5.52, y: 1.43, z: -1.1 }, [.1, .12, 1, 0]); for (const x of [.75, 2.55, 4.4]) k.box(.012, .012, .02, '#8d9194', { x: s * x, y: 1.32 + x * .03, z: -.12 }, MT); rod(k, [s * .53, -.02, -.55], [s * 2.55, 1.29, -.88], .1, .03, W, P); rod(k, [s * .5, .05, -.35], [s * 1.6, 1.24, -.86], .03, .02, '#9a9ea1'); }
+  // aileron və qapaq xətləri
+  for (const s of [-1, 1]) for (const [a, b] of [[.6, 2.6], [2.6, 5.2]]) { const zA = -1.42 + 1.55 * .74 + (a > 2.6 ? .3 * (a - 2.6) / 2.9 : 0), zB = -1.42 + 1.55 * .74 + (b > 2.6 ? .3 * (b - 2.6) / 2.9 - .42 * (b - 2.6) / 2.9 * .74 : 0); rod(k, [s * a, 1.29 + a * .03 + .065, zA], [s * b, 1.29 + b * .03 + .065, zB], .012, .012, '#9da1a3'); }
+  /* quyruq: üfüqi stabilizator və şaquli kil */
+  const T = foil(.09, 0, 8); skinGrid(k, [-1.75, 0, 1.75].map(x => { const a = Math.abs(x) / 1.75, ch = .95 - .3 * a, le = 3.72 + .22 * a; return T.map(([u, v]) => [x, .5 + v * ch, le + u * ch]); }), ([x]) => [Math.abs(x) > 1.6 ? S1 : W, P]);
+  skinGrid(k, [[.5, 3.25, 1.5], [.62, 3.45, 1.3], [1.95, 4.22, .66]].map(([y, le, ch]) => T.map(([u, v]) => [v * ch * 1.1, y, le + u * ch])), ([, y, z]) => [y > 1.25 && y < 1.45 ? S2 : y > 1.48 && y < 1.6 ? S1 : W, P]);
+  k.box(.04, .05, .06, '#ff2a1a', { y: 1.98, z: 4.6 }, [.1, .12, 1, 0]); k.box(.03, .03, .05, '#ffffff', { y: .55, z: 4.78 }, [.1, .12, 1, 0]);
+  /* şassi: yaylı polad ayaqlar, təkər örtükləri, ön dayaq */
+  const whl = (x, y, z, r, w) => { k.add(new THREE.CylinderGeometry(r, r, w, 16).rotateZ(Math.PI / 2), '#141516', { x, y, z }, [0, .9, 0, 0]); k.add(new THREE.CylinderGeometry(r * .5, r * .5, w + .02, 10).rotateZ(Math.PI / 2), '#b5b9bb', { x, y, z }, [.8, .3, 0, 0]); k.add(new THREE.SphereGeometry(1, 14, 8), W, { x, y: y + r * .25, z: z + .04, sx: w * .9, sy: r * 1.05, sz: r * 2.1 }, P); };
+  for (const s of [-1, 1]) { rod(k, [s * .42, -.3, -.15], [s * 1.18, -1.0, -.02], .09, .035, '#d9dad4', [.4, .3, 0, 1]); whl(s * 1.2, -1.02, -.02, .26, .16); }
+  rod(k, [0, -.18, -2.42], [0, -1.02, -2.5], .07, .07, '#b9bdbf', [.8, .3, 0, 0]); rod(k, [0, -.18, -2.42], [0, -.55, -2.46], .11, .11, '#3a3d40'); whl(0, -1.05, -2.5, .2, .12);
+  g.add(mesh(k));
+  /* pərvanə: spinner, iki pər, sürətdə şəffaf disk */
+  g.prop = new THREE.Group(); const pk = new Kit(); pk.add(new THREE.LatheGeometry([[0, -.36], [.08, -.33], [.15, -.22], [.19, -.06], [.2, .02], [0, .02]].map(p => new THREE.Vector2(...p)), 18).rotateX(-Math.PI / 2), W, {}, P);
+  for (const s of [-1, 1]) { const bl = new THREE.BoxGeometry(1, 1, 1), A = bl.attributes.position; for (let i = 0; i < A.count; i++) { const t = A.getY(i) + .5; A.setXYZ(i, A.getX(i) * (.13 - .05 * t * t), s * (.12 + t * .84), A.getZ(i) * .03); } bl.computeVertexNormals(); pk.add(bl, '#26292b', { z: -.08, ry: s * .3 }, [.3, .5, 0, 0]); pk.box(.08, .07, .032, '#e8c21c', { y: s * .92, z: -.08, ry: s * .3 }); }
+  const pm = mesh(pk); pm.castShadow = false; const disc = new THREE.Mesh(new THREE.CircleGeometry(.98, 32), new THREE.MeshBasicMaterial({ color: 0xcccccc, transparent: true, opacity: .14, side: THREE.DoubleSide, depthWrite: false })); disc.position.z = -.08; g.prop.add(pm, disc); g.prop.position.z = -3.06; g.add(g.prop); return g;
 }
 /* ---- insan ---- */
 const LT = (P, n = 14) => new THREE.LatheGeometry(P.map(p => new THREE.Vector2(...p)), n);

@@ -7,7 +7,7 @@ import * as MK from './market.js';
 import { human } from './models.js';
 import { Site, text, std, lot, table, bench, lamp, bush, cone, tree, fence } from './city.js';
 import { canvasTex } from './cume.js';
-import { asphalt } from './kend.js';
+import { asphalt, bina } from './kend.js';
 const { ground, lerp } = C, TAU = Math.PI * 2, R = (s => () => (s = Math.imul(s ^ s >>> 15, 0x2c1b3c6d) + 0x9e3779b9 | 0, (s >>> 0) / 4294967296))(907);
 export const DOORS = [], PLACES = {};  const MET = [.6, .3, 0, 0], GL = [.15, .06, 0, 0];
 
@@ -74,6 +74,20 @@ function emin(scene) {
   const B = new Site(scene, -338.7 - .95 * .4, 324.7 - .32 * .4, -1.899); blok(B, 37, 2, [3, 8], { 0: ['MARKET', '#23733f', 'market', 'mag'], 5: ['GEYİM', '#23324a', 'geyim', 'd_geyim'], 6: ['AYAQQABI', '#8a4a1e', 'geyim', 'd_ayaq'], 10: ['ÇÖRƏK', '#a3541e', 'yemek', 'd_corek'] }); for (let k = 0; k < 4; k++) MK.stander(B, -13 + k * 8, 2.6 + R(), R() * 6, 0); MK.walker(B, [[-16, 3], [15, 3]], 1, 4); B.done();
   const D3 = new Site(scene, -329.2, 351.4, -.4); blok(D3, 26, 3, [3], { 1: ['ELEKTRONİKA', '#1d4f8f', 'foto', 'd_elek'], 5: ['OYUNCAQ', '#b8408a', 'xan', 'd_oyun'] }); for (const u of [-9, 1, 9]) tree(D3, u, 6.5, 6); bench(D3, -4, 4.6, Math.PI); D3.done();
   /* STYLE MEN: Emin tərəfdə, döngə 3-ün başı */ { const K = new Site(scene, -355.2, 283.4, 1.19), w = 9, y = Math.max(K.h(-4, 0), K.h(4, 0), K.h(0, 1)) + .12, lo = Math.min(K.h(-4, -5), K.h(4, -5), K.h(-4, 0), K.h(4, 0)) - .5, q = K.m; clear(K, 12, -7, 2, 200); q.box(w, y + 3.7 - lo, 6, '#d8ccb8', { y: (y + 3.7 + lo) / 2, z: -3 }); q.box(w + .5, .3, 6.6, '#3a2f2c', { y: y + 3.8, z: -3 }); panel(K, -2.1, y + 1.5, .08, 3.6, 2.5, vitrin('geyim'), .45); panel(K, 3.3, y + 1.5, .08, 1.7, 2.5, vitrin('geyim'), .45); gate(K, 1.1, y + .02, .05, 1.6, '', false); sign(K, 0, y + 3.2, .16, 8, .8, [['STYLE MEN', 3, '#fff'], ['kişi geyimi', 1.6, '#e9c46a']], '#16181b', { em: .5, border: '#e9c46a' }); K.col(0, -3, w, 6, 4); DOORS.push(['d_kisi', ...K.w(1.1, 1.9), 'STYLE MEN', y + 2.9, ...K.w(1.1, .4)]); K.done(); }
+}
+/* Eminlə üzbəüz blokların arxasındakı həyət: iki blokun arasından keçid, içəridə üç iki mərtəbəli yaşayış binası (peyk: Esri + Google, 2026). Bayraq yoxdur. */
+function hayat(scene) {
+  const S = new Site(scene, -289, 296.5, -2.078), m = S.m; clear(S, 26, -11, 10, 260); W.keeps.push([...S.w(0, 0), 16], [...S.w(0, 16), 12], [-318, 300, 10]);
+  bina(S, 0, 5.8, 20, 5.4, 2, '#dacdb5', '#5c6266', { trim: '#b9a78c', win: 3, door: 1, gable: 1 });
+  bina(S, -.5, -.6, 16, 6.6, 2, '#e3d6bf', '#8a5446', { trim: '#c4ad8c', win: 3.2 });
+  bina(S, 3.5, -6.9, 14, 5.4, 2, '#e6ddcc', '#ece9e2', { trim: '#cbbda5', win: 3.4, flat: 1 });
+  /* həyət: köhnə tut və ərik ağacları, skamya, paltar ipi, maşın */
+  for (const [x, z, h] of [[-318, 289, 7], [-316, 298, 6.5], [-312, 282, 6], [-306, 275, 6.5], [-309, 312, 7.5], [-300, 316, 6], [-293, 312, 5.5]]) { const [u, v] = (() => { const a = x - S.x, b = z - S.z; return [a * S.c - b * S.s, a * S.s + b * S.c]; })(); tree(S, u, v, h); }
+  bench(S, -4, 13, 0); bench(S, 6, 12.6, 0);
+  { const y = S.h(-9, 11); for (const u of [-11.5, -6.5]) m.cyl(.04, .04, 2.1, '#5b6468', { x: u, y: y + 1.05, z: 11 }, 6); m.cyl(.008, .008, 5, '#ddd', { x: -9, y: y + 2, z: 11, rz: Math.PI / 2 }, 4); for (let i = 0; i < 6; i++) m.box(.55, .7, .02, ['#e8e8e4', '#7fa3c4', '#c45a4a', '#e6c65a', '#f0f0ec', '#5a7a5a'][i], { x: -11 + i * .8, y: y + 1.65, z: 11 }); }
+  { const P = X.FLEET.findIndex(f => f.id === 'yerli'); lot(scene, P < 0 ? 1 : P, [[...S.w(9, 10.5), S.ry + Math.PI / 2]]); }
+  MK.stander(S, 2, 10.5, 2.4, 0); MK.walker(S, [[-26, 10], [-6, 11], [8, 11]], .8, 6);
+  S.done();
 }
 /** iki mərtəbəli yaşayış binası: pəncərələr, eyvanlar, sarı pilləkən çıxıntısı, blok girişi; sh: birinci mərtəbədə mağazaya çevrilmiş mənzillər */
 function blok(S, L0, no, ent, sh) {
@@ -169,7 +183,7 @@ const ROCKS = [];
 function adamlar(scene) { const S = new Site(scene, -480.3, 618.9, -.54); for (let i = 0; i < 10; i++) { const s = i % 2 ? 1 : -1, v = -9 + (i * 3.6) % 21, u = s * (10.25), g = i % 3 ? 1 : -1; MK.stander(S, u + (R() - .5) * .3, v + .2, g * -Math.PI / 2, 0); } for (const u of [-8.5, 8.5, -12, 12]) for (let i = 0; i < 6; i++) if (R() < .7) { const v = -9 + i * 3.6, h = S.h(u, v); for (let q = 0; q < 6; q++) { S.m.cyl(.01, .01, .5, '#3c6a33', { x: u - .25 + q * .08, y: h + .42, z: v + .35, rx: 1.35, rz: (q - 3) * .1 }, 4); S.m.add(new THREE.SphereGeometry(.055, 7, 5), ['#b3242c', '#f1ece2', '#d9557a'][(q + i) % 3], { x: u - .25 + q * .08, y: h + .44, z: v + .62 }); } } MK.walker(S, [[0, 13], [0, -5]], .8, 7); MK.walker(S, [[-4, 12], [-7, -6]], .7, 6); S.done();
   const I = new Site(scene, -110.4, -54, -1.98); snap(I, 14); const y = I.h(0, 0); sign(I, 0, y + 4.6, .5, 9, .95, [['ORDUBAD RAYON İCRA HAKİMİYYƏTİ', 1, '#ffe7a6', '#0d1b2e']], '#12305a', { em: .3, border: '#e9c46a' }); for (let i = 0; i < 5; i++) MK.walker(I, [[-3 + i * 1.4, .8], [-9 + i * 4.4, 12 + (i % 3) * 3]], .9 + R() * .4, 3 + R() * 6); for (let i = 0; i < 4; i++) MK.stander(I, -3 + i * 2, 4 + R() * 2, R() * 6, 0); I.done(); }
 
-export function build(scene) { emin(scene); dubendi(scene); bazar(scene); duzMarket(scene); tedris(scene); kruq(scene); abide(scene, -1560, 760, 9); aza(scene); yolustu(scene); adamlar(scene); }
+export function build(scene) { emin(scene); hayat(scene); dubendi(scene); bazar(scene); duzMarket(scene); tedris(scene); kruq(scene); abide(scene, -1560, 760, 9); aza(scene); yolustu(scene); adamlar(scene); }
 export function tick(dt, cam, night) { for (const t of flow) t.offset.y = (t.offset.y + dt * .9) % 1; if (LEDS[0]) { const k = .75 + night * .9; LEDS[0].color.setRGB(2.1 * k, .22 * k, .16 * k); LEDS[1].color.setRGB(1.35 * k, 1.75 * k, 1.55 * k); } for (const o of ROCKS) o.visible = Math.hypot(o.boundingSphere.center.x - cam.position.x, o.boundingSphere.center.z - cam.position.z) < 2600 + o.boundingSphere.radius; }
 
 /* ---- mağaza içi: Xan Store, market, mebel ---- */

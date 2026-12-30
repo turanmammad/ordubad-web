@@ -75,6 +75,17 @@ function tri(g, x, z) {
   const a = A[k], c = A[k + 1], b = A[k + n], e = A[k + n + 1];
   return fx + fz < 1 ? a + (c - a) * fx + (b - a) * fz : e + (b - e) * (1 - fx) + (c - e) * (1 - fz);
 }
+/** relyef bloklarının kənarı: incə şəbəkə (25 m) qaba şəbəkə ilə (REG 160 m, OUT 800 m) həmsərhəd olan kənarda
+ *  400 m zolaqda yumşaq keçidlə qaba hündürlüyə gətirilir, yoxsa sərhəddə 10–180 m pillə və yer altında boşluq qalır */
+export function blendEdges() {
+  const sm = t => t * t * (3 - 2 * t);
+  const one = (g, base, coarse, B) => { const n = g.n, H = g.H, c = g.cell;
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = g.x0 + i * c, z = g.z0 + j * c; let d = B;
+      for (const [e, ox, oz] of [[i, x - 2, z], [n - 1 - i, x + 2, z], [j, x, z - 2], [n - 1 - j, x, z + 2]]) if (e < d) { const ex = ox === x - 2 ? g.x0 - 2 : ox === x + 2 ? g.x0 + g.size + 2 : x, ez = oz === z - 2 ? g.z0 - 2 : oz === z + 2 ? g.z0 + g.size + 2 : z; if (coarse.includes(gridAt(ex, ez))) d = e; }
+      if (d < B) { const t = tri(base, x, z), k = j * n + i; H[k] = t + (H[k] - t) * sm(d / B); } } };
+  one(REG, OUT, [OUT], 10);
+  for (const g of [...RAY, ASA, BIL, CITY, ORD]) one(g, REG, [REG, OUT], 16);
+}
 export const inGrid = (g, x, z) => x > g.x0 && z > g.z0 && x < g.x0 + g.size && z < g.z0 + g.size;
 export const gridAt = (x, z) => inGrid(ORD, x, z) ? ORD : inGrid(CITY, x, z) ? CITY : inGrid(BIL, x, z) ? BIL : inGrid(ASA, x, z) ? ASA : inGrid(REG, x, z) ? RAY.find(g => inGrid(g, x, z)) || REG : OUT;
 export const ground = (x, z) => tri(gridAt(x, z), x, z);
