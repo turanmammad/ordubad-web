@@ -221,7 +221,7 @@ Ordubad uşaq bağçası|e|-577|72
 Kompüter məktəbi|e|-965|868
 Aza körpüsü|m|-17427|-2312
 Karvan restoranı|c|-16991|-3074
-Biləv məktəbi və kənd mərkəzi|e|-15648|-18852
+Biləv kənd tam orta məktəbi|e|-15648|-18852
 Baş Dizə məktəbi və kənd mərkəzi|e|-17420|-8941
 Ordubad Rayon Mərkəzi Xəstəxanası|h|-800|-274
 Ordubad Şəhər Qız Liseyi|e|267|357
