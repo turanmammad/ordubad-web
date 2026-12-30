@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { Kit, slim } from './kit.js';
 import { bend, lerp, clamp } from './core.js';
 import { env } from './world.js';
+import * as VZ from './vaz.js';
 
 /* metal, pürüzlülük, işıq növü, rəngli kuzov payı */
 const PAINT = [.22, .2, 0, 1], GLASS = [.0, .03, 0, 0], LENS = [.25, .07, 0, 0], TRIM = [0, .75, 0, 0], CHROME = [1, .18, 0, 0], RUB = [0, .92, 0, 0], HEAD = [.1, .12, 1, 0], TAIL = [.1, .25, 2, 0], RIM = [.85, .32, 0, 0], AMB = [.1, .25, 3, 0];
@@ -240,8 +241,22 @@ function cockpit(S) {
 /* təmas kölgəsi: maşının altında yumşaq qaranlıq ləkə, maşını yerə oturdur */
 let aoTex; const aoMat = () => aoTex ||= (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 64, 128); g.filter = 'blur(8px)'; g.fillStyle = '#fff'; g.fillRect(13, 12, 38, 104); const t = new THREE.CanvasTexture(c); return new THREE.MeshBasicMaterial({ color: 0x000000, alphaMap: t, transparent: true, opacity: .62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -40 }); })();
 export function playerCar(i = 1, color, plate = '69-BG-317', mod = {}) {
+  if (FLEET[i].id === 'klassik' && VZ.ready()) return realVaz(i, color, plate, mod);
   const S = { ...FLEET[i], ...(mod.rim ? { rim: mod.rim } : {}) }, g = new THREE.Group(), mt = ownMat(), F0 = FLEET[i]; if (mod.rim) FLEET[i] = S; const body = new THREE.Mesh(carGeo(i, color, false), mt); body.castShadow = body.receiveShadow = true; g.add(body); g.body = body; g.spec = S; g.mat = mt; mt.u.tint.value = mod.tint || (S.id === 'klassik' ? .3 : 0); g.low = mod.low || 0;
   g.wheels = S.ax.flatMap((az, ai) => [-1, 1].map(s => { const front = ai === 0, k = new Kit(); wheel(k, S, { x: s * .0001, y: 0, z: 0 }); const w = new THREE.Mesh(k.geo(), mt), p = new THREE.Group(); w.castShadow = true; p.position.set(s * (S.w / 2 - .115), S.r, az); p.add(w); g.add(p); return { p, w, front }; })); FLEET[i] = F0;
   const pt = plateTex(plate), pg = new THREE.PlaneGeometry(.52, .11), pm = new THREE.MeshStandardMaterial({ map: pt, roughness: .5, emissive: 0xffffff, emissiveMap: pt, emissiveIntensity: .22 }); (mod.rim ? S : F0).plate.forEach(([y, z], n) => { const p = new THREE.Mesh(pg, pm); p.position.set(0, y, z); if (!n) p.rotation.y = Math.PI; body.add(p); });
   const z0 = S.top[0][0], z1 = S.top[S.top.length - 1][0]; g.lamp = new THREE.SpotLight(0xffe2b0, 0, 90, .5, .6, 1.1); g.lamp.position.set(0, .9, z0 + .3); g.lamp.target.position.set(0, -1.2, z0 - 20); g.add(g.lamp, g.lamp.target); g.brake = new THREE.Mesh(new THREE.BoxGeometry(.6, .03, .02), new THREE.MeshBasicMaterial({ color: 0xff2a1a })); g.brake.position.set(0, at(S.top, S.rs[0]) - .1, S.rs[0] + .12); if (S.id === 'klassik') { const q = new Kit(); for (const e of [-1, 1]) q.box(.44, .092, .012, '#ff2a1a', { x: e * .565 }); g.brake.geometry = q.geo(); g.brake.position.set(0, .714, z1 + .03); } g.add(g.brake); g.len = z1 - z0; { const sh = new THREE.Mesh(new THREE.PlaneGeometry(S.w * 1.35, g.len * 1.22).rotateX(-Math.PI / 2), aoMat()); sh.position.set(0, .07, (z0 + z1) / 2); sh.renderOrder = 1; sh.castShadow = sh.receiveShadow = false; g.add(sh); g.ao = sh; } if (!S.big) { g.cock = cockpit(S); body.add(g.cock); } return g;
 }
+/** real model: eyni quruluş (body, wheels, lamp, brake, cock), oyunun qalan hissəsi fərqi bilmir */
+function realVaz(i, color, plate, mod) {
+  const F = FLEET[i], S = { ...F, r: VZ.R, ax: VZ.AX, ...(mod.rim ? { rim: mod.rim } : {}) }, g = new THREE.Group(), mt = ownMat(); g.spec = S; g.mat = mt; mt.u.tint.value = mod.tint || 0; g.low = mod.low || 0; VZ.fill(g, color || S.cols[0], mt, mod.rim);
+  if (mod.rim) g.wheels = VZ.AX.flatMap((z, a) => [-1, 1].map(s => { const k = new Kit(); wheel(k, { ...S, r: F.r }, { x: s * .0001, y: 0, z: 0 }); const w = new THREE.Mesh(k.geo(), mt), p = new THREE.Group(); w.scale.setScalar(VZ.R / F.r); w.castShadow = true; p.position.set(s * VZ.WX, VZ.R, z); p.add(w); g.add(p); return { p, w, front: a === 0 }; }));
+  const pt = plateTex(plate), pg = new THREE.PlaneGeometry(.47, .0985), pm = new THREE.MeshStandardMaterial({ map: pt, roughness: .5, emissive: 0xffffff, emissiveMap: pt, emissiveIntensity: .22 }); VZ.PLATE.forEach(([y, z], n) => { const p = new THREE.Mesh(pg, pm); p.position.set(0, y, z); if (!n) p.rotation.y = Math.PI; g.body.add(p); });
+  const z0 = -1.97, z1 = 2.2; g.lamp = new THREE.SpotLight(0xffe2b0, 0, 90, .5, .6, 1.1); g.lamp.position.set(0, .9, z0 + .3); g.lamp.target.position.set(0, -1.2, z0 - 20); g.add(g.lamp, g.lamp.target);
+  const q = new Kit(); for (const e of [-1, 1]) q.box(.33, .062, .012, '#ff2a1a', { x: e * .497 }); g.brake = new THREE.Mesh(q.geo(), new THREE.MeshBasicMaterial({ color: 0xff2a1a })); g.brake.position.set(0, .71, 2.133); g.brake.visible = false; g.body.add(g.brake); g.len = z1 - z0;
+  const sh = new THREE.Mesh(new THREE.PlaneGeometry(S.w * 1.35, g.len * 1.22).rotateX(-Math.PI / 2), aoMat()); sh.position.set(0, .07, (z0 + z1) / 2); sh.renderOrder = 1; g.add(sh); g.ao = sh; g.cock = cockpit(S); g.body.add(g.cock); return g;
+}
+/** real modeli yüklə; uğursuz olsa əvvəlki quraşdırılmış model qalır */
+export const loadVaz = () => VZ.load().catch(e => { console.warn('VAZ modeli yüklənmədi', e); return null; });
+export const VAZI = FLEET.findIndex(f => f.id === 'klassik'), vazReady = VZ.ready;
+export function vazCrowd(hi, scene) { FLEET[VAZI].plate = VZ.PLATE; return VZ.crowd(hi, scene); }

@@ -4,13 +4,14 @@ import * as C from './core.js';
 const { surface: ground, clamp } = C, M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), P = new THREE.Vector3(), S1 = new THREE.Vector3(1, 1, 1), AX = new THREE.Vector3(), col = new THREE.Color();
 const h3 = (a, b, c) => { const v = Math.sin(a * 12.9898 + b * 78.233 + c * 37.719) * 43758.5453; return v - Math.floor(v); };
 /** yerli nöqtədə (x,y,z) kuzovu d istiqamətinə basır */
-export function dent(car, x, y, z, dx, dz, amt) {
-  const g = car.body.geometry, p = g.attributes.position, n = g.attributes.normal; g.o ||= { p: p.array.slice(), n: n.array.slice() }; const a = p.array, o = g.o.p, R = .75 + amt * 1.1, l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l;
+export function dent(car, x, y, z, dx, dz, amt) { for (const m of car.skin || [car.body]) { if (m.shared) { m.geometry = m.geometry.clone(); m.shared = false; } press(m.geometry, x, y, z, dx, dz, amt); } }
+function press(g, x, y, z, dx, dz, amt) {
+  const p = g.attributes.position, n = g.attributes.normal; g.o ||= { p: p.array.slice(), n: n.array.slice() }; const a = p.array, o = g.o.p, R = .75 + amt * 1.1, l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l;
   for (let t = 0; t < a.length; t += 9) { let hit = 0; for (let q = 0; q < 9; q += 3) { const i = t + q, X = a[i], Y = a[i + 1], Z = a[i + 2], d = Math.hypot(X - x, (Y - y) * .8, Z - z); if (d > R) continue; hit = 1; const kx = Math.round(o[i] * 9), ky = Math.round(o[i + 1] * 9), kz = Math.round(o[i + 2] * 9), r = h3(kx, ky, kz), f = Math.pow(1 - d / R, 1.3) * amt * (.55 + .9 * r); a[i] += dx * f + (h3(kz, kx, ky) - .5) * f * .55; a[i + 1] += (h3(ky, kz, kx) - .35) * f * .5; a[i + 2] += dz * f + (r - .5) * f * .4; const ex = a[i] - o[i], ey = a[i + 1] - o[i + 1], ez = a[i + 2] - o[i + 2], e = Math.hypot(ex, ey, ez); if (e > .5) { const k = .5 / e; a[i] = o[i] + ex * k; a[i + 1] = o[i + 1] + ey * k; a[i + 2] = o[i + 2] + ez * k; } }
     if (hit) { const ux = a[t + 3] - a[t], uy = a[t + 4] - a[t + 1], uz = a[t + 5] - a[t + 2], vx = a[t + 6] - a[t], vy = a[t + 7] - a[t + 1], vz = a[t + 8] - a[t + 2]; let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const L = Math.hypot(nx, ny, nz); if (L > 1e-7) for (let q = 0; q < 9; q += 3) { const i = t + q, N = n.array, bx = N[i] * .35 + nx / L * .65, by = N[i + 1] * .35 + ny / L * .65, bz = N[i + 2] * .35 + nz / L * .65, b = Math.hypot(bx, by, bz) || 1; N[i] = bx / b; N[i + 1] = by / b; N[i + 2] = bz / b; } } }
   p.needsUpdate = n.needsUpdate = true;
 }
-export function repair(car) { const g = car.body.geometry; if (g.o) { g.attributes.position.array.set(g.o.p); g.attributes.normal.array.set(g.o.n); g.attributes.position.needsUpdate = g.attributes.normal.needsUpdate = true; } if (car.mat) car.mat.u.crk.value = 0; }
+export function repair(car) { for (const { geometry: g } of car.skin || [car.body]) if (g.o) { g.attributes.position.array.set(g.o.p); g.attributes.normal.array.set(g.o.n); g.attributes.position.needsUpdate = g.attributes.normal.needsUpdate = true; } if (car.mat) car.mat.u.crk.value = 0; }
 
 /* ---- qırıntı və tüstü ---- */
 const N = 170, bits = []; let im, puffs = [], head = 0, smT = 0;

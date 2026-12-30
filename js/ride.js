@@ -13,7 +13,7 @@ export const cars = []; export const ride = { on: null, pts: null, i: 0, v: 0, b
 let sc;
 /** yolun sağ kənarında ən yaxın boş yer */
 function kerb(x, z, big) { let b = null, e = 1e18; for (const n of C.nodesNear(x, z, 260)) for (const q of n.e) { if (q.r.w < (big ? 5.6 : 4.6) || q.d < 8) continue; const u = (q.to.x - n.x) / q.d, v = (q.to.z - n.z) / q.d; for (let t = 5; t < q.d - 3; t += 4) { const o = q.r.w / 2 - .7, a = n.x + u * t - v * o, c = n.z + v * t + u * o, d = (a - x) ** 2 + (c - z) ** 2; if (d > e || C.pushOut(a, c, 1.3) || C.roadDist(a, c, q.r).d < 1.5 || cars.some(k => Math.hypot(k.x - a, k.z - c) < 8)) continue; e = d; b = [a, c, Math.atan2(-u, -v)]; } } return b; }
-export function put(m, x, z, yaw, dy = .3) { m.position.set(x, ground(x, z) + dy, z); q0.setFromUnitVectors(U, C.surfN(x, z, 1.8)); m.quaternion.copy(q0.multiply(q1.setFromAxisAngle(U, yaw))); }
+export function put(m, x, z, yaw) { const s = C.stand(x, z, yaw); m.position.set(x, s.y, z); q0.setFromUnitVectors(U, s.n); m.quaternion.copy(q0.multiply(q1.setFromAxisAngle(U, yaw))); }
 function lamp(m, w, t) { const S = m.spec, y = X.at(S.top, 0) + .1, o = new THREE.Mesh(new THREE.BoxGeometry(w, .2, .22), [0, 1, 2, 3].map(() => std('#e9b51c')).concat([0, 1].map(() => { const x = text([[t, 1, '#111']], w, .2, '#f7c62a'); return std('#fff', { map: x, emissive: 0xffffff, emissiveMap: x, emissiveIntensity: .45 }); }))); o.position.set(0, y, 0); m.body.add(o); }
 export function make(kind, plate, color) { const m = X.playerCar(kind === 'taxi' ? id('klassik') : kind === 'bus' ? id('mikroavtobus') : 0, color, plate); if (kind === 'taxi') lamp(m, .62, 'TAKSİ'); m.lamp.visible = false; m.brake.visible = false; return m; }
 export function build(scene) {
