@@ -218,6 +218,13 @@ export function addBox(x, z, hw, hd, a, top) {
   for (let u = Math.floor((x - r) / OG); u <= Math.floor((x + r) / OG); u++) for (let v = Math.floor((z - r) / OG); v <= Math.floor((z + r) / OG); v++) {
     const k = key(u, v); (obH.get(k) || obH.set(k, []).get(k)).push(b);
   }
+  if (boxLog) boxLog.push(b);
+}
+/** xəritə xanası qurulanda qutuları siyahıya yazılır ki, xana silinəndə onlar da silinsin */
+let boxLog = null; export const logBoxes = l => { const o = boxLog; boxLog = l; return o; };
+export function dropBoxes(l) {
+  const S = new Set(l), K = new Set(); for (const b of l) { const r = Math.hypot(b.hw, b.hd); for (let u = Math.floor((b.x - r) / OG); u <= Math.floor((b.x + r) / OG); u++) for (let v = Math.floor((b.z - r) / OG); v <= Math.floor((b.z + r) / OG); v++) K.add(key(u, v)); }
+  for (const k of K) { const q = obH.get(k)?.filter(b => !S.has(b)); if (q?.length) obH.set(k, q); else obH.delete(k); }
 }
 /** Dairəni qutulardan itələyir; [dx,dz] və ya null */
 export function pushOut(x, z, r, y = -1e9) {
