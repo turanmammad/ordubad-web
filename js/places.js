@@ -6,6 +6,7 @@ import { brick, human, matte, paint } from './models.js';
 import { cumeRoom } from './cume.js';
 import { eminRoom } from './market.js';
 import { shopRoom } from './mekan.js';
+import { xanOtaq } from './qab.js';
 import { dukan, binaGiris, DKIND } from './dukan.js';
 import { qapOtaq, ramilOtaq } from './qapiciq.js';
 import { bagcaOtaq, xestexanaOtaq, evMuzey } from './otaq.js';
@@ -71,7 +72,7 @@ const ROOMS = {
   cume: () => room({ sky: '#fff1e0', gnd: '#54443a', amb: 1.05, hw: 13, hd: 10.4, start: [0, 9, 0], exit: [0, 10], az: 'Ordubad Cümə məscidi', en: 'Juma Mosque, Ordubad', info: [[0, 0, 'Səkkizbucaqlı sütunlar, kərpic tağlar və rəngli vitraj pəncərələr. Zal real fotolara əsasən qurulub.', 'Octagonal columns, brick arches and stained glass. The hall is built from real photos.', 3.4], [0, 8.6, 'Girişdəki kitabə 1604-cü ilə, Şah I Abbasın dövrünə aiddir: şəhər göstərdiyi müqavimətə görə vergidən azad edilib.', 'The inscription at the entrance dates from 1604, under Shah Abbas I, who freed the town from taxes for its resistance.', 2.4]], build: r => cumeRoom(r, archWall) }),
   emin: () => room({ sky: '#fff0d8', gnd: '#6b4a38', amb: 1.25, ch: 20, hw: 12, hd: 16, start: [0, 14.6, 0], exit: [0, 15.6], az: 'Emin Şadlıq Sarayı', en: 'Emin wedding hall', info: [], build: eminRoom }),
   bag: () => room(bagcaOtaq()), xes: () => room(xestexanaOtaq()), mso: () => room(evMuzey('mso')), mts: () => room(evMuzey('mts')),
-  xanst: () => room({ sky: '#ffffff', gnd: '#8a8478', amb: 1.5, ch: 8, hw: 9, hd: 7, start: [0, 5.8, 0], exit: [0, 6.6], az: 'Xan Store: ev ləvazimatı, 1 manatlıq', en: 'Xan Store: household goods for 1 manat', info: [], build: shopRoom('xan') }),
+  xanst: () => room(xanOtaq()),
   mag: () => room({ sky: '#ffffff', gnd: '#8a8478', amb: 1.5, ch: 8, hw: 9, hd: 7, start: [0, 5.8, 0], exit: [0, 6.6], az: 'Market', en: 'Grocery shop', info: [], build: shopRoom('market') }),
   meb: () => room({ sky: '#ffffff', gnd: '#8a8478', amb: 1.5, ch: 8, hw: 9, hd: 7, start: [0, 5.8, 0], exit: [0, 6.6], az: 'Mebel salonu', en: 'Furniture shop', info: [], build: shopRoom('mebel') }),
   apt: () => room({ sky: '#ffffff', gnd: '#8a8478', amb: 1.6, ch: 8, hw: 9, hd: 7, start: [0, 5.8, 0], exit: [0, 6.6], az: 'Aptek', en: 'Pharmacy', info: [], build: shopRoom('aptek') }),
@@ -130,7 +131,7 @@ export function teaTick(dt, t, cam) {
 
 /* ---------- içəridə gəzinti ---------- */
 const built = {}; export const inn = { on: null, x: 0, z: 0, yaw: 0, pitch: 0, bob: 0 };
-export function enterRoom(id, env) { const r = built[id] ||= ROOMS[id](); r.S.environment = env; r.S.environmentIntensity = .35; inn.on = r; r.id = id; [inn.x, inn.z, inn.yaw] = r.start; inn.pitch = 0; return r; }
+export function enterRoom(id, env) { for (const k in built) if (k !== id) { built[k].S.traverse(o => { if (o.geometry && !o.isSkinnedMesh) o.geometry.dispose(); const m = o.material; if (m?.map && !o.isSkinnedMesh) m.map.dispose(); }); delete built[k]; } /* yaddaşda yalnız son otaq qalır */ const r = built[id] ||= ROOMS[id](); r.S.environment = env; r.S.environmentIntensity = .35; inn.on = r; r.id = id; [inn.x, inn.z, inn.yaw] = r.start; inn.pitch = 0; return r; }
 export function walkRoom(dt, sx, sy, run, look, cam) {
   const r = inn.on; r.tick?.(dt, inn.t = (inn.t || 0) + dt); const a = inn.yaw + look.y, v = (run ? 4.2 : 2.3) * dt; let x = inn.x + (-Math.sin(a) * sy + Math.cos(a) * sx) * v, z = inn.z + (-Math.cos(a) * sy - Math.sin(a) * sx) * v; x = clamp(x, -r.hw + .55, r.hw - .55); z = clamp(z, -r.hd + .55, r.hd - .55);
   for (const [cx, cz, hw, hd] of r.col) { const dx = x - cx, dz = z - cz; if (Math.abs(dx) < hw && Math.abs(dz) < hd) { if (hw - Math.abs(dx) < hd - Math.abs(dz)) x = cx + Math.sign(dx || 1) * hw; else z = cz + Math.sign(dz || 1) * hd; } }
