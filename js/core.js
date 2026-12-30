@@ -6,7 +6,8 @@ export const LAT0 = 38.9083, LON0 = 46.0236;
 export const MOBILE = matchMedia('(pointer:coarse)').matches || innerWidth < 760;
 
 /** yüngül rejim: telefon əvvəlki açılışda yarımçıq qalıbsa özü yandırılır */
-export let LITE = false; try { LITE = MOBILE && (sessionStorage.getItem('nx-boot') === '1' || localStorage.getItem('nx-lite') === '1'); if (LITE) localStorage.setItem('nx-lite', '1'); if (MOBILE) sessionStorage.setItem('nx-boot', '1'); } catch { }
+/* Yüngül rejim yalnız real çöküşdən sonra və 1 gün müddətinə (əvvəl həmişəlik qalırdı: telefon bir dəfə ilişəndə oyun bir daha tam keyfiyyətə qayıtmırdı). */
+export let LITE = false; try { localStorage.removeItem('nx-lite'); const ts = +localStorage.getItem('nx-lite2') || 0, crash = sessionStorage.getItem('nx-boot') === '1'; LITE = MOBILE && (crash || Date.now() - ts < 864e5); if (MOBILE && crash) localStorage.setItem('nx-lite2', '' + Date.now()); if (MOBILE) sessionStorage.setItem('nx-boot', '1'); } catch { }
 export const booted = () => { try { sessionStorage.removeItem('nx-boot'); } catch { } };
 addEventListener('pagehide', booted); document.addEventListener('visibilitychange', () => { if (document.hidden) booted(); });
 /** şəbəkə kəsiləndə üç dəfə yenidən cəhd */

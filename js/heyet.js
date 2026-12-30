@@ -14,13 +14,14 @@ const HUE = ['#e2483d', '#2f8fc4', '#f0b82c', '#3d9a4a', '#7a4fb5', '#ef7d2e'];
 function dalan(scene) {
   const R2 = C.rng(78);
   const L = [[-617, 14], [-620, 45], [-624, 79], [-640, 86], [-660, 92], [-686, 98], [-705, 100]]; asphalt(scene, L, 3.6, '#9a958c', .09); for (const [x, z] of L) W.keeps.push([x, z, 4.5]);
+  /* ikinci giriş (peyk): Cəlil Məmmədquluzadə küçəsindən bağça hasarı ilə iki mərtəbəli ev arasından keçib arxadakı meydana və həyət evlərinə çıxan keçid */ const L2 = [[-588, 133], [-597, 128.5], [-607, 123], [-617, 118], [-627, 112.5], [-640, 104], [-655, 96], [-660, 92]]; asphalt(scene, L2, 3.4, '#9a958c', .09); for (const [x, z] of L2) W.keeps.push([x, z, 3]);
   const ev = (x, z, ry, w, d, fl, wall, roof, gw = 9) => { const S = new Site(scene, x, z, ry), m = S.m; clear(S, w + 3, -d / 2 - 2, d / 2 + gw, 420); W.keeps.push([x, z, Math.max(w, d) * .6 + 3]); bina(S, 0, 0, w, d, fl, wall, roof, { trim: '#b8a488', win: 3.2, door: 1 });
     /* həyət: küçə tərəfdə suvaqlı hasar və dəmir darvaza, yanlarda setka, içində meyvə ağacları, tənək */ const v = d / 2 + gw, y = S.h(0, v); for (const [a, b] of [[-w / 2 - 1, -2.2], [2.2, w / 2 + 1]]) { const c = (a + b) / 2, l = b - a; m.box(l, 1.9, .3, '#e4dccb', { x: c, y: Math.min(S.h(a, v), S.h(b, v), y) + .8, z: v }); m.box(l + .1, .1, .42, '#c9b896', { x: c, y: Math.min(S.h(a, v), S.h(b, v), y) + 1.78, z: v }); S.col(c, v, l, .4, 1.9); }
     m.box(4.4, 2.1, .08, ['#3f6b8f', '#7a3b2e', '#3d6b4a', '#5b5f63'][(Math.abs(x) | 0) % 4], { x: 0, y: y + 1.05, z: v }); for (const e of [-2.25, 2.25]) m.box(.4, 2.5, .4, '#d8cfbd', { x: e, y: y + 1.2, z: v }); for (let q = 0; q < 9; q++) m.box(.05, .6, .1, '#2b2f31', { x: -1.9 + q * .48, y: y + 1.85, z: v + .06 });
     for (const e of [-1, 1]) fence(S, [[e * (w / 2 + 1), v], [e * (w / 2 + 1), -d / 2 - 1.5]], '#6d7477', 1.6); fence(S, [[-w / 2 - 1, -d / 2 - 1.5], [w / 2 + 1, -d / 2 - 1.5]], '#6d7477', 1.6);
     for (let i = 0; i < 3; i++) tree(S, -w / 2 + 2 + i * (w - 4) / 2, d / 2 + gw * .55, 4.2 + R2() * 1.6); { const yy = S.h(w / 4, d / 2 + 2.6); for (const e of [-1, 1]) m.cyl(.05, .05, 2.3, '#5b4a3a', { x: w / 4 + e * 1.6, y: yy + 1.15, z: d / 2 + 3.2 }, 6); m.box(3.4, .06, 2.6, '#3f6b2e', { x: w / 4, y: yy + 2.3, z: d / 2 + 2.2 }); }
     S.done(); };
-  ev(-682, 71, -.35, 20, 10.5, 2, '#e2d6c0', '#9aa3a8'); ev(-692, 117, Math.PI - .17, 17, 11, 1, '#ddd0b8', '#a7a49c'); ev(-620, 129, Math.PI - .45, 22, 12, 2, '#e6dccb', '#b5b0a6', 7); ev(-688, 150, Math.PI - .2, 18, 10, 1, '#d9cbb2', '#8f989c', 6);
+  ev(-682, 71, -.35, 20, 10.5, 2, '#e2d6c0', '#9aa3a8'); ev(-692, 117, Math.PI - .17, 17, 11, 1, '#ddd0b8', '#a7a49c'); ev(-620, 129, -.45, 22, 12, 2, '#e6dccb', '#b5b0a6', 7); ev(-688, 150, Math.PI - .2, 18, 10, 1, '#d9cbb2', '#8f989c', 6);
   for (const [x, z, a] of [[-650, 89, 1.9], [-675, 96, 1.6]]) MK.walker({ w: (u, v) => [x + u, z + v], h: (u, v) => C.surface(x + u, z + v) }, [[-6, -1], [8, 2]], .8, 6);
 }
 export function build(scene) {

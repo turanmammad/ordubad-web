@@ -82,7 +82,10 @@ export function plane() {
   /* pərvanə: spinner, iki pər, sürətdə şəffaf disk */
   g.prop = new THREE.Group(); const pk = new Kit(); pk.add(new THREE.LatheGeometry([[0, -.36], [.08, -.33], [.15, -.22], [.19, -.06], [.2, .02], [0, .02]].map(p => new THREE.Vector2(...p)), 18).rotateX(-Math.PI / 2), W, {}, P);
   for (const s of [-1, 1]) { const bl = new THREE.BoxGeometry(1, 1, 1), A = bl.attributes.position; for (let i = 0; i < A.count; i++) { const t = A.getY(i) + .5; A.setXYZ(i, A.getX(i) * (.13 - .05 * t * t), s * (.12 + t * .84), A.getZ(i) * .03); } bl.computeVertexNormals(); pk.add(bl, '#26292b', { z: -.08, ry: s * .3 }, [.3, .5, 0, 0]); pk.box(.08, .07, .032, '#e8c21c', { y: s * .92, z: -.08, ry: s * .3 }); }
-  const pm = mesh(pk); pm.castShadow = false; const disc = new THREE.Mesh(new THREE.CircleGeometry(.98, 32), new THREE.MeshBasicMaterial({ color: 0xcccccc, transparent: true, opacity: .14, side: THREE.DoubleSide, depthWrite: false })); disc.position.z = -.08; g.prop.add(pm, disc); g.prop.position.z = -3.06; g.add(g.prop); return g;
+  const pm = mesh(pk); pm.castShadow = false; const disc = new THREE.Mesh(new THREE.CircleGeometry(.98, 32), new THREE.MeshStandardMaterial({ color: 0xb0b0b0, roughness: .7, transparent: true, opacity: .13, side: THREE.DoubleSide, depthWrite: false })); disc.position.z = -.08; g.prop.add(pm, disc); g.prop.position.z = -3.06; g.add(g.prop);
+  /* naviqasiya işıqları: sol qırmızı, sağ yaşıl, quyruq ağ; qanad uclarında ağ strob */
+  const nl = (x, y, z, r, gg, b, s = .07) => { const m = new THREE.Mesh(new THREE.SphereGeometry(s, 10, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(r, gg, b) })); m.position.set(x, y, z); m.castShadow = false; g.add(m); return m; };
+  nl(-5.56, 1.44, -1.0, 9, .3, .2, .11); nl(5.56, 1.44, -1.0, .2, 7, 1, .11); nl(0, .62, 4.62, 5, 5, 5, .08); g.strobe = [nl(-5.56, 1.46, -.7, 20, 20, 20, .13), nl(5.56, 1.46, -.7, 20, 20, 20, .13)]; return g;
 }
 /* ---- insan ---- */
 const LT = (P, n = 14) => new THREE.LatheGeometry(P.map(p => new THREE.Vector2(...p)), n);
