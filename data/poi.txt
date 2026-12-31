@@ -103,7 +103,7 @@ Dövlət İmtahan Mərkəzi|g|-53517|-33771
 11 nömrəli uşaq bağçası|e|-53202|-31765
 Televiziya və Radio Komitəsi|g|-52981|-33628
 Duzdağ Fizioterapiya Mərkəzi|h|-60921|-41929
-Duzdağ Hotel|l|-59646|-40725
+Duzdağ Hotel|l|-59668|-40744
 Azercell|b|-562|531
 Azercell|b|-89836|-71836
 Azercell|b|-52921|-33338

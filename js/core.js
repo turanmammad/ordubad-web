@@ -94,6 +94,8 @@ export function blendEdges() {
   one(REG, OUT, [OUT], 10);
   for (const g of [...RAY, ASA, BIL, CITY, ORD]) one(g, REG, [REG, OUT], 16);
 }
+/** Duzdağ oteli kompleksi: 160 m tora sığmayan terras üçün 800 m-lik 12.5 m zona. Hündürlüyünü ümumi relyefdən alır, sonra duzdag.js hamarlayır */
+export function kicik() { const g = Object.assign(grid('z12', -60000, -41440, 12.5, 65, .1), { zi: 12, kic: true }); for (let j = 0; j < g.n; j++) for (let i = 0; i < g.n; i++) g.H[j * g.n + i] = tri(REG, g.x0 + i * g.cell, g.z0 + j * g.cell); RAY.push(g); ZONES.push(g); }
 export const inGrid = (g, x, z) => x > g.x0 && z > g.z0 && x < g.x0 + g.size && z < g.z0 + g.size;
 export const gridAt = (x, z) => inGrid(ORD, x, z) ? ORD : inGrid(CITY, x, z) ? CITY : inGrid(BIL, x, z) ? BIL : inGrid(ASA, x, z) ? ASA : inGrid(REG, x, z) ? RAY.find(g => inGrid(g, x, z)) || REG : OUT;
 export const ground = (x, z) => tri(gridAt(x, z), x, z);
