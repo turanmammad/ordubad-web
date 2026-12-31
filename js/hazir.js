@@ -1,6 +1,6 @@
 // Hazır real modellər (Sketchfab, CC BY 4.0): ZAZ-968M (romunql), Changan UNI-V (GARAGISTA), Mercedes W202 (Xico CGI), Jetour T2 (Doniyor 3D), BMW M5 F90 (Res1n), BMW X5 G05 (GT Cars: Hyperspeed), Mercedes G-Class (ItsDiyor), BMW Z8 (Nieve5677) və Porsche 911 Mansory (ayatishan121). Yalnız maşın yaxında olanda yüklənir.
 import * as THREE from 'three';
-import { bend } from './core.js';
+import { bend, LITE } from './core.js';
 import { env } from './world.js';
 import { driverGeo, glassMat } from './vaz.js';
 const LIB = 'https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/loaders/GLTFLoader.js', PHONE = matchMedia('(pointer:coarse)').matches;
@@ -18,7 +18,7 @@ export const META = {
 const V = {}, wait = {}; export const ready = k => !!V[k];
 
 const hook = (m, key, f) => { m.onBeforeCompile = s => { Object.assign(s.uniforms, bend); f(s); }; m.customProgramCacheKey = () => key; return m; };
-const lak = () => PHONE ? new THREE.MeshStandardMaterial() : new THREE.MeshPhysicalMaterial({ clearcoat: 1, clearcoatRoughness: .04 });
+const lak = () => LITE ? new THREE.MeshStandardMaterial() : new THREE.MeshPhysicalMaterial({ clearcoat: 1, clearcoatRoughness: .04 });
 const COAT = ['#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\nmaterial.clearcoat*=pnt;material.clearcoatF90=.3;\n#endif'];
 /** ZAZ-dan başqa hamısı: hər təpədə rəng + (metal, kələ-kötürlük, boya payı, işıq növü) */
 function vertMat(col) {
