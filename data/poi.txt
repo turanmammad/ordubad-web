@@ -218,7 +218,6 @@ Düz market|b|-588|781
 Baytarlıq Apteki|h|-615|603
 Aviakassa|o|-344|190
 Ordubad uşaq bağçası|e|-577|72
-Kompüter məktəbi|e|-965|868
 Aza körpüsü|m|-17427|-2312
 Karvan restoranı|c|-16991|-3074
 Biləv kənd tam orta məktəbi|e|-15648|-18852
@@ -232,7 +231,7 @@ Ordubad Buzxanası|m|-341|374
 Melisa Ordubad restoranı|c|-560|528
 Hacı Məmmədəli məscidi|w|-96|41
 Gəmiqaya Holding|o|-257|1136
-Region Tədris Mərkəzi|e|-651|827
+Kompüter məktəbi|e|-651|827
 Ambaras çinarı|p|-457|-189
 Tarix-Diyarşünaslıq Muzeyi (Qeysəriyyə)|m|-121|-184
 Samirin dükanı|b|108|-173
