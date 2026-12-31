@@ -18,6 +18,7 @@ export function yollar() {
     else { r.p.shift(); while (Math.hypot(r.p[0][0] - O[0], r.p[0][1] - O[1]) < RR + 1) r.p.shift(); const q = r.p[0], l = Math.hypot(q[0] - O[0], q[1] - O[1]); r.p.unshift([O[0] + (q[0] - O[0]) / l * RR, O[1] + (q[1] - O[1]) / l * RR]); } }
   for (const r of at(-667, 798)) { const p = r.p, l = p[p.length - 1]; if (Math.hypot(l[0] + 667, l[1] - 798) < 2) l[1] = 805; }
   const p = []; for (let i = 0; i <= 32; i++) { const t = i / 32 * Math.PI * 2; p.push([O[0] + Math.cos(t) * RR, O[1] - Math.sin(t) * RR]); } C.roads.push({ k: 'S', name: '', w: 8, p, ring: 1, sk: 0 });
+  /* blok girişlərinin qabağına küçə divarı düşməsin (küçələr binalardan əvvəl qurulur) */ for (const [a, b, n] of [[[-769.6, 1223.7], [-697.6, 1275], [.58, -.815]], [[-681, 1280], [-619.5, 1307.6], [.41, -.912]]]) for (let i = 0; i <= 14; i++) W.keeps.push([lerp(a[0], b[0], i / 14) + n[0] * 4, lerp(a[1], b[1], i / 14) + n[1] * 4, 4]);
   /* beşmərtəbələrin döngəsi divardan aralanır, iki korpusun arasındakı yol öz yerinə çəkilir */
   for (const r of at(-779, 1220)) { if (Math.hypot(r.p[0][0] + 779, r.p[0][1] - 1220) > 2) r.p.reverse(); r.p.splice(0, r.p.length, [-779, 1220], [-777, 1214.5], [-770, 1214.5], [-765.5, 1218], [-694.5, 1268.5], [-689, 1268]); }
   for (const r of C.roads) for (const q of r.p) for (const [a, b, c, d] of [[-620, 1318, -616.5, 1319], [-619, 1317, -615, 1316.5], [-618, 1315, -614.5, 1314], [-617, 1313, -613.5, 1311]]) if (Math.hypot(q[0] - a, q[1] - b) < .8) { q[0] = c; q[1] = d; break; }
