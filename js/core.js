@@ -7,9 +7,10 @@ export const MOBILE = matchMedia('(pointer:coarse)').matches || innerWidth < 760
 
 /** yüngül rejim: telefon əvvəlki açılışda yarımçıq qalıbsa özü yandırılır */
 /* Yüngül rejim yalnız real çöküşdən sonra və 1 gün müddətinə (əvvəl həmişəlik qalırdı: telefon bir dəfə ilişəndə oyun bir daha tam keyfiyyətə qayıtmırdı). */
-export let LITE = false; try { localStorage.removeItem('nx-lite'); const ts = +localStorage.getItem('nx-lite2') || 0, crash = sessionStorage.getItem('nx-boot') === '1'; LITE = MOBILE && (crash || Date.now() - ts < 864e5); if (MOBILE && crash) localStorage.setItem('nx-lite2', '' + Date.now()); if (MOBILE) sessionStorage.setItem('nx-boot', '1'); } catch { }
-export const booted = () => { try { sessionStorage.removeItem('nx-boot'); } catch { } };
-addEventListener('pagehide', booted); document.addEventListener('visibilitychange', () => { if (document.hidden) booted(); });
+export let LITE = false; try { localStorage.removeItem('nx-lite'); const ts = +localStorage.getItem('nx-lite2') || 0, crash = sessionStorage.getItem('nx-boot') === '1'; LITE = MOBILE && (crash || Date.now() - ts < 864e5); if (MOBILE && crash) localStorage.setItem('nx-lite2', '' + Date.now()); if (MOBILE) setBoot(); } catch { }
+/* bayraq bütün oyun boyu qalır, yalnız normal çıxışda və səhifə gizlənəndə silinir: oyunun ortasındakı çöküş də tutulur */ function setBoot() { try { if (MOBILE) sessionStorage.setItem('nx-boot', '1'); } catch { } }
+const cix = () => { try { sessionStorage.removeItem('nx-boot'); } catch { } };
+addEventListener('pagehide', cix); addEventListener('pageshow', setBoot); document.addEventListener('visibilitychange', () => document.hidden ? cix() : setBoot());
 /** şəbəkə kəsiləndə üç dəfə yenidən cəhd */
 export async function get(u, n = 3) { for (let i = 0; ; i++) { try { const r = await fetch(u); if (!r.ok) throw new Error(u); return r; } catch (e) { if (i >= n - 1) throw e; await new Promise(q => setTimeout(q, 700 * (i + 1))); } } }
 
@@ -53,8 +54,14 @@ export const img = async src => { const r = await get(src), u = URL.createObject
 export function pixels(im, w = im.width, h = im.height) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, w, h);
-  return g.getImageData(0, 0, w, h).data;
+  const d = g.getImageData(0, 0, w, h).data; c.width = c.height = 0; return d;
 }
+/** telefon: iOS kanvas yaddaşını ayrıca məhdudlaşdırır. Şəkil GPU-ya gedən kimi kanvas boşaldılır (yenidən çəkilən ekranlarda işlətmə) */
+export const BOS = { on: MOBILE };
+/** telefon: atributların CPU nüsxəsi GPU-ya gedəndən sonra buraxılır (yalnız sonradan oxunmayan və dəyişməyən həndəsə üçün) */
+function bosalt() { this.array = new this.array.constructor(0); }
+export const bos = (g, ...K) => { if (BOS.on) { g.userData.bos = true; for (const k of K) (k === 'index' ? g.index : g.attributes[k])?.onUpload(bosalt); } return g; };
+export const once = t => { if (MOBILE) { t.userData.bos = true; t.onUpdate = () => { t.onUpdate = null; const c = t.image; if (c instanceof HTMLCanvasElement) c.width = c.height = 0; }; } return t; };
 
 /* ---------- relyef: iki dəqiq zona (25 m), bütün MR (160 m), ətraf ölkələr (800 m) ---------- */
 const grid = (name, x0, z0, cell, n, q) => ({ name, x0, z0, cell, n, q, size: cell * (n - 1), H: new Float32Array(n * n) });

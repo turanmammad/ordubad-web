@@ -131,7 +131,7 @@ export function teaTick(dt, t, cam) {
 
 /* ---------- içəridə gəzinti ---------- */
 const built = {}; export const inn = { on: null, x: 0, z: 0, yaw: 0, pitch: 0, bob: 0 };
-export function enterRoom(id, env) { for (const k in built) if (k !== id) { built[k].S.traverse(o => { if (o.geometry && !o.isSkinnedMesh) o.geometry.dispose(); const m = o.material; if (m?.map && !o.isSkinnedMesh) m.map.dispose(); }); delete built[k]; } /* yaddaşda yalnız son otaq qalır */ const r = built[id] ||= ROOMS[id](); r.S.environment = env; r.S.environmentIntensity = .35; inn.on = r; r.id = id; [inn.x, inn.z, inn.yaw] = r.start; inn.pitch = 0; return r; }
+export function enterRoom(id, env) { for (const k in built) if (k !== id) { built[k].S.traverse(o => { if (o.geometry && !o.isSkinnedMesh && !o.geometry.userData.bos) o.geometry.dispose(); const m = o.material; if (m?.map && !o.isSkinnedMesh && !m.map.userData.bos) m.map.dispose(); }); delete built[k]; } /* yaddaşda yalnız son otaq qalır */ const r = built[id] ||= ROOMS[id](); r.S.environment = env; r.S.environmentIntensity = .35; inn.on = r; r.id = id; [inn.x, inn.z, inn.yaw] = r.start; inn.pitch = 0; return r; }
 export function walkRoom(dt, sx, sy, run, look, cam) {
   const r = inn.on; r.tick?.(dt, inn.t = (inn.t || 0) + dt); const a = inn.yaw + look.y, v = (run ? 4.2 : 2.3) * dt; let x = inn.x + (-Math.sin(a) * sy + Math.cos(a) * sx) * v, z = inn.z + (-Math.cos(a) * sy - Math.sin(a) * sx) * v; x = clamp(x, -r.hw + .55, r.hw - .55); z = clamp(z, -r.hd + .55, r.hd - .55);
   for (const [cx, cz, hw, hd] of r.col) { const dx = x - cx, dz = z - cz; if (Math.abs(dx) < hw && Math.abs(dz) < hd) { if (hw - Math.abs(dx) < hd - Math.abs(dz)) x = cx + Math.sign(dx || 1) * hw; else z = cz + Math.sign(dz || 1) * hd; } }

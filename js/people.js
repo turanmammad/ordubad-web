@@ -24,11 +24,17 @@ export async function load(few) {
     })); ready = true;
   } catch (e) { console.warn('ppl', e); ready = false; }
 }
-/** hazır izdiham: hər slot bir adam */
+/** hazır izdiham: hər slot bir adam. Matrislər ayrıca saxlanır, hər kadrda yalnız görünən və kölgəsi düşən adamlar GPU buferinə sıxılır */
+export const crowds = [];
 export function crowd(scene, cap, seed = 0) {
-  const N = ch.length, slot = [], cnt = Array(N).fill(0); for (let i = 0; i < cap; i++) { const k = (i * 7 + seed + (i / N | 0)) % N; slot.push([k, cnt[k]++]); } const col = new THREE.Color();
-  const M = ch.map((c, k) => { const g = share(c.lo); const a = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1, cnt[k]) * 4), 4); g.setAttribute('aF', a); const m = new THREE.InstancedMesh(g, c.mat, Math.max(1, cnt[k])); m.count = cnt[k]; m.customDepthMaterial = c.dep; m.castShadow = true; m.frustumCulled = false; for (let i = 0; i < cnt[k]; i++) { const v = .82 + ((i * 37 + k * 13) % 10) / 45; m.setColorAt(i, col.setRGB(v, v * .985, v * .96)); m.setMatrixAt(i, new THREE.Matrix4().makeScale(0, 0, 0)); } scene.add(m); return m; });
-  return { M, set(i, mx) { const [k, j] = slot[i]; M[k].setMatrixAt(j, mx); }, clip(i, n, ph = 0, sp = 1) { const [k, j] = slot[i], c = ch[k].clip[n], r = n === 'walk' ? sp / c.v * c.n / c.d : c.n / c.d * sp, A = M[k].geometry.attributes.aF; if (A.getX(j) === c.s && Math.abs(A.getZ(j) - r) < .01) return; A.setXYZW(j, c.s, c.n, r, (A.getX(j) === c.s ? A.getW(j) : ph)); A.needsUpdate = true; }, flush() { for (const m of M) m.instanceMatrix.needsUpdate = true; } };
+  const N = ch.length, slot = [], by = ch.map(() => []); for (let i = 0; i < cap; i++) { const k = (i * 7 + seed + (i / N | 0)) % N; slot.push([k, by[k].length]); by[k].push(i); }
+  const X = new Float32Array(cap * 16), F = new Float32Array(cap * 4), V = new Float32Array(cap); for (let i = 0; i < cap; i++) { const [k, j] = slot[i]; V[i] = .82 + ((j * 37 + k * 13) % 10) / 45; }
+  const dyn = (n, s) => new THREE.InstancedBufferAttribute(new Float32Array(n * s), s).setUsage(THREE.DynamicDrawUsage);
+  const M = ch.map((c, k) => { const n = Math.max(1, by[k].length), g = share(c.lo); g.setAttribute('aF', dyn(n, 4)); const m = new THREE.InstancedMesh(g, c.mat, n); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.instanceColor = dyn(n, 3); m.count = 0; m.customDepthMaterial = c.dep; m.castShadow = true; m.frustumCulled = false; let all = 0; m.onBeforeShadow = () => { all = m.count; m.count = m.userData.sh; }; m.onAfterShadow = () => { m.count = all; }; m.userData.sh = 0; scene.add(m); return m; });
+  const api = { M, set(i, mx) { mx.toArray(X, i * 16); }, clip(i, n, ph = 0, sp = 1) { const c = ch[slot[i][0]].clip[n], r = n === 'walk' ? sp / c.v * c.n / c.d : c.n / c.d * sp, o = i * 4; if (F[o] === c.s && Math.abs(F[o + 2] - r) < .01) return; if (F[o] !== c.s) F[o + 3] = ph; F[o] = c.s; F[o + 1] = c.n; F[o + 2] = r; }, flush() { },
+    /** see(x,y,z,r): kadrdadır; sh(x,y,z,r): kölgə qutusundadır. Kölgə salanlar buferin əvvəlinə yazılır */
+    cut(see, sh) { for (let k = 0; k < N; k++) { const m = M[k]; if (!m.visible) continue; const A = m.instanceMatrix.array, B = m.geometry.attributes.aF.array, C = m.instanceColor.array; let n = 0; for (let pass = 0; pass < 2; pass++) { for (const i of by[k]) { const o = i * 16; if (X[o + 5] === 0) continue; const x = X[o + 12], y = X[o + 13] + .9, z = X[o + 14], s = sh(x, y, z, 1.4); if (pass ? s || !see(x, y, z, 1.4) : !s) continue; for (let q = 0; q < 16; q++) A[n * 16 + q] = X[o + q]; for (let q = 0; q < 4; q++) B[n * 4 + q] = F[i * 4 + q]; C[n * 3] = V[i]; C[n * 3 + 1] = V[i] * .985; C[n * 3 + 2] = V[i] * .96; n++; } if (!pass) m.userData.sh = n; } m.count = n; if (!n) continue; for (const [a, w] of [[m.instanceMatrix, 16], [m.geometry.attributes.aF, 4], [m.instanceColor, 3]]) { a.clearUpdateRanges(); a.addUpdateRange(0, n * w); a.needsUpdate = true; } } } };
+  crowds.push(api); return api;
 }
 const dummy = () => { const o = new THREE.Object3D(); return o; };
 /** tək adam; köhnə human() ilə eyni interfeys */
