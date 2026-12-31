@@ -92,7 +92,7 @@ for (const k in DKIND) ROOMS['d_' + k] = () => room(dukan(k)); ROOMS.d_qap = () 
 /* ---------- çayxana ---------- */
 const ARM = [[0, 0], [.026, 0], [.03, .006], [.031, .02], [.022, .045], [.021, .055], [.03, .085], [.033, .1]], TEA = [[0, .004], [.027, .006], [.028, .02], [.0195, .045], [.0185, .055], [.0265, .08], [0, .08]];
 const armG = L2(ARM), teaG = L2(TEA), armM = new THREE.MeshStandardMaterial({ color: '#eaf4f4', transparent: true, opacity: .13, roughness: .03, metalness: .1, depthWrite: false, side: THREE.DoubleSide }), teaM = new THREE.MeshStandardMaterial({ color: '#6e2002', emissive: '#5a1500', emissiveIntensity: .5, roughness: .25, envMapIntensity: .3 });
-const cup = () => { const g = new THREE.Group(), t = new THREE.Mesh(teaG, teaM), a = new THREE.Mesh(armG, armM); g.add(t, a); g.tea = t; return g; };
+export const cup = () => { const g = new THREE.Group(), t = new THREE.Mesh(teaG, teaM), a = new THREE.Mesh(armG, armM); g.add(t, a); g.tea = t; return g; };
 export const spots = [], T0 = [-77, -196]; let ppl = [], steam, myCup, bunt;
 export function buildTea(scene) {
   const k = new Kit(), m = new Kit(), O = [T0[0], ground(...T0), T0[1]], Y = (x, z) => ground(x + O[0], z + O[2]) - O[1] + .1, R = rng(77), tb = [[-7.5, 5.5], [-7.2, -4], [7, 7.5], [8.2, -1.2], [5.6, -8.4], [-3, -9], [13.5, 3.2], [14, -5.8]];
