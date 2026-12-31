@@ -125,7 +125,7 @@ export function parseVec(txt) {
   }
 }
 export const buildings = [], rblocks = [];
-export async function parseBlocks(buf) { const D = new Uint8Array(await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), g = k => (D[k] | D[k + 1] << 8 | D[k + 2] << 16) - 4194304; for (let i = 0; i + 11 <= D.length; i += 11) { const f = D[i + 8]; rblocks.push([g(i) / 4, g(i + 3) / 4, (D[i + 6] | (f & 3) << 8) / 4, (D[i + 7] | (f >> 2 & 3) << 8) / 4, D[i + 9] / 255 * Math.PI, (D[i + 10] & 127) / 5, f >> 4 & 7]); } }
+export async function parseBlocks(buf) { const D = new Uint8Array(await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), n = D.length / 11, b = (k, i) => D[k * n + i], g = (k, i) => b(k, i) | b(k + 1, i) << 8 | b(k + 2, i) << 16; /* sütun-sütun yazılıb, x və z əvvəlkindən fərqdir */ let x = 0, z = 0; for (let i = 0; i < n; i++) { x = x + g(0, i) & 0xffffff; z = z + g(3, i) & 0xffffff; const f = b(8, i); rblocks.push([(x - 4194304) / 4, (z - 4194304) / 4, (b(6, i) | (f & 3) << 8) / 4, (b(7, i) | (f >> 2 & 3) << 8) / 4, b(9, i) / 255 * Math.PI, (b(10, i) & 127) / 5, f >> 4 & 7]); } }
 export function parseBld(txt) {
   for (const line of txt.trim().split('\n')) {
     const [body, name, lv, h, type] = line.split('|'); let x = 0, z = 0;
