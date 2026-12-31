@@ -15,6 +15,7 @@
 <meta name="theme-color" content="#17262b">
 <meta name="claude:search" content="A 3D open-world simulation of the whole Nakhchivan Autonomous Republic at 1:1 scale, from Sadarak to Ordubad. Drive a car, fly a small plane or walk through real streets, follow a short guided story, change the time of day and search for a street. Azerbaijani and English. Similar to a city driving and flight simulator in the browser.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="preload" as="image" href="data/giris_en.webp" media="(min-aspect-ratio:1/1)" fetchpriority="high"><link rel="preload" as="image" href="data/giris_uz.webp" media="(max-aspect-ratio:999/1000)" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#fffaf0;--dim:#d8d2c4;--tile:#1d8f97;--apricot:#f0a04b;--veil:rgba(16,24,26,.86)}
@@ -24,8 +25,12 @@ html,body{height:100%;overflow:hidden;background:#17262b;color:var(--ink);font:1
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}button:focus-visible,input:focus-visible{outline:3px solid var(--apricot);outline-offset:2px}
 .sh{text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 14px rgba(0,0,0,.3)}
 #title{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(24px + env(safe-area-inset-top)) max(24px,5vw) calc(34px + env(safe-area-inset-bottom));background:linear-gradient(transparent 35%,rgba(13,22,25,.82))}
-#title h1{font-size:clamp(58px,14vw,160px);font-weight:700;line-height:.92;letter-spacing:-.035em}
+/* yüklənmə şəkli: oyunun öz kadrı; hazır olanda yerini canlı səhnəyə verir */
+#bg{position:absolute;inset:0;z-index:-1;overflow:hidden;transition:opacity 1.4s ease}#bg.get{opacity:0;pointer-events:none}#bg i{position:absolute;inset:0;background:url(data/giris_en.webp) center/cover,url(data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAADwBACdASogABIAPu1kq0+ppSOiMBgIATAdiUAWHYZYkWX6jNcMHolM5Waaxm0YoBQA/dJgpVMsmgb4tPwBjT+9iLiZzeM0HI8SF5LfQgLg8B8ZdzQilchhgsRVk3Qmb0PRIVvpIJWLBwILCiqnxpXYjcuSUUAzybwFcJxHvupJElREwBtUaJk3Izl9JaFzLgwJDiJ+ML257yWjUgLMx0JwgAAAAA==) center/cover;animation:yaxin 24s ease-out both}#bg::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(13,22,25,.82))}
+@media (max-aspect-ratio:999/1000){#bg i{background-image:url(data/giris_uz.webp),url(data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAAAQBQCdASoSACAAPu1qrVCppaQiqAqpMB2JQBOiP/wKwwmCcJqgLX0EPYGMKGLuRS0AAP5j8GQaFWxeftNqpnB9/rWwWdizjficEicN0+YMvF++0UESBUx1/RGJJTwsvF69lqmHNjNnhEG8JPykK2m0j+PhU1GVnk+Tmq4wwVFI2NyoqZOZU3Vy8zxWr74kuDXhrovTA1+1iHGKHLQUDbgOYYsZWsTXajG44Zy1EAAAAA==)}}@keyframes yaxin{from{transform:scale(1.09)}to{transform:none}}@media (prefers-reduced-motion:reduce){#bg i{animation:none}}
+#title h1{font-size:min(clamp(58px,14vw,160px),26vh);font-weight:700;line-height:.92;letter-spacing:-.035em}
 #title p{font-size:clamp(16px,2.2vw,21px);max-width:34em;margin:clamp(20px,3vw,40px) 0 24px;color:var(--dim)}
+@media (max-height:480px){#title{padding-bottom:calc(14px + env(safe-area-inset-bottom))}#title p{font-size:15px;margin:8px 0 8px}#ptxt{margin-top:6px}}
 #go{display:flex;gap:12px;flex-wrap:wrap}#go button{padding:12px 30px;font-size:18px;font-weight:600;background:var(--tile);border-radius:4px}#go button+button{background:rgba(255,250,240,.16)}#go button:hover{filter:brightness(1.12)}
 #prog{height:4px;max-width:420px;background:rgba(255,250,240,.22)}#prog i{display:block;height:100%;width:2%;background:var(--apricot);transition:width .3s}#ptxt{margin:10px 0 0;font-size:16px;min-height:1.5em}
 .lang{position:fixed;z-index:6;top:calc(10px + env(safe-area-inset-top));right:14px}.lang button{padding:0 10px;opacity:.65;font-weight:600}.lang [aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
@@ -103,7 +108,7 @@ body[data-mode=plane]:has(#pfd:not([hidden])) #spdb{background:none}body[data-mo
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
 </head><body>
 <canvas id="gl" tabindex="-1" aria-label="Naxçıvan 3D"></canvas>
-<section id="title"><h1 class="sh">Naxçıvan</h1><p class="sh" data-t="sub">Sədərəkdən Ordubada, bütün muxtar respublika 1:1 miqyasda</p><div id="prog"><i></i></div><div id="ptxt" role="status">Relyef açılır</div><p id="upd"><span data-t="upd">Yenilənmə</span>: 31.12.2026, 13:35</p><div id="go" hidden><button data-go="story" data-t="start">Başla</button><button data-go="free" data-t="free">Sərbəst gəzinti</button></div><p id="tatt">© OpenStreetMap contributors · Sentinel-2 cloudless, EOX · Overture Maps</p></section>
+<section id="title"><div id="bg" aria-hidden="true"><i></i></div><h1 class="sh">Naxçıvan</h1><p class="sh" data-t="sub">Sədərəkdən Ordubada, bütün muxtar respublika 1:1 miqyasda</p><div id="prog"><i></i></div><div id="ptxt" role="status">Relyef açılır</div><p id="upd"><span data-t="upd">Yenilənmə</span>: 31.12.2026, 13:50</p><div id="go" hidden><button data-go="story" data-t="start">Başla</button><button data-go="free" data-t="free">Sərbəst gəzinti</button></div><p id="tatt">© OpenStreetMap contributors · Sentinel-2 cloudless, EOX · Overture Maps</p></section>
 <div class="lang"><button data-lang="az">AZ</button><button data-lang="en">EN</button></div>
 <div class="hud sh"><div id="top"><div><div id="where"></div><div id="ray"></div><div id="poi" hidden></div><div id="altv"></div><div id="goal" hidden></div></div><div class="bar">
 <button class="ic" data-mode="car"><svg viewBox="0 0 24 24"><path d="M3 16v-3l2-1 2-4h9l3 4 2 1v3h-2M9 16h6M3 16h1"/><circle cx="6.5" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg></button>

@@ -55,7 +55,7 @@ async function load() {
   const sites = { cume, mingis, qeys: at(-122, -184, 14.3, 14.3, 8), cinar: at(-77, -196, 3.2, 3.2, 9), sira: at(-51.5, -191, 4.3, 30, 5, -.02), momine: Object.assign(at(-53493, -32930, 9, 9, 24), { pad: 34 }), yusif: pl('Yusif', 4, 4, 9), nuh: pl('Nuh', 9, 9, 16), xan: pl('Xan Sar', 19, 8.5, 10, .2), gulustan: pl('Gülüstan tür', 5, 5, 9), qarabag: at(P('Qarabağlar tür').x, P('Qarabağlar tür').z, 7, 7, 18), elince: { ...pl('Əlincə', 3, 3, 9) }, airport: at(-49075, -31020, 47, 14, 14, -.829) };
   W.reserve(Object.values(sites).filter(q => q !== sites.elince)); M.buildMonuments(scene, sites); buildCume(scene); PL.buildTea(scene); RD.build(scene); K.init(scene); buildDoors(sites); moreViews(); { const f = P('Dövlət Bayrağı'); M.flag(scene, f.x, f.z, 60); M.flag(scene, -53300, -33300, 34); }
   await step(4); buildActors(); buildLabels(); W.setHour(hour, scene); FX.cfg.on = true; setQuality(quality); resize(); addEventListener('resize', resize); W.prime(-120, 60, 1300, 260); await step(5);
-  $('#prog').hidden = true; $('#ptxt').hidden = true; $('#go').hidden = false; ready = true; ren.setAnimationLoop(frame);
+  $('#prog').hidden = true; $('#ptxt').hidden = true; $('#go').hidden = false; ready = true; ren.setAnimationLoop(frame); setTimeout(() => $('#bg').classList.add('get'), 700);
 }
 const clip = (n, f) => { if (Math.abs(cam.near - n) > n * .15 || cam.far !== f) { cam.near = n; cam.far = f; cam.updateProjectionMatrix(); } };
 let ready = false, stepI = 0, borderL = [];
