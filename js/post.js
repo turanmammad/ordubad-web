@@ -30,6 +30,10 @@ export function size(ren) {
   const s = ren.getDrawingBufferSize(new THREE.Vector2()); if (s.x === W && s.y === H && main) return; W = s.x; H = s.y; main?.dispose(); aoT?.dispose(); chain.forEach(c => c.forEach(t => t.dispose())); const o = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false };
   main = new THREE.WebGLRenderTarget(W, H, { ...o, depthBuffer: true, samples: MOBILE ? 2 : 4 }); main.depthTexture = new THREE.DepthTexture(W, H, THREE.UnsignedIntType); aoT = new THREE.WebGLRenderTarget(W >> 1, H >> 1, { ...o, type: THREE.UnsignedByteType }); chain = []; let w = W, h = H; for (let i = 0; i < 6; i++) { w = Math.max(2, w >> 1); h = Math.max(2, h >> 1); chain.push([new THREE.WebGLRenderTarget(w, h, o), new THREE.WebGLRenderTarget(w, h, o)]); }
 }
+/** şeyderləri əvvəlcədən hazırla: variant render hədəfindən asılıdır, ona görə `main` qoşulu ikən qurulur */
+export function warm(ren, o, cam, scene) {
+  const old = ren.getRenderTarget(); if (cfg.on) { size(ren); ren.setRenderTarget(main); } let p; try { p = ren.compileAsync(o, cam, scene); } catch { } ren.setRenderTarget(old); return Promise.resolve(p).catch(() => { });
+}
 const S = new THREE.Vector3();
 function pass(ren, m, t) { quad.material = m; ren.setRenderTarget(t); ren.render(sc, oc); }
 export function render(ren, scene, cam, gold) {

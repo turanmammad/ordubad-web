@@ -8,7 +8,7 @@ export async function loadMats() {
   const cv = document.createElement('canvas'); cv.width = cv.height = n; const g = cv.getContext('2d', { willReadFrequently: true });
   const [tr, ...I] = await Promise.all([im('data/tex/tree.webp'), ...LAYERS.map(l => im(`data/tex/${l}.jpg`))]);
   I.forEach((i, k) => { g.drawImage(i, 0, 0, n, n); const p = g.getImageData(0, 0, n, n).data, o = k * n * n * 4; for (let q = 0; q < p.length; q += 4) p[q + 3] = p[q] * .3 + p[q + 1] * .59 + p[q + 2] * .11; D.set(p, o); });
-  const t = new THREE.DataArrayTexture(D, n, n, 8); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = MOBILE ? 4 : 8; t.needsUpdate = true; uTex.value = t;
+  cv.width = cv.height = 0; const t = new THREE.DataArrayTexture(D, n, n, 8); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = MOBILE ? 4 : 8; if (MOBILE) t.onUpdate = () => { t.onUpdate = null; t.image.data = null; }; t.needsUpdate = true; uTex.value = t;
   const w = new THREE.Texture(tr); w.colorSpace = THREE.SRGBColorSpace; w.anisotropy = 4; w.wrapT = THREE.RepeatWrapping; w.needsUpdate = true; treeTex.value = w;
 }
 /** materialın fraqment koduna əlavə olunur: DT(qat,uv) = orta rəngə bölünmüş detal; BP = relyefdən normal */
