@@ -1,5 +1,5 @@
 // «Xəta bildir»: oyunun həmin anki kadrı + mətn + texniki məlumat. Server ünvanı boşdursa paylaşır və ya faylı endirir
-export const URL_ = '';
+export const URL_ = 'https://ordubad-oyun.turanmammad.workers.dev/xeta';
 const $ = s => document.querySelector(s), errs = [];
 /** son 5 JS xətası; ardıcıl təkrar (kadr dövrəsində) bir sətirdə sayılır */
 function qeyd(m, yer) {

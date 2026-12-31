@@ -1,5 +1,6 @@
 // Oyun: idarəetmə, fizika, kamera, nəqliyyat, hekayə, interfeys
 import * as XT from './xeta.js'; // birinci: yüklənmədəki xətaları da tutsun
+import * as SY from './say.js';
 import * as THREE from 'three';
 import * as C from './core.js';
 import * as W from './world.js';
@@ -444,7 +445,7 @@ function toast(s) { const e = $('#toast'); e.textContent = s; e.classList.add('o
 function setHour(h) { hour = (h + 24) % 24; if (scene) W.setHour(hour, scene); }
 const hm = h => String(Math.floor(h)).padStart(2, '0') + ':' + String(Math.floor(h % 1 * 60)).padStart(2, '0');
 function ui() {
-  L = T[lang]; document.documentElement.lang = lang; document.querySelectorAll('[data-t]').forEach(e => e.textContent = L[e.dataset.t]); document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  L = T[lang]; document.documentElement.lang = lang; document.querySelectorAll('[data-t]').forEach(e => e.textContent = L[e.dataset.t]); onUi(); document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   document.querySelectorAll('[data-mode]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.mode === mode); b.setAttribute('aria-label', L.modes[b.dataset.mode]); }); $('#hint').textContent = L.hints[mode]; $('#q').placeholder = L.findPh; for (const [q, k] of [['#rad', 'rekAd'], ['#rtel', 'rekTel'], ['#rbiz', 'rekBiz'], ['#rqeyd', 'rekQeyd']]) { $(q).placeholder = L[k]; $(q).setAttribute('aria-label', L[k]); } $('#xtxt').placeholder = L.xYaz; $('#xtxt').setAttribute('aria-label', L.xYaz); $('#xb').setAttribute('aria-label', L.xeta); $('#xb').title = L.xeta; $('#unit').textContent = L.kmh; document.body.dataset.mode = mode; $('#plb').textContent = lang === 'az' ? 'Girilən yerlər' : 'Places to enter'; $('#storyb').textContent = story.on ? L.skip : L.story; if (!started) rayUi(); if (!ready) $('#ptxt').textContent = L.load[stepI]; if (story.on && !$('#sub').hidden) say(story.i); oxUi();
   $('#ctl').innerHTML = L.ctl.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(''); $('#ab1').textContent = L.about1.replace('{r}', (C.buildings.length + C.rblocks.reduce((n, q) => n + (q[6] & 1), 0)).toLocaleString(lang)); $('#ab2').textContent = L.about2;
   $('#quals').innerHTML = L.q.map((s, i) => `<button data-q="${i}" aria-pressed="${i === quality}">${s}</button>`).join(''); $('#snd').textContent = soundOn ? L.on : L.off; $('#cars').innerHTML = X.FLEET.slice(0, X.DRIVE).map((s, i) => `<button data-car="${i}" aria-pressed="${i === carKind}">${s[lang]}</button>`).join('');
@@ -563,7 +564,7 @@ function begin(withStory) { if (!ready || started) return; started = true; if (i
 /* ================= dövrə ================= */
 let lastT = 0, fpsN = 0, fpsT = 0, fpsS = 0, low = 0, hi = 0, prMax = 1, prMin = .75, prCap = 1, orbit = .25;
 function frame(t) {
-  const dt = Math.min(.05, (t - lastT) / 1000 || .016); const real = (t - lastT) / 1000; lastT = t;
+  const dt = Math.min(.05, (t - lastT) / 1000 || .016); const real = (t - lastT) / 1000; lastT = t; if (started && !paused) SY.kadr(real);
   if (paused && started) { if ($('#menu').hidden) return; render(); return; }
   if (!started || $('#title').hidden === false) { orbit += dt * .03; clip(4, 200000); { const a = orbit; cam.position.set(-120 + Math.sin(a) * 760, 1120, 60 + Math.cos(a) * 860); cam.lookAt(-120, 905, -60); focus.set(-120, 880, 0); } W.update(cam, focus, dt, false, 260, scene); moveActors(dt); render(); return; }
   PP.time.value = (t / 1000) % 3600; doTick(dt); doorMarks(t / 1000); if ((dhT -= dt) < 0) { dhT = .2; doorHint(); } autoDoor(dt); if (PL.inn.on) { chatter(dt); clip(.06, 120); sounds(dt); FX.render(ren, PL.inn.on.S, cam, 0); fpsN++; fpsT += real; if (fpsT > 1.5) { $('#fps').textContent = Math.round(fpsS = fpsN / fpsT) + ' fps'; fpsN = fpsT = 0; } return; }
@@ -578,5 +579,9 @@ function frame(t) {
   hour = (hour + dt / 240) % 24; if ((frame.h = (frame.h || 0) + dt) > .5) { frame.h = 0; W.setHour(hour, scene); } hud(dt); sounds(dt); render();
   if (real < .5) { fpsN++; fpsT += real; } if (fpsT > 1.5 && !$('#fps').hidden) $('#fps').textContent = Math.round(fpsN / fpsT) + ' fps · ' + (FX.render.info?.calls || 0) + ' · ' + ((FX.render.info?.tris || 0) / 1e6).toFixed(1) + 'M · ×' + pr.toFixed(2); if (fpsT > 3) { const f = fpsS = fpsN / fpsT; fpsN = fpsT = 0; if (document.visibilityState === 'visible') { /* dinamik ayırdetmə: ölçülmüş FPS-ə görə həm aşağı, həm yuxarı; çökdüyü səviyyəni yadda saxlayır ki, yırğalanmasın */ if (f < 40) { hi = 0; if (++low >= 2) { low = 0; if (pr > prMin + .01) { prCap = Math.max(prMin, pr * .97); pr = Math.max(prMin, pr * .85); resize(); } else W.setView(.5, false); } } else { low = 0; if (f > 55 && ++hi % 10 === 0) prCap = Math.min(prMax, prCap * 1.1); /* 30 s rahat gedirsə tavan da qayıdır */ if (f > 55 && hi >= 3 && pr < prCap - .01) { hi = 0; pr = Math.min(prCap, pr * 1.1); resize(); } } } }
 }
+/** anonim statistika (say.js): 5 saniyədə bir oyunun indiki halı */
+const yaxinYer = P => { let b = '', d = 6000; for (const q of C.places) { const e = Math.hypot(q.x - P.x, q.z - P.z) - [0, 300, 900, 2600][q.r]; if (e < d && q.r) { d = e; b = q.n; } } return b; };
+function onUi() { const n = SY.onlayn(); $('#onl').textContent = n ? ' · ' + L.onl.replace('{n}', n) : ''; }
+SY.basla(() => { const o = started, P = o ? pos() : null, i = PL.inn.on, t = RD.ride.on; return { hazir: ready, oyun: o, mob: MOBILE ? 1 : 0, dil: lang, fps: fpsS, oxlu: ctl && touch ? 1 : 0, ray0: RAY[ray].az, taksi: !!t, rej: o && (i ? 'bina' : t ? 'taksi' : mode), ray: o && C.rayonAt(P.x, P.z), kend: o && mode !== 'plane' && yaxinYer(P), car: o && mode === 'car' && !t && X.FLEET[carKind].az, bina: i && (i.az || i.id) }; }, onUi);
 window.NX = { ND, YR, D: doors, act, step: d => { drive(d); poseCar(d); }, K, impact, fixCar, garage, peds, traffic, parked, setCam: n => { camMode = n; snap = true; }, setKino: v => { kino = !!v; kinoOk = false; }, key, RD, startRide, leaveRide, swapCar, getIn, car, leg, PL, goIn, goOut, mv, drawMap, sim: (n, d = .033) => { for (let i = 0; i < n; i++) { if (mode === 'car') { RD.ride.on ? rideTick(d) : drive(d); poseCar(d); } else if (mode === 'plane') fly(d); else walk(d); moveActors(d); runStory(d); } snap = true; W.prime(pos().x, pos().z, 300); }, C, W, X, FX, look, setCar, enter, story, setFold: v => foldT = v, scene: () => scene, cam: () => cam, goTo, setHour, setMode, open, closePanels, get s() { return { mode, car, air, leg, story, foldT, routePts, traffic, counts: W.counts, nodes: C.nodes.length, info: FX.render.info, pr, geos: ren?.info.memory }; }, begin, setQuality, advance, act, key, setRoute };
 ui(); boot();
