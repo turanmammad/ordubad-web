@@ -323,9 +323,14 @@ function fly(dt) {
   const p = C.pushOut(air.p.x, air.p.z, 3.5, air.p.y - 1); if (p) { if (air.gnd) { air.p.x += p[0]; air.p.z += p[1]; if (air.v > 3) { shake = .4; bump(Math.min(30, air.v)); } air.v = 0; } else { air.p.y += 26 * dt; air.pitch = .4; } } air.warn = !air.gnd && air.v < 25;
   const m = mdl.plane; m.position.copy(air.p); m.rotation.set(0, 0, 0); m.rotateY(air.yaw); m.rotateX(air.pitch); m.rotateZ(-air.roll); m.prop.rotation.z += dt * (18 + air.thr * 40); if (m.strobe) m.strobe[0].visible = m.strobe[1].visible = performance.now() % 1300 < 70; if (m.inst && camI() === 1) m.inst(air, air.p.y);
 }
+/** piyada maşının içindən keçmir: yoldakı, dayanmış, minilən və öz maşını */
+function carWall() {
+  const go = (b, len, wd) => { const dx = leg.x - b.x, dz = leg.z - b.z; if (b.n === null || Math.abs(dx) > 9 || Math.abs(dz) > 9) return; const h = fwd(b.yaw), l = dx * h[0] + dz * h[1], s = dx * -h[1] + dz * h[0], pl = len + .3 - Math.abs(l), ps = wd + .3 - Math.abs(s); if (pl <= 0 || ps <= 0) return; if (pl < ps) { const q = Math.sign(l || 1) * pl; leg.x += h[0] * q; leg.z += h[1] * q; } else { const q = Math.sign(s || 1) * ps; leg.x -= h[1] * q; leg.z += h[0] * q; } };
+  for (const b of traffic) go(b, b.len, b.wd); for (const b of parked) go(b, b.len, b.wd); for (const b of RD.cars) if (b.mesh.visible) go(b, b.len, b.wd); if (mdl.car.visible) go(car, mdl.car.len / 2, mdl.car.spec.w / 2);
+}
 function walk(dt) {
   const [sx, sy] = ax(), run = key.ShiftLeft || key.ShiftRight || Math.hypot(joy.x, joy.y) > .97, mag = Math.min(1, Math.hypot(sx, sy)); if (mag > .1) { const cy = leg.yaw + look.y, t = cy - Math.atan2(sx, sy), d = C.angDiff(t, leg.yaw); const k = d * (1 - Math.exp(-dt * 9)); leg.yaw += k; look.y -= k; }
-  leg.v = lerp(leg.v, mag > .1 ? mag * (run ? 6.2 : 2) : 0, 1 - Math.exp(-dt * 8)); const f = fwd(leg.yaw); leg.x += f[0] * leg.v * dt; leg.z += f[1] * leg.v * dt; const p = C.pushOut(leg.x, leg.z, .32); if (p) { leg.x += p[0]; leg.z += p[1]; } const q = C.pushOut(leg.x, leg.z, .32); if (q) { leg.x += q[0]; leg.z += q[1]; }
+  leg.v = lerp(leg.v, mag > .1 ? mag * (run ? 6.2 : 2) : 0, 1 - Math.exp(-dt * 8)); const f = fwd(leg.yaw); leg.x += f[0] * leg.v * dt; leg.z += f[1] * leg.v * dt; carWall(); const p = C.pushOut(leg.x, leg.z, .32); if (p) { leg.x += p[0]; leg.z += p[1]; } const q = C.pushOut(leg.x, leg.z, .32); if (q) { leg.x += q[0]; leg.z += q[1]; }
   let y = C.foot(leg.x, leg.z); { const h = AY.probe(leg.x, leg.z, Math.max(y, leg.y || y), .55) ?? AY.probe(leg.x, leg.z, y, .75); if (h !== null) y = h + .01; } leg.y = snap ? y : lerp(leg.y, y, 1 - Math.exp(-dt * 14)); leg.ph += leg.v * dt * (run ? 2.3 : 3.4); mdl.walk.position.set(leg.x, leg.y, leg.z); mdl.walk.rotation.y = leg.yaw; mdl.walk.drive ? mdl.walk.drive(dt, leg.v) : mdl.walk.step(leg.ph, Math.min(.85, leg.v * .28));
 }
 const cp = new THREE.Vector3(), cl = new THREE.Vector3(), tp = new THREE.Vector3(), tl = new THREE.Vector3();
