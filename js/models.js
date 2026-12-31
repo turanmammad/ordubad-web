@@ -119,10 +119,10 @@ export function train() {
 
 /* ---- abidələr ---- */
 export const brick = patch(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), 'brick', s => {
-  s.uniforms.uN = { value: noise }; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vL;varying vec3 vNl;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvL=position;vNl=normal;');
-  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vL;varying vec3 vNl;uniform sampler2D uN;'); useTex(s); s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+  s.uniforms.uN = { value: noise }; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aM;varying float vDs;varying vec3 vL;varying vec3 vNl;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvL=position;vNl=normal;vDs=aM.z;');
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vDs;varying vec3 vL;varying vec3 vNl;uniform sampler2D uN;'); useTex(s); s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
   { vec3 k=diffuseColor.rgb,an=abs(vNl); vec2 u=an.y>.7?vL.xz:an.x>an.z?vL.zy:vL.xy; float lu=dot(k,vec3(.3,.59,.11)),nr=1.-smoothstep(40.,140.,vFogDepth); bool bl=k.b>k.r*1.05, wd=lu<.09&&k.r>k.b*1.6, br=!wd&&!bl&&k.r-k.b>.16&&lu<.6;
-    int l=wd?7:br?0:2; float s=wd?.7:br?.5:.3; vec2 q=wd?u.yx:u; diffuseColor.rgb*=mix(vec3(1.),DT(l,q*s),bl?.35:br?.95:.8)*(.8+.38*texture2D(uN,u*.09).r); if(!bl) gDh=DH(l,q*s,br?.05:.02)*nr; if(vNl.y>.9&&l==2&&!bl){ vec2 g=u*vec2(2.2,3.3); g.x+=.5*mod(floor(g.y),2.); vec2 f=fract(g); float hh=fract(sin(dot(floor(g),vec2(12.9,78.2)))*43758.5),j=max(max(step(f.x,.035),step(f.y,.05)),0.); diffuseColor.rgb*=(.82+.34*hh)*(1.-.5*j*nr); } }`);
+    bool ds=vDs>1.5; int l=ds?1:wd?7:br?0:2; float s=ds?.42:wd?.7:br?.5:.3; vec2 q=wd?u.yx:u; diffuseColor.rgb*=mix(vec3(1.),DT(l,q*s),bl?.35:ds||br?.95:.8)*(.8+.38*texture2D(uN,u*.09).r); if(!bl) gDh=DH(l,q*s,ds||br?.05:.02)*nr; if(vNl.y>.9&&l==2&&!bl){ vec2 g=u*vec2(2.2,3.3); g.x+=.5*mod(floor(g.y),2.); vec2 f=fract(g); float hh=fract(sin(dot(floor(g),vec2(12.9,78.2)))*43758.5),j=max(max(step(f.x,.035),step(f.y,.05)),0.); diffuseColor.rgb*=(.82+.34*hh)*(1.-.5*j*nr); } }`);
 });
 const B1 = '#c5a47c', B2 = '#d2b48b', DK = '#2a1f1a', TQ = '#2f97a6', CR = '#e2d8c3', WD = '#5a3820', GLS = '#26323a';
 /** fasad üzərində nöqtə: u sağa, y yuxarı, v çölə */
