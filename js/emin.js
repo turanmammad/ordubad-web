@@ -50,7 +50,8 @@ export function emin(scene, S, y, Wd, D, H) {
   Z.end(); M.end(); Q.col(0, -d / 2, L, d, h); Q.done(); clear(S, Wd - 2, -D + 1, -1, 1e5); clear(S, 80, -17, -4, 1e5);
   /* məhəlləyə giriş: yolun ağzında asfalt meydança, dayanmış maşınlar, işıq */
   asphalt(scene, [[-352, 300.5], [-362, 299.6], [-374, 299.4], [-386, 301]], 5.2, '#67645f', .09); for (const [x, z, r] of [[-356, 301, 9], [-368, 299, 8], [-380, 300, 8], [-392, 302, 7], [-404, 305, 6], [-343, 297, 6], [-391, 328.5, 9], [-385, 316, 7]]) W.keeps.push([x, z, r]);
-  const P = new Site(scene, -364, 300.4, -2.888), ids = ['klassik', 'yerli', 'altiliq'].map(i => X.FLEET.findIndex(f => f.id === i)).filter(i => i >= 0); [[-354.5, 302.3, 1.62], [-361.2, 301.7, 1.6], [-355.6, 305.6, 1.66]].forEach((q, i) => lot(scene, ids[i % ids.length] ?? 1, [q])); lamp(P, -9.4, -1.2); lamp(P, 8.4, -1); P.done();
+  const P = new Site(scene, -364, 300.4, -2.888); /* küncdə, yolun kənarında sərgi meydançası: qara UNI-V burada dayanır (ride.js YERLI), dörd tərəfi açıqdır */ { const c = [-355, 301.7], a = -1.1, f = [-Math.sin(a), -Math.cos(a)], r = [Math.cos(a), -Math.sin(a)], q = (i, j) => [c[0] + f[0] * i + r[0] * j, c[1] + f[1] * i + r[1] * j]; asphalt(scene, [q(-3.4, 0), q(3.4, 0)], 4, '#8d8a83', .1); for (const j of [-2, 2]) asphalt(scene, [q(-3.4, j), q(3.4, j)], .16, '#7d1522', .125); for (const i of [-3.4, 3.4]) asphalt(scene, [q(i, -2.08), q(i, 2.08)], .16, '#7d1522', .125); for (const i of [-1.7, 0, 1.7]) asphalt(scene, [q(i, -1.92), q(i, 1.92)], .03, '#6d6a64', .115); asphalt(scene, [q(-3.3, 0), q(3.3, 0)], .03, '#6d6a64', .115); }
+  lamp(P, -7.56, -6.71); W.lampLight(scene, -355, 305, 3.35, 1); lamp(P, 8.4, -1); P.done();
 }
 /** S sahəsinin yan üzü üçün köməkçi sahə (öz +v normalı ilə) */
 function side(S, u, v, a) { const [x, z] = S.w(u, v), T = new Site(S.scene, x, z, S.ry + a); T.end = () => T.done(); return T; }
@@ -98,5 +99,5 @@ function meydanca(scene) {
     for (const [u, v, n, a] of [[-1.7, 2.6, 0, 1], [-2.8, 3.1, 2, -2.2]]) { const k = kid(n, 'idle'); k.position.set(u, h(u, v), v); k.rotation.y = a; S.g.add(k); }
     /* alçaq rəngli məhəccər, girişi yol tərəfdə açıqdır */ fence(S, [[-6, 4.6], [6, 4.6], [6, -4.4]], '#3d7f4f', .7); fence(S, [[-6, 4.6], [-6, -4.4], [-1.6, -4.4]], '#3d7f4f', .7); fence(S, [[1.6, -4.4], [6, -4.4]], '#3d7f4f', .7); }
   bench(S, -5.2, 1.2, -PI / 2); bench(S, .6, 3.8, PI); lamp(S, -5.4, -2.8); lamp(S, 5.6, -.6); MK.stander(S, 5, .4, 2.2, 0); MK.stander(S, -4.2, 2.6, 1, 0); MK.walker(S, [[-9, 5.7], [6, 5.7]], .8, 5); for (const [u, v, t] of [[-7.6, -1.4, 5.5], [7.8, -3, 6], [8, 4.8, 5]]) tree(S, u, v, t);
-  { const i = X.FLEET.findIndex(f => f.id === 'yerli'), j = X.FLEET.findIndex(f => f.id === 'klassik'); lot(scene, i < 0 ? 1 : i, [[-318.8, 316.4, -1.9]]); lot(scene, j < 0 ? 0 : j, [[-303.5, 316.5, 1.2]]); } S.done();
+  { const j = X.FLEET.findIndex(f => f.id === 'klassik'); lot(scene, j < 0 ? 0 : j, [[-303.5, 316.5, 1.2]]); } S.done();
 }

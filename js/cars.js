@@ -4,6 +4,7 @@ import { Kit, slim } from './kit.js';
 import { bend, lerp, clamp } from './core.js';
 import { env } from './world.js';
 import * as VZ from './vaz.js';
+import * as HZ from './hazir.js';
 
 /* metal, pürüzlülük, işıq növü, rəngli kuzov payı */
 const PAINT = [.22, .2, 0, 1], GLASS = [.0, .03, 0, 0], LENS = [.25, .07, 0, 0], TRIM = [0, .75, 0, 0], CHROME = [1, .18, 0, 0], RUB = [0, .92, 0, 0], HEAD = [.1, .12, 1, 0], TAIL = [.1, .25, 2, 0], RIM = [.85, .32, 0, 0], AMB = [.1, .25, 3, 0];
@@ -79,6 +80,11 @@ export const FLEET = [
   { id: 'ot', az: 'Ot yüklü yük maşını', en: 'Hay truck', w: 2.1, n: 5, big: 1, tum: .12, sill: .62, r: .47, ax: [-2.35, 1.75], top: [[-3.15, .98], [-3.1, 1.32], [-2.95, 1.42], [-2.05, 1.52], [-1.72, 2.14], [-1.6, 2.24], [-1.2, 2.3], [-.72, 2.26], [-.62, 2.1], [-.58, 1.5]], belt: [[-3.15, .96], [-3.06, 1.2], [-2.05, 1.36], [-.6, 1.38], [-.58, 1.3]], plan: [[-3.16, .84], [-2.95, .95], [-2.1, 1.0], [-.7, 1.02], [-.57, .98]], ws: [-2.05, -1.72], rs: [-.62, -.58], pil: [], glz: -.86, door: [-1.9, -.78], lamp: 'round', grille: 'black', bump: TRIM, rim: 'steel', cols: ['#3f86ad', '#4f7a4a', '#3f86ad', '#8a8f92', '#b5603a'], rear: 3.2 },
 ];
 export const DRIVE = FLEET.filter(s => !s.big).length;
+/* hazır modellər (hazir.js) siyahıya düşmür, açarla çağırılır; ölçülər modelin özündən götürülüb, model yüklənməyibsə bu ölçülərlə sadə maşın qurulur */
+/** mühərrik səsinin növü */
+export const motorOf = k => { const f = FLEET[k] || FLEET[0]; return f.id === 'zaz' || f.id === 'univ' || f.id === 'elektro' ? f.id : f.big ? 'bus' : ['klassik', 'altiliq', 'yerli', 'agayana'].includes(f.id) ? 'vaz' : 'yeni'; };
+FLEET.zaz = { id: 'zaz', az: 'ZAZ-968M', en: 'ZAZ-968M', w: 1.57, tum: .2, sill: .27, r: .289, ax: [-1.258, 1.034], top: [[-1.88, .7], [-1.8, .905], [-1.35, .919], [-.86, .966], [-.6, 1.32], [-.45, 1.385], [.6, 1.38], [.85, 1.34], [1.05, .937], [1.8, .885], [1.88, .8]], belt: [[-1.88, .69], [-.85, .9], [1.05, .9], [1.88, .78]], plan: [[-1.88, .7], [-1.7, .76], [0, .785], [1.7, .76], [1.88, .7]], ws: [-.86, -.5], rs: [.85, 1.05], pil: [.3], door: [-.8, .3], box: 1, lamp: 'round', grille: 'slim', bump: CHROME, rim: 'steel', cols: ['#3f7a3c'], plate: [[.42, -1.9], [.5, 1.9]] };
+FLEET.univ = { id: 'univ', az: 'Changan UNI-V', en: 'Changan UNI-V', w: 1.84, tum: .3, sill: .22, r: .333, ax: [-1.4, 1.27], top: [[-2.34, .6], [-2.25, .79], [-2.1, .876], [-1.5, .952], [-1.1, 1.0], [-.45, 1.345], [0, 1.416], [.75, 1.413], [1.3, 1.33], [2.05, 1.05], [2.3, .98]], belt: [[-2.34, .58], [-2.1, .82], [-1.1, .95], [1.6, 1.0], [2.3, .95]], plan: [[-2.34, .6], [-2.1, .8], [-1.4, .905], [0, .915], [1.6, .9], [2.32, .76]], ws: [-1.1, -.35], rs: [1.25, 2.05], pil: [.38], door: [-.7, .38, 1.2], lamp: 'swept', grille: 'big', bump: PAINT, rim: 'alloy', cols: ['#0b0c0e'], plate: [[.42, -2.35], [.62, 2.35]] };
 const AX = 4; // halqa nöqtələri bölgüsü
 
 function loft(k, S, color) {
@@ -215,12 +221,12 @@ let LOD = 0;
 export function carGeoLo(i) { LOD = 1; try { return carGeo(i); } finally { LOD = 0; } }
 export function carGeo(i, color, wheels = true) { const S = FLEET[i], k = new Kit(); loft(k, S, color || S.cols[0]); if (!LOD) details(k, S, color || S.cols[0]); else { /* sadə modeldə yalnız faralar: gecə uzaqdan görünsün */ const z0 = S.top[0][0] - .005, z1 = (S.rear || S.top[S.top.length - 1][0]) + .005, big = S.id === 'avtobus' || S.id === 'tir', y = big ? 1 : S.belt[1][1] - .13, hw = S.plan[0][1]; for (const s of [-1, 1]) { k.add(new THREE.BoxGeometry(.26, .09, .05), '#fff6dc', { x: s * (hw - .2), y, z: z0 + .02 }, HEAD); k.add(new THREE.BoxGeometry(.24, .08, .05), '#9a0c0a', { x: s * (hw - .2), y: y + .03, z: z1 - .02 }, TAIL); } } const sp = new Float32Array(9e5); if (wheels) for (const z of S.ax) for (const s of [-1, 1]) { const a = k.p.length / 3; wheel(k, S, { x: s * (S.w / 2 - .115), y: S.r, z }); for (let i = a; i < k.p.length / 3; i++) sp.set([S.r, z, S.r], i * 3); } const bp = k.p.length / 3, fz = S.big ? S.ws[1] + .5 : (S.ws[0] + S.ws[1]) / 2 + .92, by = at(S.belt, fz); for (let i = 0; i < bp; i++) if (!sp[i * 3 + 2]) sp.set([fz, by, -S.w / 2], i * 3); const g = k.geo(1); g.setAttribute('aS', new THREE.BufferAttribute(sp.slice(0, k.p.length), 3)); return wheels ? slim(g) : g; }
 /* sürət: [ilkin təkan m/s², əyri həddi m/s, son sürət km/saat, 0-100 san.], ilk ikisi game.js drive() düsturu ilə hesablanıb ki, son iki rəqəm (zavod göstəricisi) alınsın */
-export const DYN = { klassik: [2.67, 62.3, 150, 17], dordceker: [2.57, 56.1, 137, 19], yerli: [3.44, 70.4, 180, 11.5], krossover: [3.58, 69.2, 180, 11], agayana: [3.48, 80.9, 200, 11], muasir: [3.9, 81.9, 210, 9.5], hetcbek: [3.44, 70.4, 180, 11.5], biznes: [4.68, 90.7, 240, 7.5], yapon4x4: [4.25, 79, 210, 8.6], premiumsuv: [5.01, 83.7, 230, 7], elektro: [5.51, 68.5, 200, 6.5], pikap: [3.61, 66.4, 175, 11], altiliq: [2.81, 60.6, 150, 16], kupe: [6.14, 87.3, 250, 5.5], superkar: [9.82, 105.1, 320, 3.2], idmansedan: [7.38, 83.4, 250, 4.5] };
+export const DYN = { zaz: [1.9, 60.2, 120, 33], univ: [4.81, 76.1, 205, 7.8], klassik: [2.67, 62.3, 150, 17], dordceker: [2.57, 56.1, 137, 19], yerli: [3.44, 70.4, 180, 11.5], krossover: [3.58, 69.2, 180, 11], agayana: [3.48, 80.9, 200, 11], muasir: [3.9, 81.9, 210, 9.5], hetcbek: [3.44, 70.4, 180, 11.5], biznes: [4.68, 90.7, 240, 7.5], yapon4x4: [4.25, 79, 210, 8.6], premiumsuv: [5.01, 83.7, 230, 7], elektro: [5.51, 68.5, 200, 6.5], pikap: [3.61, 66.4, 175, 11], altiliq: [2.81, 60.6, 150, 16], kupe: [6.14, 87.3, 250, 5.5], superkar: [9.82, 105.1, 320, 3.2], idmansedan: [7.38, 83.4, 250, 4.5] };
 /* nömrə bölgəsi: Ordubad 69, Babək 67 (iki mənbədə üst-üstə düşür), Naxçıvan şəhəri 85; mənbələri ziddiyyətli olan rayonlar 85 */
 /* bölgə kodları: Naxçıvan DYP elanı (lent.az, 24.09.2016). Şəhər üçün köhnə vahid 85 saxlanılıb (2016-dan rəsmi kod 75-dir) */
 export const REGION = { 'Ordubad rayonu': '69', 'Naxçıvan şəhəri': '85', 'Babək rayonu': '67', 'Şərur rayonu': '68', 'Şahbuz rayonu': '71', 'Culfa rayonu': '72', 'Sədərək rayonu': '73', 'Kəngərli rayonu': '74' }, regionCode = n => REGION[n] || '85';
 /* atlasdakı sətirlər: hər bölgə üçün bir neçə nömrə (format 69-AB-123) */
-export const PLATES = ['69-BJ-369', '69-BG-141', '69-OR-205', '85-NX-104', '85-AZ-330', '85-NV-451', '67-BK-562', '67-BD-673', '68-SR-214', '71-SH-308', '72-CL-417', '73-SD-126', '74-KN-239'];
+export const PLATES = ['69-BD-482', '69-BK-736', '69-OR-205', '85-NX-104', '85-AZ-330', '85-NV-451', '67-BK-562', '67-BD-673', '68-SR-214', '71-SH-308', '72-CL-417', '73-SD-126', '74-KN-239'];
 export const plateRow = (code, seed) => { const r = PLATES.map((p, i) => p.startsWith(code + '-') ? i : -1).filter(i => i >= 0); return r.length ? r[seed % r.length] : 3 + seed % 3; };
 /** nömrə nişanı 520×110 mm: ağ fon, qara yazı, solda bayraq və AZ */
 /** nömrənin oyundakı ölçüsü (m): standart 520x112 nisbəti, uzaqdan oxunsun deyə bir az iri */
@@ -243,7 +249,7 @@ function cockpit(S) {
 /* təmas kölgəsi: maşının altında yumşaq qaranlıq ləkə, maşını yerə oturdur */
 let aoTex; const aoMat = () => aoTex ||= (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 64, 128); g.filter = 'blur(8px)'; g.fillStyle = '#fff'; g.fillRect(13, 12, 38, 104); const t = new THREE.CanvasTexture(c); return new THREE.MeshBasicMaterial({ color: 0x000000, alphaMap: t, transparent: true, opacity: .62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -40 }); })();
 export function playerCar(i = 1, color, plate = '69-BG-317', mod = {}) {
-  if (FLEET[i].id === 'klassik' && VZ.ready()) return realVaz(i, color, plate, mod);
+  if (HZ.META[i] && HZ.ready(i)) return hazirCar(i, color, plate, mod); if (FLEET[i].id === 'klassik' && VZ.ready()) return realVaz(i, color, plate, mod);
   const S = { ...FLEET[i], ...(mod.rim ? { rim: mod.rim } : {}) }, g = new THREE.Group(), mt = ownMat(), F0 = FLEET[i]; if (mod.rim) FLEET[i] = S; const body = new THREE.Mesh(carGeo(i, color, false), mt); body.castShadow = body.receiveShadow = true; g.add(body); g.body = body; g.spec = S; g.mat = mt; mt.u.tint.value = mod.tint || (S.id === 'klassik' ? .3 : 0); g.low = mod.low || 0;
   g.wheels = S.ax.flatMap((az, ai) => [-1, 1].map(s => { const front = ai === 0, k = new Kit(); wheel(k, S, { x: s * .0001, y: 0, z: 0 }); const w = new THREE.Mesh(k.geo(), mt), p = new THREE.Group(); w.castShadow = true; p.position.set(s * (S.w / 2 - .115), S.r, az); p.add(w); g.add(p); return { p, w, front }; })); FLEET[i] = F0;
   const pt = plateTex(plate), pg = new THREE.PlaneGeometry(PLW, PLH), pm = new THREE.MeshStandardMaterial({ map: pt, roughness: .5, emissive: 0xffffff, emissiveMap: pt, emissiveIntensity: .22 }); (mod.rim ? S : F0).plate.forEach(([y, z], n) => { const p = new THREE.Mesh(pg, pm); p.position.set(0, y, z); if (!n) p.rotation.y = Math.PI; body.add(p); });
@@ -258,6 +264,15 @@ function realVaz(i, color, plate, mod) {
   const q = new Kit(); for (const e of [-1, 1]) q.box(.33, .062, .012, '#ff2a1a', { x: e * .497 }); g.brake = new THREE.Mesh(q.geo(), new THREE.MeshBasicMaterial({ color: 0xff2a1a })); g.brake.position.set(0, .71, 2.133); g.brake.visible = false; g.body.add(g.brake); g.len = z1 - z0;
   const sh = new THREE.Mesh(new THREE.PlaneGeometry(S.w * 1.35, g.len * 1.22).rotateX(-Math.PI / 2), aoMat()); sh.position.set(0, .07, (z0 + z1) / 2); sh.renderOrder = 1; g.add(sh); g.ao = sh; g.cock = cockpit(S); g.body.add(g.cock); return g;
 }
+/** hazır model (ZAZ, UNI-V): realVaz ilə eyni quruluş */
+function hazirCar(i, color, plate, mod) {
+  const S = FLEET[i], M = HZ.META[i], g = new THREE.Group(), mt = ownMat(), [z0, z1] = M.z; g.spec = S; g.mat = mt; mt.u.tint.value = Math.max(M.tint, mod.tint || 0); g.low = mod.low || 0; HZ.fill(g, i, color || S.cols[0], mt);
+  const pt = plateTex(plate), pg = new THREE.PlaneGeometry(PLW, PLH), pm = new THREE.MeshStandardMaterial({ map: pt, roughness: .5, emissive: 0xffffff, emissiveMap: pt, emissiveIntensity: .22 }); M.PLATE.forEach(([y, z, a], n) => { const p = new THREE.Mesh(pg, pm); p.position.set(0, y, z); p.rotation.set(a, n ? 0 : Math.PI, 0, 'YXZ'); g.body.add(p); });
+  g.lamp = new THREE.SpotLight(i === 'univ' ? 0xeaf2ff : 0xffe2b0, 0, 90, .5, .6, 1.1); g.lamp.position.set(0, .8, z0 + .3); g.lamp.target.position.set(0, -1.2, z0 - 20); g.add(g.lamp, g.lamp.target);
+  /* əyləc işığı ayrıca parça deyil, kuzov materialının özündə yanır */ const u = g.uB; g.brake = { get visible() { return u.value > 0; }, set visible(v) { u.value = v ? 1 : 0; } }; g.len = z1 - z0;
+  const sh = new THREE.Mesh(new THREE.PlaneGeometry(S.w * 1.35, g.len * 1.22).rotateX(-Math.PI / 2), aoMat()); sh.position.set(0, .07, (z0 + z1) / 2); sh.renderOrder = 1; g.add(sh); g.ao = sh; g.cock = cockpit(S); g.body.add(g.cock); return g;
+}
+export const isHazir = k => !!HZ.META[k], hazirReady = HZ.ready, loadHazir = HZ.load;
 /** real modeli yüklə; uğursuz olsa əvvəlki quraşdırılmış model qalır */
 export const loadVaz = () => VZ.load().catch(e => { console.warn('VAZ modeli yüklənmədi', e); return null; });
 export const VAZI = FLEET.findIndex(f => f.id === 'klassik'), vazReady = VZ.ready;

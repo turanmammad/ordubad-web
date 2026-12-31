@@ -29,8 +29,8 @@ function lensMat(src) {
   }; m.customProgramCacheKey = () => 'vzLens'; return m;
 }
 /* şüşə: tonirovka və çat hər maşının özününküdür */
-function glassMat(src, tint = U0(), crk = U0()) {
-  const m = src.clone(); m.depthWrite = false; m.opacity = 1; m.color.set('#ffffff'); m.onBeforeCompile = s => {
+export function glassMat(src, tint = U0(), crk = U0()) {
+  const m = src.clone(); m.depthWrite = false; m.opacity = 1; m.color.set(src.userData.col || '#ffffff'); m.onBeforeCompile = s => {
     Object.assign(s.uniforms, bend); s.uniforms.uTint = tint; s.uniforms.uCrk = crk;
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vQ;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvQ=position;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uTint,uCrk;varying vec3 vQ;float hh(vec3 p){return fract(sin(dot(p,vec3(12.9,78.2,37.7)))*43758.5);}').replace('#include <map_fragment>', `#include <map_fragment>
@@ -40,7 +40,7 @@ function glassMat(src, tint = U0(), crk = U0()) {
 }
 /* modeldə olmayan hissələr: cihaz paneli, sükan, sürücü */
 function dashGeo() { const k = new Kit(), D = '#1c1e20'; k.box(1.36, .17, .34, D, { y: .87, z: -.72 }); k.box(1.34, .26, .14, '#26292c', { y: .67, z: -.6 }); k.box(.46, .1, .14, D, { x: -.36, y: .98, z: -.66 }); k.add(new THREE.TorusGeometry(.185, .012, 6, 26), '#141517', { x: -.36, y: .84, z: -.34, rx: -.42 }); k.box(.34, .03, .014, '#1d1f21', { x: -.36, y: .83, z: -.34, rx: -.42 }); k.cyl(.02, .02, .3, '#141517', { x: -.36, y: .78, z: -.47, rx: 1.15 }, 6); return k.geo(); }
-function driverGeo() { const k = new Kit(), S = '#c08a68', J = '#2c3a4b', s = (r, c, o) => k.add(new THREE.SphereGeometry(r, 12, 9), c, o); s(.098, S, { x: -.36, y: 1.2, z: .13, sy: 1.18 }); s(.103, '#1d1713', { x: -.36, y: 1.235, z: .152, sy: 1.02 }); k.cyl(.045, .055, .1, S, { x: -.36, y: 1.09, z: .15 }, 8); s(.2, J, { x: -.36, y: .88, z: .17, sy: 1.12, sz: .62 }); for (const e of [-1, 1]) { k.cyl(.045, .05, .3, J, { x: -.36 + e * .21, y: .9, z: .03, rx: 1.0, rz: e * .1 }, 8); k.cyl(.034, .042, .26, J, { x: -.36 + e * .18, y: .84, z: -.2, rx: 1.5, rz: -e * .12 }, 8); s(.04, S, { x: -.36 + e * .165, y: .87, z: -.32 }); } return k.geo(); }
+export function driverGeo() { const k = new Kit(), S = '#c08a68', J = '#2c3a4b', s = (r, c, o) => k.add(new THREE.SphereGeometry(r, 12, 9), c, o); s(.098, S, { x: -.36, y: 1.2, z: .13, sy: 1.18 }); s(.103, '#1d1713', { x: -.36, y: 1.235, z: .152, sy: 1.02 }); k.cyl(.045, .055, .1, S, { x: -.36, y: 1.09, z: .15 }, 8); s(.2, J, { x: -.36, y: .88, z: .17, sy: 1.12, sz: .62 }); for (const e of [-1, 1]) { k.cyl(.045, .05, .3, J, { x: -.36 + e * .21, y: .9, z: .03, rx: 1.0, rz: e * .1 }, 8); k.cyl(.034, .042, .26, J, { x: -.36 + e * .18, y: .84, z: -.2, rx: 1.5, rz: -e * .12 }, 8); s(.04, S, { x: -.36 + e * .165, y: .87, z: -.32 }); } return k.geo(); }
 
 export async function load() {
   const { GLTFLoader } = await import(LIB), g = await new GLTFLoader().loadAsync(new URL('../data/vaz2107.glb', import.meta.url).href), G = {}, T = new Set();
