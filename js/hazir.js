@@ -1,4 +1,4 @@
-// Hazır real modellər (Sketchfab, CC BY 4.0): ZAZ-968M (romunql), Changan UNI-V (GARAGISTA), Mercedes W202 (Xico CGI) və Jetour T2 (Doniyor 3D). Yalnız maşın yaxında olanda yüklənir.
+// Hazır real modellər (Sketchfab, CC BY 4.0): ZAZ-968M (romunql), Changan UNI-V (GARAGISTA), Mercedes W202 (Xico CGI), Jetour T2 (Doniyor 3D), BMW M5 F90 (Res1n), BMW X5 G05 (GT Cars: Hyperspeed), Mercedes G-Class (ItsDiyor) və BMW Z8 (Nieve5677). Yalnız maşın yaxında olanda yüklənir.
 import * as THREE from 'three';
 import { bend } from './core.js';
 import { env } from './world.js';
@@ -9,7 +9,11 @@ export const META = {
   zaz: { file: ['zaz.glb', 'zaz.glb'], R: .289, WX: .592, AX: [-1.258, 1.034], PLATE: [[.44, -1.9, 0], [.5, 1.9, 0]], drv: [.02, -.05, -.02], tint: 0, z: [-1.88, 1.88] },
   univ: { file: ['uni.glb', 'uni_s.glb'], R: .333, WX: .768, AX: [-1.4, 1.27], PLATE: [[.42, -2.345, 0], [.62, 2.345, 0]], drv: [-.02, -.06, .1], tint: .62, z: [-2.34, 2.34] },
   w202: { file: ['w202.glb', 'w202_s.glb'], R: .3187, WX: .734, AX: [-1.441, 1.231], PLATE: [[.41, -2.262, 0], [.76, 2.2, 0]], drv: [0, -.05, .1], tint: .25, z: [-2.25, 2.25] },
-  t2: { file: ['t2.glb', 't2_s.glb'], R: .39, WX: .82, AX: [-1.45, 1.34], PLATE: [[.58, -2.366, 0], [.47, 2.215, 0]], drv: [-.02, .3, .1], tint: .5, z: [-2.36, 2.43] } };
+  t2: { file: ['t2.glb', 't2_s.glb'], R: .39, WX: .82, AX: [-1.45, 1.34], PLATE: [[.58, -2.366, 0], [.47, 2.215, 0]], drv: [-.02, .3, .1], tint: .5, z: [-2.36, 2.43] },
+  f90: { file: ['f90.glb', 'f90_s.glb'], R: .347, WX: .8, AX: [-1.589, 1.381], PLATE: [[.445, -2.5, 0], [.73, 2.45, 0]], drv: [-.02, 0, .1], tint: .4, z: [-2.48, 2.5] },
+  x5: { file: ['x5.glb', 'x5_s.glb'], R: .372, WX: .858, AX: [-1.563, 1.386], PLATE: [[.47, -2.47, 0], [.85, 2.4, 0]], drv: [-.02, .26, .1], tint: .4, z: [-2.45, 2.45] },
+  gelik: { file: ['gelik.glb', 'gelik_s.glb'], R: .4016, WX: .8228, AX: [-1.516, 1.391], PLATE: [[.655, -2.44, 0], [.6, 2.2, 0]], drv: [-.02, .45, .1], tint: .45, z: [-2.41, 2.41] },
+  z8: { file: ['z8.glb', 'z8_s.glb'], R: .3547, WX: .762, AX: [-1.331, 1.191], PLATE: [[.42, -2.2, 0], [.6, 2.19, 0]], drv: [-.02, -.12, .35], tint: .2, z: [-2.2, 2.2] } };
 const V = {}, wait = {}; export const ready = k => !!V[k];
 
 const hook = (m, key, f) => { m.onBeforeCompile = s => { Object.assign(s.uniforms, bend); f(s); }; m.customProgramCacheKey = () => key; return m; };
