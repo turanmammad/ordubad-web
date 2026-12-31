@@ -9,7 +9,8 @@ import { useTex } from './mat.js';
 const { patch, ground, lerp } = C, TAU = Math.PI * 2, clamp01 = v => Math.min(1, Math.max(0, v));
 
 export const paint = carMat;
-export const matte = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+/* aM.z = 3: gecə işığı yanan pəncərə */
+export const matte = patch(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), 'matte', s => { s.uniforms.uNm = env.night; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aM; varying float vIs;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvIs = aM.z;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uNm; varying float vIs;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3( 1., .62, .27 ) * ( .75 * uNm * step( 2.9, vIs ) * step( vIs, 3.1 ) );'); });
 const mesh = (k, m = paint) => { const o = new THREE.Mesh(k.geo(), m); o.castShadow = true; o.receiveShadow = true; return o; };
 
 /** yan profil → bevel ilə ekstruziya; x = irəli */
