@@ -247,7 +247,7 @@ Qarxun|1|-88095|-70777|village|
 Məmmədsabir|1|-89911|-71252|village|
 Bəhruz Kəngərli|1|-86560|-78779|village|
 Camal|0|-19924|-53694|peak|3204
-Nehrəm|1|-48950|-15856|hamlet|
+Nehrəm stansiyası|1|-48950|-15856|hamlet|
 Qaraburun|0|-102000|-91552|peak|945.6
 Ardıc|0|-83023|-92192|peak|2034.4
 Əliabad|1|-54413|-35551|village|3000
