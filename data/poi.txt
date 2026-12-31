@@ -145,7 +145,7 @@ Heydər Əliyev adına Orta Məktəb|e|-53296|-31512
 Əvəz Sadıq adına Vənənd orta məktəbi|e|-8791|-3537
 Xan Çinar|c|-8663|-3480
 Dəmirçi Poçt Şöbəsi|o|-93552|-78031
-Köhnə Qala Restoranı|c|-52944|-32056
+Naxçıvanqala|m|-52884|-32109
 Badaşqan Restoranı|c|-50489|-34451
 Kazım Qarabəkir məscidi|w|-51789|-33162
 Pirqəmiş məscidi|w|-52873|-32907
