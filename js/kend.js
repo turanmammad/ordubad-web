@@ -12,7 +12,7 @@ const chunks = [], M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new 
 const box = new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0), rough = new THREE.MeshStandardMaterial({ roughness: .93 }), metal = new THREE.MeshStandardMaterial({ roughness: .5, metalness: .25 });
 const sTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.strokeStyle = '#c3c9cc'; g.lineWidth = 6; g.beginPath(); g.moveTo(0, 32); g.lineTo(32, 0); g.lineTo(64, 32); g.lineTo(32, 64); g.closePath(); g.moveTo(-32, 32); g.lineTo(0, 0); g.moveTo(96, 32); g.lineTo(64, 0); g.stroke(); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(26, 8); t.anisotropy = 8; t.colorSpace = THREE.SRGBColorSpace; return t; })();
 /* bağ-bağça hasarı: dəmir setka (Biləv, Behrud və s. — bağların kənarı divar deyil, setkadır) */
-const setka = new THREE.MeshStandardMaterial({ map: sTex, alphaMap: sTex, transparent: true, depthWrite: false, side: THREE.DoubleSide, roughness: .45, metalness: .55 }), pane = new THREE.PlaneGeometry(1, 1).translate(0, .5, 0);
+const setka = new THREE.MeshStandardMaterial({ map: sTex, alphaMap: sTex, transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, roughness: .45, metalness: .55 }), pane = new THREE.PlaneGeometry(1, 1).translate(0, .5, 0);
 const WALL = ['#d8c49a', '#d9b893', '#d6c39c', '#dcc8a2', '#c9b796', '#d2b48c'], GATE = ['#2f86b8', '#6b3a28', '#7fa8a0', '#8f9396', '#5f6f8f', '#e4e2dc'];
 
 /** kənd yollarının kənarı: suvaqlı hasar, darvaza, qırmızı-ağ bordür, sarı qaz borusu */
