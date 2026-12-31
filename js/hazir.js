@@ -1,4 +1,4 @@
-// Hazır real modellər (Sketchfab, CC BY 4.0): ZAZ-968M (romunql) və Changan UNI-V (GARAGISTA). Yalnız maşın yaxında olanda yüklənir.
+// Hazır real modellər (Sketchfab, CC BY 4.0): ZAZ-968M (romunql), Changan UNI-V (GARAGISTA), Mercedes W202 (Xico CGI) və Jetour T2 (Doniyor 3D). Yalnız maşın yaxında olanda yüklənir.
 import * as THREE from 'three';
 import { bend } from './core.js';
 import { env } from './world.js';
@@ -7,13 +7,15 @@ const LIB = 'https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/loaders/GLT
 /* R, WX, AX: təkər; PLATE: [y, z, əyilmə] qabaq və arxa; drv: sürücünün VAZ-dakı yerinə görə sürüşməsi; tint: şüşənin öz tündlüyü */
 export const META = {
   zaz: { file: ['zaz.glb', 'zaz.glb'], R: .289, WX: .592, AX: [-1.258, 1.034], PLATE: [[.44, -1.9, 0], [.5, 1.9, 0]], drv: [.02, -.05, -.02], tint: 0, z: [-1.88, 1.88] },
-  univ: { file: ['uni.glb', 'uni_s.glb'], R: .333, WX: .768, AX: [-1.4, 1.27], PLATE: [[.42, -2.345, 0], [.62, 2.345, 0]], drv: [-.02, -.06, .1], tint: .62, z: [-2.34, 2.34] } };
+  univ: { file: ['uni.glb', 'uni_s.glb'], R: .333, WX: .768, AX: [-1.4, 1.27], PLATE: [[.42, -2.345, 0], [.62, 2.345, 0]], drv: [-.02, -.06, .1], tint: .62, z: [-2.34, 2.34] },
+  w202: { file: ['w202.glb', 'w202_s.glb'], R: .3187, WX: .734, AX: [-1.441, 1.231], PLATE: [[.41, -2.262, 0], [.76, 2.2, 0]], drv: [0, -.05, .1], tint: .25, z: [-2.25, 2.25] },
+  t2: { file: ['t2.glb', 't2_s.glb'], R: .39, WX: .82, AX: [-1.45, 1.34], PLATE: [[.58, -2.366, 0], [.47, 2.215, 0]], drv: [-.02, .3, .1], tint: .5, z: [-2.36, 2.43] } };
 const V = {}, wait = {}; export const ready = k => !!V[k];
 
 const hook = (m, key, f) => { m.onBeforeCompile = s => { Object.assign(s.uniforms, bend); f(s); }; m.customProgramCacheKey = () => key; return m; };
 const lak = () => PHONE ? new THREE.MeshStandardMaterial() : new THREE.MeshPhysicalMaterial({ clearcoat: 1, clearcoatRoughness: .04 });
 const COAT = ['#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\nmaterial.clearcoat*=pnt;material.clearcoatF90=.3;\n#endif'];
-/** UNI-V: hər təpədə rəng + (metal, kələ-kötürlük, boya payı, işıq növü) */
+/** ZAZ-dan başqa hamısı: hər təpədə rəng + (metal, kələ-kötürlük, boya payı, işıq növü) */
 function vertMat(col) {
   const m = lak(); m.vertexColors = true; m.side = THREE.DoubleSide; m.uP = { value: new THREE.Color(col) }; m.uB = { value: 0 };
   return hook(m, 'hzV', s => { s.uniforms.uP = m.uP; s.uniforms.uB = m.uB; s.uniforms.uNi = env.night;
@@ -44,7 +46,7 @@ export function load(k) {
     const { GLTFLoader } = await import(LIB), g = await new GLTFLoader().loadAsync(new URL('../data/' + META[k].file[+PHONE], import.meta.url).href), G = {}, T = new Set(), P = {};
     g.scene.traverse(o => { if (o.isMesh) { G[o.name] = o; P[o.name] = plain(o); for (const n of ['map', 'normalMap', 'metalnessMap', 'roughnessMap']) if (o.material[n]) T.add(o.material[n]); } });
     for (const t of T) { t.anisotropy = PHONE ? 2 : 8; if (PHONE && t.image.width > 512) try { const o = t.image, s = t === G.body.material.map ? 1024 : 512; t.image = await createImageBitmap(o, { resizeWidth: s, resizeHeight: s, resizeQuality: 'high' }); o.close?.(); } catch { } }
-    const std = m => { const q = m.clone(); q.metalness = q.metalnessMap ? 1 : 0; return q; }, gm = new THREE.MeshStandardMaterial({ color: '#fff', roughness: .05, metalness: 0, transparent: true }), U = k === 'univ', vm = U ? vertMat('#fff') : null; gm.userData.col = U ? '#5d6a70' : '#b9c8c4';
+    const std = m => { const q = m.clone(); q.metalness = q.metalnessMap ? 1 : 0; return q; }, gm = new THREE.MeshStandardMaterial({ color: '#fff', roughness: .05, metalness: 0, transparent: true }), U = k !== 'zaz', vm = U ? vertMat('#fff') : null; gm.userData.col = U ? '#5d6a70' : '#b9c8c4';
     if (U) { const L = P.wheelL, R = P.wheelL.clone().rotateY(Math.PI); P.wheel0 = P.wheel2 = R; P.wheel1 = P.wheel3 = L; }
     return V[k] = { P, gm, drv: driverGeo(), body: c => U ? vertMat(c) : texMat(G.body.material, c), rest: U ? { inner: vm, under: vm } : { under: std(G.under.material), panel: std(G.panel.material) }, lens: farMat(), wheel: U ? vm : std(G.wheel0.material) };
   })().catch(e => { wait[k] = null; console.warn(k + ' modeli yüklənmədi', e); throw e; });
