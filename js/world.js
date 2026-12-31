@@ -131,6 +131,9 @@ export function parseHeyet(t) {
   const X = h.p.map(q => q[0]), Z = h.p.map(q => q[1]); h.b = [Math.min(...X), Math.min(...Z), Math.max(...X), Math.max(...Z)]; HEY.push(h);
   const hit = q => H.some(o => { const dx = q[0] - o[0], dz = q[1] - o[1], c = Math.cos(o[4]), s = Math.sin(o[4]), m = Math.min(q[2], q[3]) / 2; return Math.abs(dx * c + dz * s) < o[2] / 2 + m && Math.abs(-dx * s + dz * c) < o[3] / 2 + m; }), keep = C.rblocks.filter(q => !(q[0] > h.b[0] - 250 && q[0] < h.b[2] + 250 && q[1] > h.b[1] - 250 && q[1] < h.b[3] + 250 && (hit(q) || C.inPoly(h.p, q[0], q[1])))); C.rblocks.length = 0; for (const q of [...keep, ...H]) C.rblocks.push(q);
 }
+/* kəndlərdə peyk şəklindən tapılmış damlar: x z en dərinlik bucaq rəng [1 = tövlə] (data/ev.txt) */
+const EVK = new Set(), evN = (x, z) => { let n = 0; for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) if (EVK.has(ck(Math.floor(x / 200) + i, Math.floor(z / 200) + j))) n++; return n; };
+export function parseEv(t) { for (const l of t.trim().split('\n')) { const q = l.split(' '), [x, z, w, d, a] = q.map(Number); if (inHey(x, z) || keeps.some(k => Math.hypot(k[0] - x, k[1] - z) < k[2] + 6)) continue; EVK.add(ck(Math.floor(x / 200), Math.floor(z / 200))); C.rblocks.push([x, z, w, d, (a * Math.PI / 180 + Math.PI) % Math.PI, q[6] ? 2.5 : 3.2, 1, '#' + q[5], +q[6] || 0]); } }
 export function indexCells(scene) {
   root = scene; for (const r of C.roads) each(r.p, c => c.roads.push(r)); for (const r of C.rails) each(r, c => c.rails.push(r)); for (const w of C.waters) each(w, c => c.waters.push(w)); for (const w of C.canals) each(w, c => c.waters.push(Object.assign(w, { w: 3 })));
   C.NAXA.b = [-56800, -36200, -51050, -30600];
@@ -321,7 +324,7 @@ const calm = (x, z) => inOwn(x, z, 5) || keeps.some(k => Math.hypot(k[0] - x, k[
 const CX = -53350, CZ = -33450; // Naxçıvanın mərkəzi
 
 /* peyk məlumatında evləri seyrək çıxan kəndlər: [x,z,radius] */
-let thinV; const thin = () => thinV ||= C.places.filter(p => p.k === 'village' && p.x > -32000 && !/Urmis|Biləv|Behrud|Məzrə|Parağaçay|Qoruqlar/.test(p.n)).map(p => { let n = 0; for (const q of C.rblocks) if (Math.abs(q[0] - p.x) < 600 && Math.abs(q[1] - p.z) < 600) n++; return [p.x, p.z, 420, n]; }).filter(v => v[3] < 110);
+let thinV; const thin = () => thinV ||= C.places.filter(p => p.k === 'village' && p.x > -32000 && !/Urmis|Biləv|Behrud|Məzrə|Parağaçay|Qoruqlar/.test(p.n)).map(p => { let n = 0; for (const q of C.rblocks) if (Math.abs(q[0] - p.x) < 600 && Math.abs(q[1] - p.z) < 600) n++; return [p.x, p.z, 420, evN(p.x, p.z) > 2 ? 999 : n]; }).filter(v => v[3] < 110);
 /** binanın divar qutuları: düzbucaqlıdırsa bir qutu, əyri konturdursa zolaq-zolaq (boş künclər yolu bağlamasın) */
 function wallBoxes(o, p, y1) {
   let A = 0; for (let i = 0; i < p.length; i++) { const q = p[(i + 1) % p.length]; A += p[i][0] * q[1] - q[0] * p[i][1]; } A = Math.abs(A) / 2;
