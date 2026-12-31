@@ -85,10 +85,22 @@ function icra(scene) {
 }
 /** köhnə üslublu bağ fənəri */
 function lamp2(S, u, v, y) { const m = S.m; m.cyl(.05, .09, 1.5, '#3a3029', { x: u, y: y + .75, z: v }, 8); m.cyl(.16, .1, .32, '#f3e6bd', { x: u, y: y + 1.7, z: v }, 6); m.add(new THREE.ConeGeometry(.24, .22, 6), '#3a3029', { x: u, y: y + 1.97, z: v }); m.cyl(.14, .14, .1, '#3a3029', { x: u, y: y + .05, z: v }, 8); }
-/* İcranın üzbəüzü: qırmızı damlı uzun bina, önündə pilləli zolaq bağ */
+/* Qeysəriyyənin yola baxan krem hasarı: dirəklər, tağ naxışlı lövhələr; girişin qabağı açıqdır */
+function qeysHasar(scene) {
+  const A = [-104.4, -205], E = [-108.9, -170.5], L = Math.hypot(E[0] - A[0], E[1] - A[1]), n = 14, ry = Math.atan2(-(E[1] - A[1]), E[0] - A[0]);
+  for (let i = 0; i < n; i++) { const t = (i + .5) / n, x = lerp(A[0], E[0], t), z = lerp(A[1], E[1], t), l = L / n; if (Math.abs(z + 184) < 3.6 || C.roadDist(x, z).d < .4) continue; const S = new Site(scene, x, z, ry), m = S.m, y = S.h(0, 0);
+    m.box(l, .5, .22, '#d9c9a0', { y: y + .2 }); m.box(l, .1, .14, '#e6d9b4', { y: y + 1.5 }); m.box(.24, 1.8, .26, '#e6d9b4', { x: -l / 2, y: y + .8 }); m.box(l - .3, .95, .05, '#cdbf98', { y: y + .95 }); for (const e of [-1, 1]) m.box(.07, .75, .1, '#8f9a72', { x: e * .27, y: y + .92, rz: e * .62 }); m.box(l - .5, .06, .1, '#8f9a72', { y: y + .62 }); C.addBox(x, z, l / 2, .15, ry, y + 1.5); S.done(); }
+}
+/* İcranın üzbəüzü: 6 mərtəbə (hündürlüyü peykdəki kölgədən), üstü mansard, ölçüsü peykdən (25 × 18.6 m), üzü videodan; önündə pilləli zolaq bağ */
 function qarsi(scene) {
-  const S = new Site(scene, -174, -91, 1.02), m = S.m, B = new Bag(); clear(S, 46, -12, 20, 420); bina(S, 0, 0, 39, 17, 2, '#d5c5aa', '#b4544c', { win: 3.1, door: 1, trim: '#e8ddc6', base: '#a8957c' });
-  for (let k = 0; k < 3; k++) { const v = 12 + k * 2.6; for (let i = 0; i < 13; i++) { const u = -18 + i * 3; if (Math.abs(u) < 2.5 || C.roadDist(...S.w(u, v + 1)).d < 2.6) continue; const y = S.h(u, v); m.box(3.02, .9, .28, '#d9ceba', { x: u, y: y + .1, z: v }); m.box(2.9, .3, 1.3, '#4f7a3d', { x: u, y: y + .15, z: v - .9 }); bush(S, u + R() - .5, v - .9, .3, ['#3c6233', '#a53b46', '#4a7a3a'][i % 3]); } } for (const u of [-14, -7, 7, 14]) { cone(S, u, 10.6, 2.6); lamp(S, u + 3, 15.5); } B.done(S); S.done(); W.keeps.push([...S.w(-10, 0), 13], [...S.w(10, 0), 13], [...S.w(-10, 13), 7], [...S.w(10, 13), 7]);
+  const S = new Site(scene, -168, -93.7, .87), m = S.m, B = new Bag(), W0 = 24.8, D0 = 18.4; clear(S, 46, -12, 20, 420); const y0 = bina(S, 0, 0, W0, D0, 6, '#b5a68e', '#b4483f', { win: 3.1, door: 1, trim: '#d9ccb2', base: '#96866f', bos: (p, k) => k === 5 }), yT = y0 + 18.9;
+  for (const f of [1, -1]) for (const u of [-7.6, 0, 7.6]) mans(m, u, yT, f * (D0 / 2 + .15), f > 0 ? 0 : PI); for (const f of [1, -1]) for (const v of [-3.2, 3.2]) { mans(m, f * (W0 / 2 + .15), yT, v, f * PI / 2); for (let k = 0; k < 5; k++) { const y = y0 + k * 3.2 + 1.85; m.box(.1, 1.7, 1.4, '#f3f3ee', { x: f * (W0 / 2 + .03), y, z: v }); for (const e of [-1, 1]) m.box(.1, 1.4, .56, '#2a3b45', { x: f * (W0 / 2 + .06), y, z: v + e * .32 }, GL); } }
+  for (let k = 0; k < 3; k++) { const v = 12 + k * 2.6; for (let i = 0; i < 9; i++) { const u = -12 + i * 3; if (Math.abs(u) < 2.5 || C.roadDist(...S.w(u, v + 1)).d < 2.6) continue; const y = S.h(u, v); m.box(3.02, .9, .28, '#d9ceba', { x: u, y: y + .1, z: v }); m.box(2.9, .3, 1.3, '#4f7a3d', { x: u, y: y + .15, z: v - .9 }); bush(S, u + R() - .5, v - .9, .3, ['#3c6233', '#a53b46', '#4a7a3a'][i % 3]); } } for (const u of [-11, -5, 5, 11]) { cone(S, u, 10.6, 2.6); lamp(S, u + 3, 15.5); } B.done(S); S.done(); W.keeps.push([...S.w(-10, 0), 13], [...S.w(10, 0), 13], [...S.w(-10, 13), 7], [...S.w(10, 13), 7]);
+}
+/* mansard pəncərəsi: krem uclu çərçivə */
+function mans(m, x, y, z, ry) {
+  const c = Math.cos(ry), s = Math.sin(ry), b = (w, h, d, u, v, q, col, rz = 0, mt) => m.box(w, h, d, col, { x: x + u * c + q * s, y: y + v, z: z - u * s + q * c, ry, rz }, mt);
+  b(1.5, 1.7, .5, 0, .1, 0, '#b5a68e'); b(1, 1.3, .1, 0, .05, .26, '#f3f3ee'); for (const e of [-1, 1]) { b(.42, 1.1, .1, e * .24, .05, .3, '#2a3b45', 0, GL); b(1.55, .2, .8, e * .55, 1.2, 0, '#e8dcbc', -e * .85); }
 }
 /* xəstəxana: giriş, çəmənlər, ağac sıraları, bağ, darvaza (peyk şəklinə görə) */
 function xes(scene) {
@@ -109,4 +121,4 @@ function bazarOnu(scene) {
 }
 /* ev-muzeylərin qapısı və lövhəsi */
 function evler(scene) { for (const [id, x, z, n, y1, az, en] of [['mso', 127, -123, 'MƏMMƏD SƏİD ORDUBADİNİN EV-MUZEYİ', '1872 – 1950', 'Ev-muzeyə gir', 'Enter the house museum'], ['mts', 86, -235, 'MƏHƏMMƏD TAĞI SİDQİNİN EV-MUZEYİ', '1854 – 1903', 'Ev-muzeyə gir', 'Enter the house museum']]) { let b = null, e = 1e9; for (let a = 0; a < 48; a++) for (let r = 1; r < 26; r += 1) { const X_ = x + Math.sin(a * PI / 24) * r, Z = z + Math.cos(a * PI / 24) * r, d = C.roadDist(X_, Z).d; if (d < 1 || d > 4 || C.pushOut(X_, Z, .8)) continue; if (r < e) { e = r; b = [X_, Z]; } } const q = b || [x, z], ry = Math.atan2(q[0] - x, q[1] - z), S = new Site(scene, q[0], q[1], ry), y = S.h(0, 0); S.m.cyl(.05, .05, 2, '#3a3029', { x: -.9, y: y + 1, z: 0 }, 8); S.m.cyl(.05, .05, 2, '#3a3029', { x: .9, y: y + 1, z: 0 }, 8); sign(S, 0, y + 1.75, 0, 2.6, .9, [[n, 1.3, '#fff'], [y1, 1.4, '#ffe7a6']], '#5a2d1a', { em: .35, border: '#b9a269', both: 1 }); S.done(); DOORS.push([id, q[0], q[1], 5, az, en]); PLACES[id] = [q[0], q[1], ry]; } }
-export function build(scene) { icra(scene); qarsi(scene); bagca(scene); xes(scene); bazarOnu(scene); evler(scene); }
+export function build(scene) { icra(scene); qarsi(scene); qeysHasar(scene); bagca(scene); xes(scene); bazarOnu(scene); evler(scene); }
