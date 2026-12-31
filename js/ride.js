@@ -23,8 +23,19 @@ export function build(scene) {
 }
 export const nearest = (x, z, r = 3.6) => { let b = null, e = r; for (const c of cars) { if (!c.mesh.visible) continue; const f = fwd(c.yaw), dx = x - c.x, dz = z - c.z, l = Math.max(0, Math.abs(dx * f[0] + dz * f[1]) - 1.8), s = Math.abs(dx * -f[1] + dz * f[0]), d = Math.hypot(l, s); if (d < e) { e = d; b = c; } } return b; };
 export const stops = () => cars.filter(c => c.k === 'bus');
+/** nöqtəyə ən yaxın küçə parçası (yalnız ümumi yol şəbəkəsində) */
+function onEdge(x, z) { let b = null, e = 1e18; for (const R of [180, 900]) { for (const n of C.nodesNear(x, z, R)) for (const q of n.e) { const dx = q.to.x - n.x, dz = q.to.z - n.z, t = clamp(((x - n.x) * dx + (z - n.z) * dz) / (dx * dx + dz * dz || 1), 0, 1), X = n.x + dx * t, Z = n.z + dz * t, d = Math.hypot(X - x, Z - z); if (d < e) { e = d; b = { a: n, b: q.to, x: X, z: Z }; } } if (b) break; } return b; }
 /** yol boyu sağ zolaqla getmək üçün nöqtələr */
-export function plan(a, b) { const r = C.route(a[0], a[1], b[0], b[1]), n = r.length; if (n > 2) r.pop(); const o = [[a[0], a[1]]]; const pts = r.slice(1); let p = o[0]; for (let i = 0; i < pts.length; i++) { const q = pts[i], d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < .5) continue; const u = (q[0] - p[0]) / d, v = (q[1] - p[1]) / d, w = 1.5, k = Math.max(1, Math.round(d / 4)); for (let t = 1; t <= k; t++) o.push([p[0] + u * d * t / k - v * w, p[1] + v * d * t / k + u * w]); p = q; } for (let s = 0; s < 3; s++) for (let i = 1; i < o.length - 1; i++) { o[i] = [(o[i - 1][0] + o[i][0] * 2 + o[i + 1][0]) / 4, (o[i - 1][1] + o[i][1] * 2 + o[i + 1][1]) / 4]; } return o; }
+export function plan(a, b) {
+  const A = onEdge(a[0], a[1]), B = onEdge(b[0], b[1]); if (!A || !B) return C.route(a[0], a[1], b[0], b[1]); const is = (q, n) => q && Math.hypot(q[0] - n.x, q[1] - n.z) < .1; let r = [];
+  if (!(A.a === B.a && A.b === B.b || A.a === B.b && A.b === B.a)) { r = C.route(A.a.x, A.a.z, B.a.x, B.a.z); r.pop(); if (is(r[1], A.b)) r.shift(); if (r.length > 1 && is(r[r.length - 2], B.b)) r.pop(); }
+  const o = [[a[0], a[1]]]; let p = [A.x, A.z];
+  for (const q of [...r, [B.x, B.z]]) { const d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < .5) continue; const u = (q[0] - p[0]) / d, v = (q[1] - p[1]) / d, g = C.roadDist((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, null, 'FKyY').seg, w = clamp((g ? g.r.w : 4) / 2 - 1.1, 0, 1.5), k = Math.max(1, Math.round(d / 4)); for (let t = o.length > 1 ? 1 : 0; t <= k; t++) o.push([p[0] + u * d * t / k - v * w, p[1] + v * d * t / k + u * w]); p = q; }
+  /* döngəni hamarla, sonra künc kəsib yoldan çıxan nöqtəni yolun içinə qaytar */
+  const soft = () => { for (let i = 1; i < o.length - 1; i++) o[i] = [(o[i - 1][0] + o[i][0] * 2 + o[i + 1][0]) / 4, (o[i - 1][1] + o[i][1] * 2 + o[i + 1][1]) / 4]; };
+  soft(); soft(); soft(); for (let s = 0; s < 2; s++) { for (let i = 1; i < o.length; i++) { const [x, z] = o[i], h = C.roadDist(x, z, null, 'FKyY'), g = h.seg; if (!g) continue; const m = -Math.min(1.05, g.r.w / 2); if (h.d <= m) continue; const dx = g.bx - g.ax, dz = g.bz - g.az, t = clamp(((x - g.ax) * dx + (z - g.az) * dz) / (dx * dx + dz * dz || 1), 0, 1), X = g.ax + dx * t, Z = g.az + dz * t, l = Math.hypot(X - x, Z - z) || 1, k = Math.min(1, (h.d - m) / l); o[i] = [x + (X - x) * k, z + (Z - z) * k]; } if (!s) soft(); }
+  return o;
+}
 /** sərnişin rejimi: sürücü özü sürür; car obyektini yeniləyir, çatanda true */
 export function auto(car, dt, busy) {
   const P = ride.pts, f = fwd(car.yaw); while (ride.i < P.length - 1 && Math.hypot(P[ride.i][0] - car.x, P[ride.i][1] - car.z) < 3.4) ride.i++; let left = 0; for (let i = ride.i; i < Math.min(P.length - 1, ride.i + 14); i++) left += Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); const end = ride.i > P.length - 15, a = Math.min(P.length - 1, ride.i + 1 + (car.v / 6 | 0)), T = P[a], y = Math.atan2(-(T[0] - car.x), -(T[1] - car.z)), d = C.angDiff(y, car.yaw), far = P[Math.min(P.length - 1, ride.i + 7)], bend = Math.abs(C.angDiff(Math.atan2(-(far[0] - car.x), -(far[1] - car.z)), car.yaw));
