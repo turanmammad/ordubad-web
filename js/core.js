@@ -207,9 +207,9 @@ export function surfN(x, z, e = 2) { return new THREE.Vector3(surface(x - e, z) 
 
 /** Yanaşı gedən eyni sinif yol (iki hissəli prospekt): +1 sağda, -1 solda, 0 yoxdur */
 export function twin(x, z, ux, uz, r) {
-  if (!'TPS'.includes(r.k)) return 0;
+  if (!'TPS'.includes(r.k) || r.ring) return 0;
   for (const s of segH.get(key(Math.floor(x / SG), Math.floor(z / SG))) || []) {
-    if (s.r === r || !'TPS'.includes(s.r.k)) continue; const dx = s.bx - s.ax, dz = s.bz - s.az, l = Math.hypot(dx, dz) || 1; if (Math.abs(dx * ux + dz * uz) / l < .94) continue;
+    if (s.r === r || s.r.ring || !'TPS'.includes(s.r.k)) continue; const dx = s.bx - s.ax, dz = s.bz - s.az, l = Math.hypot(dx, dz) || 1; if (Math.abs(dx * ux + dz * uz) / l < .94) continue;
     const t = ((x - s.ax) * dx + (z - s.az) * dz) / (l * l); if (t < -.05 || t > 1.05) continue; const px = s.ax + dx * t - x, pz = s.az + dz * t - z, d = Math.hypot(px, pz); if (d > 3.5 && d < 20) return px * -uz + pz * ux > 0 ? 1 : -1;
   }
   return 0;
@@ -266,7 +266,7 @@ export function buildGraph() {
   };
   L.forEach((l, li) => {
     const pts = [...l.p.map((q, i) => [i, q]), ...ins[li]].sort((a, b) => a[0] - b[0]); let prev = null;
-    for (const [, q] of pts) { const n = node(q[0], q[1]); if (prev && prev !== n && !prev.e.some(e => e.to === n)) { const d = Math.hypot(n.x - prev.x, n.z - prev.z); const ux = (n.x - prev.x) / (d || 1), uz = (n.z - prev.z) / (d || 1), tw = twin((n.x + prev.x) / 2, (n.z + prev.z) / 2, ux, uz, l); prev.e.push({ to: n, d, r: l, bad: tw > 0 }); n.e.push({ to: prev, d, r: l, bad: tw < 0 }); } prev = n; }
+    for (const [, q] of pts) { const n = node(q[0], q[1]); if (prev && prev !== n && !prev.e.some(e => e.to === n)) { const d = Math.hypot(n.x - prev.x, n.z - prev.z); const ux = (n.x - prev.x) / (d || 1), uz = (n.z - prev.z) / (d || 1), tw = l.ring ? -1 : twin((n.x + prev.x) / 2, (n.z + prev.z) / 2, ux, uz, l); prev.e.push({ to: n, d, r: l, bad: tw > 0 }); n.e.push({ to: prev, d, r: l, bad: tw < 0 }); } prev = n; }
   });
   let best = 0, comp = 0; for (const n of nodes) if (n.c === undefined) { const st = [n]; let cnt = 0; n.c = comp; while (st.length) { const m = st.pop(); cnt++; for (const e of m.e) if (e.to.c === undefined) { e.to.c = comp; st.push(e.to); } } if (cnt > best) { best = cnt; mainComp = comp; } comp++; }
   for (const n of nodes) { const k = key(Math.floor(n.x / NH), Math.floor(n.z / NH)); (nodeH.get(k) || nodeH.set(k, []).get(k)).push(n); }
