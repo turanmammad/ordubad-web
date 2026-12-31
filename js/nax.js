@@ -10,10 +10,10 @@ const { ground, lerp, clamp } = C, PI = Math.PI, TAU = PI * 2, MOBILE = C.MOBILE
 export const RELYEF = [], YERLER = [], AT = {};
 const tikler = []; export function tick(dt, cam, t, night) { for (const f of tikler) f(dt, cam, t, night); }
 const seg = (T, m) => { for (let i = 1; i < T.length; i++) if (m <= T[i][0]) return lerp(T[i - 1][1], T[i][1], (m - T[i - 1][0]) / (T[i][0] - T[i - 1][0])); return T[T.length - 1][1]; };
-const kill = P => { for (const q of C.rblocks) if (ic(P, q[0], q[1])) q[2] = q[3] = .1; for (const b of C.buildings) { const [x, z] = b.p[0]; if (ic(P, x, z)) b.p = [[x, z], [x + .5, z], [x, z + .5]]; } };
+export const kill = P => { for (const q of C.rblocks) if (ic(P, q[0], q[1])) q[2] = q[3] = .1; for (const b of C.buildings) { const [x, z] = b.p[0]; if (ic(P, x, z)) b.p = [[x, z], [x + .5, z], [x, z + .5]]; } };
 /** sahədə generator ağac və ev qoymasın */
-const bos = (P, r = 14) => { const X = P.map(p => p[0]), Z = P.map(p => p[1]); for (let x = Math.min(...X); x <= Math.max(...X); x += r) for (let z = Math.min(...Z); z <= Math.max(...Z); z += r) if (ic(P, x, z)) W.keeps.push([x, z, r * .8]); };
-const dairev = (o, r, n = 32, a0 = 0) => Array.from({ length: n }, (_, i) => [o[0] + Math.cos(a0 + i / n * TAU) * r, o[1] + Math.sin(a0 + i / n * TAU) * r]);
+export const bos = (P, r = 14) => { const X = P.map(p => p[0]), Z = P.map(p => p[1]); for (let x = Math.min(...X); x <= Math.max(...X); x += r) for (let z = Math.min(...Z); z <= Math.max(...Z); z += r) if (ic(P, x, z)) W.keeps.push([x, z, r * .8]); };
+export const dairev = (o, r, n = 32, a0 = 0) => Array.from({ length: n }, (_, i) => [o[0] + Math.cos(a0 + i / n * TAU) * r, o[1] + Math.sin(a0 + i / n * TAU) * r]);
 
 /* ================= Əyləncə adası ================= */
 const A = (px, py) => [-51600 + (px - 107) / 2.675, -31800 + (py - 376) / 2.68], AQ = q => q.map(([a, b]) => A(a, b)), xiy = py => py < 840 ? 273 + (py - 456) * .2995 : 388 + (py - 840) * .247;

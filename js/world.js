@@ -590,7 +590,7 @@ export function setHour(h, scene) {
   env.sky.value.copy(mix3('#060b1c', '#2468c6', day)).lerp(new THREE.Color('#41609c'), gold * .45); env.hor.value.copy(mix3('#10182c', '#b4cbe0', day)).lerp(new THREE.Color('#e9a877'), gold * .6);
   env.sunCol.value.copy(mix3('#ff9a55', '#fff3de', smooth(.02, .4, up))).multiplyScalar(smooth(-.06, .05, up)); scene.fog.color.copy(env.hor.value); baseFog = lerp(.000019, .000026, gold);
   if (ni > .6) { sunL.color.set('#8fa6d8'); sunL.intensity = .42; } else { sunL.color.copy(env.sunCol.value); sunL.intensity = 3.3 * smooth(-.03, .12, up); }
-  hemi.color.copy(mix3('#34456e', '#cfe0f5', day)); hemi.groundColor.copy(mix3('#141a26', '#b0926a', day)); hemi.intensity = lerp(1.25, 1.7, day); glowM.opacity = ni; poolM.opacity = ni * .5; poolM.visible = glowM.visible = ni > .1; rwM.opacity = rwEnd.opacity = Math.max(ni, .25); rwM.visible = rwEnd.visible = ni > .02;
+  hemi.color.copy(mix3('#34456e', '#cfe0f5', day)); hemi.groundColor.copy(mix3('#141a26', '#b0926a', day)); hemi.intensity = lerp(3.1, 1.7, smooth(0, .35, day)); glowM.opacity = ni; poolM.opacity = ni * .5; poolM.visible = glowM.visible = ni > .1; rwM.opacity = rwEnd.opacity = Math.max(ni, .25); rwM.visible = rwEnd.visible = ni > .02;
   if (Math.abs(h - envH) > .3) { envH = h; const o = envRT; envRT = pm.fromScene(envScene, 0, .1, 100); scene.environment = envRT.texture; scene.environmentIntensity = .55; o?.dispose(); }
 }
 export function update(cam, focus, dt, bending, alt, scene) {
