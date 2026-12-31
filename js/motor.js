@@ -1,4 +1,4 @@
-// Hər maşının öz mühərrik səsi: yazı (ElevenLabs) + alışmaların sintezi. VAZ-2107, ZAZ-968M, UNI-V, digər maşınlar, elektrik, avtobus
+// Hər maşının öz mühərrik səsi: yazı (ElevenLabs) + alışmaların sintezi. VAZ-2107, ZAZ-968M, UNI-V, digər maşınlar, elektrik, avtobus; W202, M5, T2, X5, G, Z8, 911 yalnız sintezdir
 const TAU = Math.PI * 2;
 /** idle/run: yazılar; k: dövr artanda sürət; w/dx: silindrlərin gücü və alışma aralığının əyriliyi; p: səsin rezonansları [Hz, güc]; dc: sönmə; nz: xırıltı; tk: klapan çıqqıltısı; lp: süzgəc; mix: boş dövrədə sintezin payı */
 const V = { idle: 'e_idle', lo: .4, hi: 12.4, k: 3.1, ik: 1.9, iv: .62, F: 24, w: [1, .82, .93, .74], dx: [0, 0, 0, 0], jt: .05, p: [[74, .8], [151, .42], [318, .16]], dc: 46, nz: .8, tk: 0, lp: [520, 1500, 900], mix: .25, v: 1 };
@@ -8,11 +8,20 @@ export const MOT = {
   zaz: { ...REC, idle: 'e_zaz', run: 'e_zazr', k: 3.3, ik: 1.2, iv: .74, rv: 1.45, rr: [.62, .62], F: 21, w: [1, .52, .88, .6], dx: [0, .13, -.04, .1], jt: .1, p: [[96, .7], [212, .5], [455, .3], [890, .1]], dc: 62, nz: 1.15, tk: .5, lp: [900, 2300, 1300], mix: .62, v: .95 },
   univ: { ...REC, idle: 'e_uni', run: 'e_unir', k: 3.9, ik: .9, iv: .8, rv: .95, rr: [.6, .85], F: 26, w: [1, .95, .98, .94], dx: [0, 0, 0, 0], jt: .015, p: [[56, .95], [112, .5], [171, .22]], dc: 30, nz: .22, tk: 0, lp: [300, 900, 900], mix: .18, v: 1.05, turbo: 1 },
   yeni: { ...REC, idle: 'e_uni', ir: 1.16, k: 3.6, ik: 1.1, iv: .55, F: 26, w: [1, .93, .97, .9], dx: [0, 0, 0, 0], jt: .02, p: [[68, .85], [137, .42], [205, .15]], dc: 36, nz: .3, tk: 0, lp: [340, 1000, 800], mix: .3, v: .85 },
+  /* yalnız sintez (yazı deyil): F = boş dövr × silindr / 120, w/dx uzunluğu = silindr sayı; dövr aralığı k ilə sıxılıb ki, rezonanslar cırlamasın */
+  w202: { k: 3.4, F: 27, w: [1, .8, .95, .84], dx: [0, .03, 0, -.02], jt: .035, p: [[82, .75], [164, .5], [322, .2]], dc: 44, nz: .55, tk: .16, lp: [430, 1500, 900], mix: 1, v: .95 },
+  t2: { F: 28, w: [1, .97, .99, .96], dx: [0, 0, 0, 0], jt: .012, p: [[62, .9], [118, .55], [236, .12]], dc: 34, nz: .35, tk: .05, k: 3.3, lp: [300, 950, 900], mix: 1, v: .95, turbo: 1 },
+  x5: { F: 34, w: [1, .95, .98, .96, .99, .94], dx: [0, 0, 0, 0, 0, 0], jt: .008, p: [[68, .85], [204, .4], [306, .14]], dc: 48, nz: .25, tk: 0, k: 3.5, lp: [330, 1150, 1000], mix: 1, v: .95, turbo: 1 },
+  f90: { F: 47, w: [1, .62, .9, .7, .97, .58, .85, .74], dx: [0, .1, -.05, .06, 0, .12, -.07, .04], jt: .03, p: [[58, .95], [117, .6], [262, .3], [540, .1]], dc: 52, nz: .7, tk: 0, k: 3.9, lp: [480, 2100, 1700], mix: 1, v: 1, turbo: 1 },
+  gelik: { F: 40, w: [1, .4, .85, .5, .95, .36, .8, .55], dx: [0, .2, -.1, .12, .02, .22, -.12, .1], jt: .05, p: [[46, 1.1], [92, .7], [185, .3], [410, .12]], dc: 38, nz: 1, tk: 0, k: 3, lp: [420, 1500, 1500], mix: 1, v: 1.05 },
+  z8: { F: 50, w: [1, .78, .94, .82, .98, .76, .9, .85], dx: [0, .05, -.03, .04, 0, .06, -.04, .02], jt: .02, p: [[76, .7], [228, .6], [455, .32], [910, .1]], dc: 66, nz: .45, tk: .1, k: 4.3, lp: [650, 2600, 1500], mix: 1, v: .95 },
+  g30: { F: 50, w: [1, .62, .9, .7, .97, .58, .85, .74], dx: [0, .1, -.05, .06, 0, .12, -.07, .04], jt: .03, p: [[58, .95], [117, .6], [262, .3], [540, .1]], dc: 52, nz: .7, tk: 0, k: 3.9, lp: [480, 2100, 1700], mix: 1, v: 1, turbo: 1 },
+  p911: { F: 42, w: [1, .72, .9, .98, .7, .92], dx: [0, .07, -.05, 0, .07, -.05], jt: .02, p: [[94, .8], [188, .35], [376, .5], [1130, .15]], dc: 60, nz: .8, tk: .3, k: 5, lp: [700, 3000, 1900], mix: 1, v: .95, turbo: 1 },
   elektro: { cur: 1, v: 1 } };
 let ac = null, out = null, buf = null, load = null, have = null, cur = null, last = null, boost = 0, pg = 0; const syn = {};
 export function init(a, o, b, l, h) { ac = a; out = o; buf = b; load = l; have = h; }
-function make(id) { const q = MOT[id], sr = ac.sampleRate, N = 32, len = Math.round(sr * N / q.F), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
-  for (let k = 0; k < N; k++) { const s = Math.round((k + q.dx[k % 4] + (Math.random() - .5) * q.jt) * sr / q.F), g = q.w[k % 4] * (.92 + Math.random() * .16); let n = 0; for (let i = 0; i < sr * .075; i++) { const t = i / sr, e = Math.exp(-t * q.dc), j = (s + i + len) % len; n = n * .72 + (Math.random() * 2 - 1) * .28; let y = n * q.nz * Math.exp(-t * 60); for (const [f, v] of q.p) y += Math.sin(TAU * f * t + (f > 100 ? .6 : 0)) * v; d[j] += g * e * y; }
+function make(id) { const q = MOT[id], sr = ac.sampleRate, n0 = q.w.length, N = Math.ceil(32 / n0) * n0, len = Math.round(sr * N / q.F), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0);
+  for (let k = 0; k < N; k++) { const s = Math.round((k + q.dx[k % n0] + (Math.random() - .5) * q.jt) * sr / q.F), g = q.w[k % n0] * (.92 + Math.random() * .16); let n = 0; for (let i = 0; i < sr * .075; i++) { const t = i / sr, e = Math.exp(-t * q.dc), j = (s + i + len) % len; n = n * .72 + (Math.random() * 2 - 1) * .28; let y = n * q.nz * Math.exp(-t * 60); for (const [f, v] of q.p) y += Math.sin(TAU * f * t + (f > 100 ? .6 : 0)) * v; d[j] += g * e * y; }
     if (q.tk) for (const o of [.22, .71]) { const c = Math.round(s + o * sr / q.F), v = q.tk * (.6 + Math.random() * .4); for (let i = 0; i < sr * .012; i++) { const t = i / sr; d[(c + i + len) % len] += v * Math.exp(-t * 420) * (Math.sin(TAU * 2350 * t) * .5 + (Math.random() - .5) * .8); } } }
   for (let i = 0; i < len; i++) d[i] = Math.tanh(d[i] * 1.25) * .8; return b; }
 function loop(b, lo, hi) { const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.loop = true; if (hi) { s.loopStart = lo; s.loopEnd = hi; } g.gain.value = 0; s.connect(g).connect(out); s.start(0, hi ? lo + Math.random() * (hi - lo - .5) : 0); return { s, g }; }

@@ -21,7 +21,7 @@ import * as HY from './heyet.js';
 import * as SU from './su.js'; import * as KG from './krug.js'; import * as KN from './kin.js';
 import * as YR from './yerler.js'; import * as YS from './yolsat.js';
 import * as ND from './nerd.js';
-import * as AY from './ayaq.js';
+import * as AY from './ayaq.js'; import * as AD from './addim.js';
 import { near as nearMal } from './qab.js';
 import * as FX from './post.js';
 import { T } from './text.js';
@@ -426,7 +426,7 @@ function loud() { try { if (navigator.audioSession) { navigator.audioSession.typ
 function audio() {
   if (ac) return; loud(); try { ac = new (window.AudioContext || webkitAudioContext)(); } catch { return; } master = ac.createGain(); master.gain.value = soundOn ? .55 : 0; master.connect(ac.destination);
   eng = [ac.createOscillator(), ac.createOscillator()]; eng[0].type = 'sawtooth'; eng[1].type = 'square'; const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420; engG = ac.createGain(); engG.gain.value = 0; eng.forEach(o => { o.connect(lp); o.start(); }); lp.connect(engG).connect(master); eng.lp = lp;
-  const b = ac.createBuffer(1, ac.sampleRate * 3, ac.sampleRate), d = b.getChannelData(0); let z = 0; for (let i = 0; i < d.length; i++) { z = z * .97 + (Math.random() * 2 - 1) * .03; d[i] = z * 9; } wind = ac.createBufferSource(); wind.buffer = b; wind.loop = true; const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 500; bp.Q.value = .5; windG = ac.createGain(); windG.gain.value = 0; wind.connect(bp).connect(windG).connect(master); wind.bp = bp; wind.start(); noiseBuf = b; RD.audio(ac, master);
+  const b = ac.createBuffer(1, ac.sampleRate * 3, ac.sampleRate), d = b.getChannelData(0); let z = 0; for (let i = 0; i < d.length; i++) { z = z * .97 + (Math.random() * 2 - 1) * .03; d[i] = z * 9; } wind = ac.createBufferSource(); wind.buffer = b; wind.loop = true; const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 500; bp.Q.value = .5; windG = ac.createGain(); windG.gain.value = 0; wind.connect(bp).connect(windG).connect(master); wind.bp = bp; wind.start(); noiseBuf = b; RD.audio(ac, master); AD.init(ac, master);
 }
 let noiseBuf;
 function bump(v) { if (!ac) return; const s = ac.createBufferSource(), g = ac.createGain(), f = ac.createBiquadFilter(); s.buffer = noiseBuf; f.type = 'lowpass'; f.frequency.value = 380; g.gain.setValueAtTime(clamp(v / 14, .3, 1.4), ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + .4); s.connect(f).connect(g).connect(master); s.start(); s.stop(ac.currentTime + .45); }
@@ -436,6 +436,7 @@ function sounds(dt) {
   if (!ac) return; const t = ac.currentTime, sp = mode === 'car' ? Math.abs(car.v) : mode === 'plane' ? air.v : leg.v, [, sy] = ax(); let f, g;
   if (mode === 'car') { const gr = car.kOn ? car.k.rpm : sp < 9 ? sp / 9 : sp < 18 ? (sp - 5) / 13 : sp < 30 ? (sp - 12) / 18 : sp < 44 ? (sp - 20) / 24 : (sp - 26) / 42; f = 40; g = 0; car.gr = gr; RD.rev(gr, RD.ride.on ? ((car.a || 0) > .3 ? .8 : .15) : Math.max(0, sy), !paused && !car.dead, RD.ride.on ? RD.ride.on.k === 'bus' ? 'bus' : 'vaz' : X.motorOf(carKind)); } else if (mode === 'plane') { f = 58 + air.thr * 34; g = .1; eng.lp.frequency.setTargetAtTime(520, t, .2); } else { f = 40; g = 0; }
   { const P = pos(); SU.sound(ac, master, P.x, P.z, paused || PL.inn.on || mode === 'plane'); }
+  AD.tick(dt, mode, leg, mdl.walk, PL.inn, cam, traffic, trainCars, trainWait > 0 ? 0 : trainV);
   if (paused || mode !== 'car' || PL.inn.on) RD.rev(0, 0, false); if (paused) g = 0; eng[0].frequency.setTargetAtTime(f, t, .07); eng[1].frequency.setTargetAtTime(f * .502, t, .07); engG.gain.setTargetAtTime(g, t, .08); windG.gain.setTargetAtTime(paused ? .02 : .05 + Math.min(.5, sp * .0055), t, .2); wind.bp.frequency.setTargetAtTime(260 + sp * 9, t, .2);
   if ((birdT -= dt) < 0 && mode !== 'plane' && W.env.night.value < .3 && C.settled(pos().x, pos().z)) { birdT = 1.5 + Math.random() * 5; const b = 2300 + Math.random() * 1700; for (let i = 0; i < 2 + Math.random() * 4; i++) { const o = tone(b, t + i * .13, .09, .018); o.frequency.exponentialRampToValueAtTime(b * (1.2 + Math.random() * .3), t + i * .13 + .08); } }
 }
@@ -565,7 +566,7 @@ function begin(withStory) { if (!ready || started) return; started = true; if (i
 let lastT = 0, fpsN = 0, fpsT = 0, fpsS = 0, low = 0, hi = 0, prMax = 1, prMin = .75, prCap = 1, orbit = .25;
 function frame(t) {
   const dt = Math.min(.05, (t - lastT) / 1000 || .016); const real = (t - lastT) / 1000; lastT = t; if (started && !paused) SY.kadr(real);
-  if (paused && started) { if ($('#menu').hidden) return; render(); return; }
+  if (paused && started) { AD.sus(); RD.rev(0, 0, false); if ($('#menu').hidden) return; render(); return; }
   if (!started || $('#title').hidden === false) { orbit += dt * .03; clip(4, 200000); { const a = orbit; cam.position.set(-120 + Math.sin(a) * 760, 1120, 60 + Math.cos(a) * 860); cam.lookAt(-120, 905, -60); focus.set(-120, 880, 0); } W.update(cam, focus, dt, false, 260, scene); moveActors(dt); render(); return; }
   PP.time.value = (t / 1000) % 3600; doTick(dt); doorMarks(t / 1000); if ((dhT -= dt) < 0) { dhT = .2; doorHint(); } autoDoor(dt); if (PL.inn.on) { chatter(dt); clip(.06, 120); sounds(dt); FX.render(ren, PL.inn.on.S, cam, 0); fpsN++; fpsT += real; if (fpsT > 1.5) { $('#fps').textContent = Math.round(fpsS = fpsN / fpsT) + ' fps'; fpsN = fpsT = 0; } return; }
   PL.teaTick(dt, t / 1000, cam);
