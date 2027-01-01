@@ -14,7 +14,8 @@ import * as K2 from './kend2.js';
 import * as CX from './cixis.js';
 import * as KH from './kehf.js';
 import * as HY from './kendhey.js';
-const B = [NX, N2, GR, YS, QL, DZ, MZ, K1, K2, CX, KH, HY], { lerp, clamp } = C, dist = (P, x, z) => { let m = 1e9; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[j], u = P[i][0] - a, v = P[i][1] - b, t = clamp(((x - a) * u + (z - b) * v) / (u * u + v * v || 1), 0, 1); m = Math.min(m, Math.hypot(a + u * t - x, b + v * t - z)); } return m; };
+import * as TV from './tivi.js';
+const B = [NX, N2, GR, YS, QL, DZ, MZ, K1, K2, CX, KH, HY, TV], { lerp, clamp } = C, dist = (P, x, z) => { let m = 1e9; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[j], u = P[i][0] - a, v = P[i][1] - b, t = clamp(((x - a) * u + (z - b) * v) / (u * u + v * v || 1), 0, 1); m = Math.min(m, Math.hypot(a + u * t - x, b + v * t - z)); } return m; };
 /** yollar indekslənməzdən və kənd evləri oxunmazdan əvvəl */
 export const yollar = () => B.forEach(m => m.yollar?.());
 /** carve-dən sonra: meydanların altı hamarlanır. y ədəd və ya f(x,z,köhnə) ola bilər */

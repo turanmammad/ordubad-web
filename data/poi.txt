@@ -190,7 +190,7 @@ Ordubad Musiqi Məktəbi|m|-244|86
 Ordubad Rayon Rabitə Evi|o|-271|184
 Ordubad Avtovağzalı|r|-334|197
 Məhəmməd Füzuli adına internat məktəbi|e|-461|1394
-Məhəmməd Tağı Sidqinin ev-muzeyi|m|86|-235
+Məhəmməd Tağı Sidqinin ev-muzeyi|m|79.6|-242.9
 Ordubad Rayon İcra Hakimiyyəti|g|-100|-57
 Ordubad Rayon Poçt Şöbəsi|o|-108|-347
 Dübəndi kafesi|c|-139|-266
@@ -222,7 +222,7 @@ Aza körpüsü|m|-17427|-2312
 Karvan restoranı|c|-16991|-3074
 Biləv kənd tam orta məktəbi|e|-15648|-18852
 Baş Dizə məktəbi və kənd mərkəzi|e|-17420|-8941
-Ordubad Rayon Mərkəzi Xəstəxanası|h|-800|-274
+Ordubad Rayon Mərkəzi Xəstəxanası|h|-789|-272
 Ordubad Şəhər Qız Liseyi|e|267|357
 Emrah Nağıyev adına Ordubad şəhər stadionu|s|182|564
 Ordubad Alban kilsəsi|o|334|531
@@ -317,3 +317,4 @@ Babək Rayon Mədəniyyət İdarəsi|g|-49785|-27829
 Əbülfəz Elçibəyin ev-muzeyi|m|-3781|-10754
 Parağa kənd tam orta məktəbi|e|-11202|-18574
 Baba Yaqub piri|w|-8924|1632
+Tivi kənd tam orta məktəbi|e|-10673|-24323
