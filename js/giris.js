@@ -6,6 +6,7 @@ import { Site, bench, lamp, bush, tree, fence, lot } from './city.js';
 import { Yer, on, kor, pen, ic, fl } from './krug.js';
 import { lampLight, agacsiz } from './world.js';
 import { kill, bos, dairev } from './nax.js';
+import { sign } from './mekan.js';
 const { ground, lerp } = C, PI = Math.PI, MOBILE = C.MOBILE, GL = [.15, .06, 0, 0], MET = [.6, .3, 0, 0], R = (s => () => (s = Math.imul(s ^ s >>> 15, 0x2c1b3c6d) + 0x9e3779b9 | 0, (s >>> 0) / 4294967296))(1572);
 const dolu = (x, z, r) => !!C.pushOut(x, z, r, ground(x, z) + .5);
 export const RELYEF = [], YERLER = [], AT = {};
@@ -14,7 +15,7 @@ const p1 = (a, b) => [-1620 + (a - 64) / 6.45, 600 + (b - 130) / 6.45], p2 = (a,
 const PARK = [[215, 105], [805, 365], [590, 830], [50, 540]].map(q => p1(...q)), DAY = [[820, 470], [1275, 712], [1065, 1135], [1020, 1100], [1110, 905], [765, 720], [680, 905], [625, 865], [735, 650]].map(q => p1(...q)), BAG = [[765, 720], [1110, 905], [1015, 1095], [680, 905]].map(q => p1(...q)), XIY = [[815, 372], [1350, 650], [1085, 1150]].map(q => p1(...q));
 const HEY = [[335, 110], [825, 490], [565, 855], [330, 795], [20, 560]].map(q => p2(...q)), ASF = [[195, 395], [385, 540], [497, 632], [395, 740], [325, 795], [292, 775], [345, 690], [135, 455]].map(q => p2(...q)), EV3 = [[355, 1030], [440, 1020], [640, 1260], [565, 1320], [460, 1215]].map(q => p2(...q));
 /* xiyabanın, girişlərin və abidənin qabağında yol ağacı dayanmasın */
-agacsiz.push([-1584, 690, 13], [-1391, 806, 9], [-1316, 866, 14], [-1500, 742, 9]);
+agacsiz.push([-1584, 690, 13], [-1391, 806, 9], [-1500, 742, 9]);
 export function yollar() { const D1 = [PARK[0], PARK[1], XIY[1], XIY[2], p1(590, 830), PARK[3]]; for (const P of [D1, HEY, EV3]) { kill(P); bos(P, 9); } }
 
 const DAS = '#cfc6b4', DAS2 = '#c3b9a5', CIG = '#aab0a4', OT = '#41592f', QIR = '#6e2f2c';
@@ -53,6 +54,7 @@ function bina1(scene) {
   const S = on(scene, [-1493.3, 702.6], [-1470.3, 714.6], [-1479, 704]), m = S.m, L = S.L, D = 11.2, y = kor(S, { D, fl: 1, fh: 4.2, wall: '#efe9dc', base: '#b9ae9c', trim: '#faf7ef', roof: QIR, rh: 3.1, step: 3.3, ww: 1.7, wh: 2.1, up: .5, skip: (i, k, p) => i === 0 && Math.abs(p) < 2.4 });
   /* giriş: dörd sütunlu eyvan, şüşə qapı */
   const g = Math.min(S.h(-4, 3), S.h(4, 3), S.h(0, 4)); m.box(8.4, y - g + .5, 3.2, '#c9c0ae', { x: 0, y: (y + g - .5) / 2, z: 1.6 }); for (let i = 0; i < Math.ceil((y - g) / .17); i++) m.box(8.4, .17 + .4, .34, i % 2 ? '#bcb29f' : '#c4baa8', { x: 0, y: y - .17 * (i + 1) - .2, z: 3.35 + i * .33 }); for (const u of [-3.8, -1.7, 1.7, 3.8]) m.cyl(.17, .2, 3.7, '#f7f4ec', { x: u, y: y + 1.85, z: 2.8 }, 14); m.box(8.8, .5, 3.6, '#f4efe4', { x: 0, y: y + 3.95, z: 1.6 }); m.box(9.2, .16, 4, QIR, { x: 0, y: y + 4.27, z: 1.6 }); m.box(3, 2.9, .12, '#2b3d49', { x: 0, y: y + 1.5, z: .06 }, GL); for (const u of [-1.5, 0, 1.5]) m.box(.09, 2.9, .16, '#e9ecec', { x: u, y: y + 1.5, z: .07 }, MET);
+  /* FHN hissəsi bayraq meydanındadır (istifadəçi, 31.12); rəsmi ad nfhn.gov.az-dan, məhz bu bina olduğu dəqiqləşdirilməlidir */ sign(S, 0, y + 5, 3.2, 8.4, 1.15, [['ORDUBAD RAYON', 1, '#fff'], ['DÖVLƏT YANĞINDAN MÜHAFİZƏ HİSSƏSİ', 1.25, '#fff']], '#a3262b', { border: '#ffffff', spots: 1 });
   S.done(); lampLight(scene, ...S.w(-5.5, 3.5)); lampLight(scene, ...S.w(5.5, 3.5));
   const G = new Yer(scene, 2), Y = new Yer(scene, 5), T = new Site(scene, -1490, 720, 0), q = (x, z) => [x - T.x, z - T.z];
   for (const K of [[[820, 470], [1275, 712], [1163, 938], [735, 650]], [[735, 650], [1163, 938], [1110, 905], [765, 720]], [[1163, 938], [1065, 1135], [1020, 1100], [1110, 905]], [[735, 650], [765, 720], [680, 905], [625, 865]]]) G.ort(...K.map(a => p1(...a)), (i, j) => (i * 7 + j * 3) % 5 ? '#857b74' : '#7f766f', .07, 2.5); G.ort(...BAG, '#3a5229', .07, 2.5); G.done(1, .95);
@@ -95,10 +97,10 @@ function bina2(scene) {
   T.done(); const w = S.w(5, 9); lot(scene, fl('klassik'), [[...w, S.ry]].filter(a => !dolu(a[0], a[1], 1)));
 }
 
-/** yolun cənubundakı qırmızı damlı bina və abidənin daş meydançası */
+/** yolun cənubundakı qırmızı damlı bina və şimal səkisinə bitişik daş meydança (peykdə görünür) */
 function cenub(scene) {
   const o = { wall: '#ebe1cf', base: '#aea18d', trim: '#f7f2e7', roof: QIR, fl: 1, fh: 3.4 }; for (const [A, B, K, D, rh] of [[[545, 1165], [635, 1265], [500, 1260], 13, 3], [[442, 1060], [530, 1160], [440, 1130], 5.6, 1.7], [[430, 1032], [362, 1066], [420, 1080], 6, 1.8]]) { const S = on(scene, p2(...A), p2(...B), p2(...K)); kor(S, { ...o, D, rh, step: 3 }); S.done(); }
-  const Y = new Yer(scene, 5), f = (i, j) => (i + j) % 2 ? '#d5cdbd' : '#cbc2b0', yol = (x, z) => C.roadDist(x, z).d < .4; Y.ort(...[[852, 1062], [930, 1085], [866, 1208], [786, 1144]].map(a => p2(...a)), f, .1, 1.8, yol);
+  const Y = new Yer(scene, 5), f = (i, j) => (i + j) % 2 ? '#d5cdbd' : '#cbc2b0', yol = (x, z) => C.roadDist(x, z).d < .4; Y.ort(...[[852, 1062], [930, 1085], [866, 1208], [786, 1144]].map(a => p2(...a)), f, .1, 1.8, (x, z) => C.roadDist(x, z).d < 5);
   for (const [a, b] of [[p1(680, 915), p1(1070, 1138)], [p2(0, 575), p2(285, 775)], [p2(338, 798), p2(840, 1180)]]) Y.ort(...(() => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [-(b[1] - a[1]) / l * 1.3, (b[0] - a[0]) / l * 1.3]; return [[a[0] + n[0], a[1] + n[1]], [b[0] + n[0], b[1] + n[1]], [b[0] - n[0], b[1] - n[1]], [a[0] - n[0], a[1] - n[1]]]; })(), f, .1, 1.7, yol); Y.done(2);
 }
 YERLER.push({ x: -1565, z: 650, r: 60, f: park }, { x: -1480, z: 700, r: 60, f: s => { xiyaban(s); bina1(s); } }, { x: -1365, z: 760, r: 60, f: bina2 }, { x: -1345, z: 860, r: 50, f: cenub });

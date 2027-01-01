@@ -71,7 +71,7 @@ Yarımca|1|-49801|-35702|village|
 Nəcəfli Dizə|1|-42229|-35844|village|
 Nəhəcir|1|-35431|-38569|village|
 Göynük|1|-31376|-42691|village|
-Ashabu Kəhf ziyarətgahı|0|-37687|-34479|cave|
+Əshabi-Kəhf ziyarətgahı|0|-37687|-34479|cave|
 Nehrəm|2|-48532|-22917|town|16600
 Güznüt|1|-42754|-24326|village|
 Qaraqala|1|-47772|-42548|village|
