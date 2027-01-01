@@ -7,6 +7,7 @@ import { Site, text, bush, tree, cone, lot, std, bench } from './city.js';
 import { panel } from './mekan.js';
 import { Yer, ic, fl } from './krug.js';
 import { kill, bos, dairev } from './nax.js';
+import * as HK from './heykel.js';
 const PI = Math.PI, TAU = PI * 2, MOBILE = C.MOBILE, RY = .5, CS = Math.cos(RY), SN = Math.sin(RY), O = [-52946, -32056], Y0 = 870.5, w = (u, v) => [O[0] + u * CS + v * SN, O[1] - u * SN + v * CS], R = (s => () => (s = Math.imul(s ^ s >>> 15, 0x2c1b3c6d) + 0x9e3779b9 | 0, (s >>> 0) / 4294967296))(1387);
 const DAS = '#a59c8b', DAS2 = '#9f9889', TUND = '#8d8577', KER = '#a06c60', KER2 = '#966357', AG = '#cfc8b8', TAX = '#4a2c1c', DMR = '#26282a', HOR = [0, .7, 2, 0], MET = [.6, .3, 0, 0], GL = [.15, .06, 0, 0];
 /* divarların oxu: qərb, şərq, şimal, cənub */ const QB = -76, SQ = 73, SM = -80, CN = 69, TH = 2.6, HD = 4.6, QV = -6.1 /* darvazanın oxu */;
@@ -85,7 +86,7 @@ function heyet(scene, S) {
   /* ağaclar, kollar, fənərlər */ for (let j = 0; j < 6; j++) for (let i = 0; i < 6; i++) { const k = PLN[j][i]; if (k === 'a') tree(S, SU[i], SR[j], 6 + R() * 1.5); if (k === 'A') tree(S, SU[i], SR[j], 8); if (k === 'g') { for (const [a, b] of [[-2, -2], [2, 2], [2, -2], [-2, 2]]) bush(S, SU[i] + a, SR[j] + b, .5); cone(S, SU[i], SR[j], 2.6); } } for (const [u, v, h] of [[-67, 30, 8], [33, -73, 7.5], [12, -73, 6], [65, -22, 6.5], [64, 26, 4.5], [14, 8, 4.5]]) tree(S, u, v, h); for (const [u, v, a, b] of CM) for (let i = 0; i < 3; i++) bush(S, u + (R() - .5) * a * .7, v + (R() - .5) * b * .7, .4);
   const m = S.m, fen = (u, v, isiq) => { const o = y => ({ x: u, y: Y0 + y, z: v }); m.cyl(.17, .2, .16, '#3a2519', o(.08), 10); for (let i = 0; i < 6; i++) m.cyl(.075 + i % 2 * .03, .075 + (i + 1) % 2 * .03, .2, '#4a2f20', o(.26 + i * .2), 8); m.box(.2, .3, .2, '#e8cf96', o(1.52), [0, .4, 1, 0]); m.cyl(.03, .19, .16, '#3a2519', o(1.75), 4); if (isiq) W.lampLight(S.scene, ...S.w(u, v), 1.6, .55); };
   [22, 30, 38, 46, 54, 62].forEach((u, i) => { for (const e of [-5.2, 4.4]) fen(u, QV + e, !MOBILE || i % 2); }); for (const u of [-26, -40, -54, -66]) for (const e of [-5.2, 4.4]) fen(u, QV + e, !MOBILE && u === -40); for (const u of [.2, 22.2, 43, -43]) for (const v of [-49.7, -29.3, 18.8, 39.3]) fen(u, v, 0);
-  /* daş qoç heykəlləri */ for (const [u, v] of [[60, QV + 6.4], [60, QV - 7]]) { const o = (x, y, z, e = {}) => ({ x: u + x, y: Y0 + y, z: v + z, ...e }), D = '#77706a'; S.b.box(1.9, .18, .8, '#8a8378', o(0, .09, 0), HOR); m.add(new THREE.SphereGeometry(.42, 12, 9), D, o(0, .72, 0, { sx: 1.75, sy: .95, sz: .82 })); m.box(1.2, .4, .5, D, o(0, .36, 0)); m.add(new THREE.SphereGeometry(.25, 10, 8), D, o(.8, .92, 0, { sx: 1.25 })); for (const e of [-1, 1]) m.add(new THREE.TorusGeometry(.15, .055, 6, 12), '#6a635d', o(.74, .95, e * .23)); qutu(S, u, v, 1, .42, 0, Y0 + 1); }
+  /* daş qoç heykəlləri */ for (const [u, v] of [[60, QV + 6.4], [60, QV - 7]]) { HK.qoc(m, u, Y0, v, 0, 1.15); qutu(S, u, v, 1, .42, 0, Y0 + 1); }
   for (const [u, v, a] of [[24, 18.8, 0], [-22, 18.8, 0], [24, -29.3, PI], [-43, 39, 0]]) bench(S, u + 3, v, a);
 }
 

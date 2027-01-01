@@ -4,6 +4,7 @@ import * as C from './core.js';
 import { Site, text, bench, lamp, bush, tree, cone, std } from './city.js';
 import { Yer, on, uz } from './krug.js';
 import { kill, bos, dairev } from './nax.js';
+import * as HK from './heykel.js';
 const { lerp, clamp } = C, PI = Math.PI, TAU = PI * 2, GL = [.15, .06, 0, 0], MET = [.6, .3, 0, 0];
 export const YERLER = [], AT = {};
 const DAS = '#e6dac0', DAS2 = '#d4c6a6', SUSE = '#26323b', QIZIL = '#b8923c', YD = new THREE.CircleGeometry(1, 16, 0, PI);
@@ -21,8 +22,6 @@ const sut = (T, u, v, y, h, r, col, bas = col) => { T.m.box(r * 2.9, .35, r * 2.
 const dis = (T, a, b, y, v, col = DAS2, s = .95) => { const n = Math.round((b - a) / s); for (let i = 0; i < n; i++) T.m.box(s * .5, .32, .35, col, { x: a + (i + .5) * (b - a) / n, y, z: v }); };
 const ad = (S, u, y, v, w, h, t, bg, col = QIZIL) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), std('#fff', { map: text([[t, 1, col]], w, h, bg, { border: 0, px: 768 }) })); o.position.set(u, y, v); S.g.add(o); };
 const usta = (S, a, b, c, d) => Math.max(...[[a, c], [b, c], [a, d], [b, d], [(a + b) / 2, d], [(a + b) / 2, c]].map(p => S.h(...p)));
-/* heykəl: sadə tunc fiqur */
-const fiqur = (S, u, v, y, k) => { const m = S.m, B = '#4b3f34'; for (const e of [-.13, .13]) { m.cyl(.12 * k, .1 * k, .95 * k, B, { x: u + e * k, y: y + .48 * k, z: v }, 10, MET); m.box(.15 * k, .09 * k, .34 * k, B, { x: u + e * k, y: y + .05 * k, z: v + .06 * k }, MET); } m.cyl(.27 * k, .25 * k, .78 * k, B, { x: u, y: y + 1.2 * k, z: v, sz: .7 }, 14, MET); for (const e of [-1, 1]) m.cyl(.085 * k, .065 * k, .74 * k, B, { x: u + e * .31 * k, y: y + 1.18 * k, z: v, rz: e * .08 }, 8, MET); m.add(new THREE.SphereGeometry(.14 * k, 14, 10), B, { x: u, y: y + 1.77 * k, z: v, sy: 1.18 }, MET); m.cyl(.07 * k, .09 * k, .14 * k, B, { x: u, y: y + 1.6 * k, z: v }, 8, MET); };
 const PL = ['#c3bcae', '#bdb5a7', '#c9c2b4'], plit = (i, j) => (i + j) % 4 ? PL[(i * 5 + j * 3) % 3] : '#98968f';
 /** döşənmiş meydan: kənarı bordürlü */
 const mey = (Y, P, col, up, step) => { Y.pol(P, col, up, step); P.forEach((p, i) => Y.xet(p, P[(i + 1) % P.length], .7, '#a8a296', up + .02, 2)); };
@@ -81,7 +80,7 @@ function muzey(scene) {
   m.cyl(.75, .75, .12, '#e8e4da', { x: c, y: y + H + 2.05, z: D + 3.72, rx: PI / 2 }, 24); m.cyl(.58, .58, .14, '#2f6fa8', { x: c, y: y + H + 2.05, z: D + 3.73, rx: PI / 2 }, 24); m.cyl(.4, .4, .16, '#b8312d', { x: c, y: y + H + 2.05, z: D + 3.74, rx: PI / 2 }, 20); m.add(ulduz, '#f2efe6', { x: c, y: y + H + 2.05, z: D + 3.84, sx: .27, sy: .27 });
   ad(S, c, y + 4.6, D + .22, 5, .95, 'M U Z E Y', '#1f262c'); for (let i = 0; i < 8; i++) m.box(5.6, .19 * (8 - i) + 1.5, .36, i % 2 ? '#a87c6e' : CH, { x: c, y: y - 1.5 + (.19 * (8 - i) - 1.5) / 2, z: D + 3.55 + i * .36 });
   S.col(c, D + 1.7, 13.4, 3.4, 14); S.col(c, D + 4.8, 5.6, 2.9, 1.4);
-  { /* heykəl */ const [u, v] = [4, 41], g = S.h(u, v), R = '#8a5a4e'; for (let i = 0; i < 4; i++) m.cyl(4.6 - i * .75, 4.6 - i * .75, .5, i % 2 ? '#a87c6e' : R, { x: u, y: g + .1 + i * .2, z: v, ry: PI / 8 }, 8); m.cyl(.95, 1.2, 3.1, '#6b3f38', { x: u, y: g + 2.3, z: v, ry: PI / 4 }, 4); fiqur(S, u, v, g + 3.85, 2.05); S.col(u, v, 6, 6, 9); }
+  HK.abide(S, 4, 41, text, std);
   { const u = -12, v = 29, g = S.h(u, v); m.cyl(.07, .14, 16, '#dfe3e4', { x: u, y: g + 8, z: v }, 10, MET); ['#2f9bd0', '#d8303a', '#3f9b46'].forEach((k, i) => m.box(3.6, .6, .04, k, { x: u - 1.9, y: g + 15.4 - i * .6, z: v })); m.cyl(.34, .34, .05, '#f4f4f4', { x: u - 1.9, y: g + 14.8, z: v, rx: PI / 2 }, 16); S.col(u, v, .5, .5, 14); }
   for (const [u, v] of [[-10, 23], [14, 23], [-8, 33], [16, 33], [-9, 49], [17, 49], [-4, 57], [12, 57]]) lamp(S, u, v); for (const [u, v] of [[-11, 40], [19, 40]]) bench(S, u, v, u < 0 ? -PI / 2 : PI / 2); for (const [u, v] of [[-14, 20], [18, 20], [-15, 34], [22, 34], [-14, 50], [22, 50]]) cone(S, u, v, 2.8); for (let i = 0; i < 9; i++) bush(S, -14 + (i % 5) * 1.6, 19 + (i > 4 ? 2 : 0), .45);
   Y.done(1); S.done(); AT.hemuzey = ['Heydər Əliyev Muzeyi, Naxçıvan', 'Heydar Aliyev Museum, Nakhchivan', -53398, -34080.5, PI / 2, 15];

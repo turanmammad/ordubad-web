@@ -9,7 +9,7 @@ import { shopRoom } from './mekan.js';
 import { xanOtaq } from './qab.js';
 import { dukan, binaGiris, DKIND } from './dukan.js';
 import { qapOtaq, ramilOtaq } from './qapiciq.js'; import { duzOtaq } from './duzsaxta.js';
-import { bagcaOtaq, xestexanaOtaq, evMuzey } from './otaq.js';
+import * as HK from './heykel.js'; import { TURBE } from './turbe.js'; import { bagcaOtaq, xestexanaOtaq, evMuzey } from './otaq.js';
 const TAU = Math.PI * 2, { ground, rng, lerp, clamp } = C;
 const mesh = (k, m = brick) => { const o = new THREE.Mesh(k.geo(), m); o.castShadow = o.receiveShadow = true; return o; };
 const canv = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
@@ -87,7 +87,7 @@ const ROOMS = {
     } }),
 };
 
-for (const k in DKIND) ROOMS['d_' + k] = () => room(dukan(k)); ROOMS.d_qap = () => room(qapOtaq()); ROOMS.d_duz = () => room(duzOtaq()); ROOMS.d_ramil = () => room(ramilOtaq()); ROOMS.bgir = () => room(binaGiris());
+for (const k in TURBE) ROOMS[k] = () => room(TURBE[k]()); for (const k in DKIND) ROOMS['d_' + k] = () => room(dukan(k)); ROOMS.d_qap = () => room(qapOtaq()); ROOMS.d_duz = () => room(duzOtaq()); ROOMS.d_ramil = () => room(ramilOtaq()); ROOMS.bgir = () => room(binaGiris());
 
 /* ---------- çayxana ---------- */
 const ARM = [[0, 0], [.026, 0], [.03, .006], [.031, .02], [.022, .045], [.021, .055], [.03, .085], [.033, .1]], TEA = [[0, .004], [.027, .006], [.028, .02], [.0195, .045], [.0185, .055], [.0265, .08], [0, .08]];
@@ -106,7 +106,7 @@ export function buildTea(scene) {
     for (const u of [-.9, .7]) { m.add(L2([[0, 0], [.16, 0], [.14, .05], [.08, .09], [.2, .2], [.22, .45], [.16, .55], [.1, .58], [.11, .66], [0, .68]]), '#d0993f', { x: x + u, y: y + 1.11, z }, GO); m.cyl(.02, .02, .14, '#d0993f', { x: x + u, y: y + 1.32, z: z - .26, rx: 1.57 }, 8, GO); for (const s of [-1, 1]) m.add(new THREE.TorusGeometry(.06, .012, 6, 14), '#2a1a10', { x: x + u + s * .25, y: y + 1.5, z }, [0, .5, 0, 0]); } for (let i = 0; i < 9; i++) { const c = cup(); c.position.set(O[0] + x - .4 + (i % 5) * .13, O[1] + y + 1.11, O[2] + z - .2 + (i / 5 | 0) * .14); scene.add(c); } const w = seated(rng(5), true); w.position.set(x, y, z + .85); ppl.push(w); w.stand = 1; }
   const a = mesh(k), b = mesh(m, paint); for (const o of [a, b]) { o.position.set(...O); scene.add(o); } for (const h of ppl) { h.position.x += O[0]; h.position.y += O[1]; h.position.z += O[2]; scene.add(h); }
   { const b = new Kit(), g = new Kit(); for (const [ax, az, ay, bx, bz, by] of [[-11, 12, 4.2, 16, 9, 4.2], [-11, -2, 4.4, 18, -4, 4.2], [-10, -14, 4.6, 16, 9, 4.2], [-11, 12, 4.2, 4, -15, 4.6]]) { const n = 16; let pr = null; for (let i = 0; i <= n; i++) { const t = i / n, p = [lerp(ax, bx, t), lerp(ay + Y(ax, az), by + Y(bx, bz), t) - Math.sin(t * Math.PI) * .8, lerp(az, bz, t)]; if (pr) { const L = Math.hypot(p[0] - pr[0], p[2] - pr[2]); b.box(L + .02, .014, .014, '#d9d6cc', { x: (p[0] + pr[0]) / 2, y: (p[1] + pr[1]) / 2, z: (p[2] + pr[2]) / 2, ry: -Math.atan2(p[2] - pr[2], p[0] - pr[0]), rz: Math.atan2(p[1] - pr[1], L) }); } if (i % 5 === 2) { b.cyl(.02, .02, .16, '#222', { x: p[0], y: p[1] - .08, z: p[2] }, 6); b.add(new THREE.SphereGeometry(.075, 12, 9), '#f2efe6', { x: p[0], y: p[1] - .24, z: p[2], sy: 1.25 }, [0, .3, 0, 0]); } pr = p; } }
-    /* tovuz quşu heykəli */ { const x = -3.4, z = 15.2, y = Y(x, z), B = '#1f5f86'; g.add(new THREE.SphereGeometry(1, 16, 12), B, { x, y: y + .62, z, sx: .3, sy: .28, sz: .46 }); for (let i = 0; i < 9; i++) { const t = i / 8; g.add(new THREE.SphereGeometry(.13 - t * .06, 10, 8), B, { x: x - .1 - Math.sin(t * 2.4) * .14, y: y + .72 + t * .85, z: z - .3 - Math.sin(t * 3) * .1 }); } g.add(new THREE.SphereGeometry(.09, 10, 8), B, { x: x - .22, y: y + 1.62, z: z - .36 }); g.add(new THREE.ConeGeometry(.03, .12, 6), '#c9b98a', { x: x - .3, y: y + 1.61, z: z - .42, rz: 1.3 }); for (let i = 0; i < 9; i++) g.box(.1, .02, 1.5, i % 2 ? '#2f6b4a' : '#6a7a35', { x: x + .1 + (i - 4) * .09, y: y + .36 - Math.abs(i - 4) * .02, z: z + 1.05, ry: (i - 4) * .09, rx: .28 }); for (const s of [-.1, .1]) g.cyl(.025, .025, .4, '#8a7a55', { x: x + s, y: y + .2, z }, 6); }
+    /* tovuz quşu heykəli */ { const x = -3.4, z = 15.2, y = Y(x, z); HK.tovuz(g, x, y, z, 2.2, 1.1); }
     bunt = mesh(b, matte); bunt.position.set(...O); scene.add(bunt); const pk_ = mesh(g, paint); pk_.position.set(...O); scene.add(pk_); }
   myCup = cup(); const s = spots[0]; myCup.position.set(s.cx, s.cy, s.cz); scene.add(myCup);
   const st = canv(64, 128, (g, w, h) => { for (let i = 0; i < 26; i++) { const y = h - i * 4.6, r = 6 + i * .75, q = g.createRadialGradient(32 + Math.sin(i * .5) * 7, y, 0, 32 + Math.sin(i * .5) * 7, y, r); q.addColorStop(0, `rgba(255,255,255,${.12 * (1 - i / 26)})`); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, w, h); } });
@@ -133,7 +133,7 @@ export function teaTick(dt, t, cam) {
 const built = {}; export const inn = { on: null, x: 0, z: 0, yaw: 0, pitch: 0, bob: 0 };
 export function enterRoom(id, env) { for (const k in built) if (k !== id) { built[k].S.traverse(o => { if (o.geometry && !o.isSkinnedMesh && !o.geometry.userData.bos) o.geometry.dispose(); const m = o.material; if (m?.map && !o.isSkinnedMesh && !m.map.userData.bos) m.map.dispose(); }); delete built[k]; } /* yaddaşda yalnız son otaq qalır */ const r = built[id] ||= ROOMS[id](); r.S.environment = env; r.S.environmentIntensity = .35; inn.on = r; r.id = id; [inn.x, inn.z, inn.yaw] = r.start; inn.pitch = 0; return r; }
 export function walkRoom(dt, sx, sy, run, look, cam) {
-  const r = inn.on; r.tick?.(dt, inn.t = (inn.t || 0) + dt); const a = inn.yaw + look.y, v = (run ? 4.2 : 2.3) * dt; let x = inn.x + (-Math.sin(a) * sy + Math.cos(a) * sx) * v, z = inn.z + (-Math.cos(a) * sy - Math.sin(a) * sx) * v; x = clamp(x, -r.hw + .55, r.hw - .55); z = clamp(z, -r.hd + .55, r.hd - .55);
+  const r = inn.on; r.tick?.(dt, inn.t = (inn.t || 0) + dt); const a = inn.yaw + look.y, v = (run ? 4.2 : 2.3) * dt; let x = inn.x + (-Math.sin(a) * sy + Math.cos(a) * sx) * v, z = inn.z + (-Math.cos(a) * sy - Math.sin(a) * sx) * v; x = clamp(x, -r.hw + .55, r.hw - .55); z = clamp(z, -r.hd + .55, r.hd - .55); if (r.rad) { /* dairəvi zal, ortada sütun */ const l = Math.hypot(x, z) || 1, L = clamp(l, r.mil ? r.mil + .35 : 0, r.rad - .55); x *= L / l; z *= L / l; }
   for (const [cx, cz, hw, hd] of r.col) { const dx = x - cx, dz = z - cz; if (Math.abs(dx) < hw && Math.abs(dz) < hd) { if (hw - Math.abs(dx) < hd - Math.abs(dz)) x = cx + Math.sign(dx || 1) * hw; else z = cz + Math.sign(dz || 1) * hd; } }
   inn.bob += Math.hypot(x - inn.x, z - inn.z) * 5; inn.x = x; inn.z = z; cam.position.set(x, 1.68 + Math.sin(inn.bob) * .018, z); cam.rotation.set(-look.p, a, 0, 'YXZ');
   let info = null; for (const [ix, iz, az, en, rad] of r.info) if (Math.hypot(ix - x, iz - z) < rad) info = [az, en]; return { info, exit: Math.hypot(r.exit[0] - x, r.exit[1] - z) < 1.9 };

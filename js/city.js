@@ -5,6 +5,7 @@ import { Kit } from './kit.js';
 import { brick, matte, human } from './models.js';
 import * as W from './world.js';
 import * as X from './cars.js';
+import * as HK from './heykel.js';
 const { ground, lerp, clamp } = C, rnd = (s => () => (s = Math.imul(s ^ s >>> 15, 0x2c1b3c6d) + 0x9e3779b9 | 0, (s >>> 0) / 4294967296))(77);
 export const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: .8, ...o });
 const water = std('#3f5f4a', { roughness: .06, metalness: .1, transparent: true, opacity: .86 }), lampM = std('#fff2cf', { emissive: '#ffcf85', emissiveIntensity: .25 });
@@ -38,11 +39,11 @@ function dubendi(scene) { // çinarla üzbəüz, Yusif Məmmədəliyev meydanın
   for (const e of [-1, 1]) { S.m.box(.06, .06, .45, '#1d2022', { x: e * 2.55, y: y + 3.4, z: -1.3 }); const l = new THREE.Mesh(new THREE.CylinderGeometry(.2, .13, .42, 6), lampM); l.position.set(e * 2.55, y + 3.2, -1.55); S.g.add(l); S.m.add(new THREE.ConeGeometry(.26, .22, 6), '#1d2022', { x: e * 2.55, y: y + 3.52, z: -1.55 }); }
   /* lövhə darvazanın şimalında: cənubda büstün arxasında qalırdı */ board(S, -7.4, -1.2, 4.6, 2.9, 3.1, text([['DÜBƏNDİ', 5, '#e6c21f', '#8c2a1e'], ['AİLƏVİ', 3, '#b3262c'], ['İSTİRAHƏT MƏKANI', 3, '#b3262c']], 4.6, 2.9, '#f3f1e8'), -.15);
   for (let i = 0; i < 4; i++) S.b.box(9 - i * .5, .16, .5, '#a99a83', { x: 0, y: y - .02 + i * .1, z: -3.2 + i * .5 });
-  { const u = 5.2, v = -2.6, h = S.h(u, v), W_ = '#e6dcc6'; S.m.add(new THREE.SphereGeometry(1, 18, 12), W_, { x: u, y: h + 1.45, z: v, sx: .85, sy: .42, sz: .4 }); for (const e of [-.32, .32]) S.m.add(new THREE.SphereGeometry(1, 14, 10), W_, { x: u + e, y: h + 1.85, z: v, sx: .23, sy: .32, sz: .2 }); for (const [p, q] of [[-.6, -.18], [-.6, .18], [.6, -.18], [.6, .18]]) S.m.cyl(.09, .055, 1.25, W_, { x: u + p, y: h + .62, z: v + q }, 8); S.m.add(new THREE.CapsuleGeometry(.13, .75, 4, 10), W_, { x: u + 1.02, y: h + 1.72, z: v, rz: -.65 }); S.m.add(new THREE.SphereGeometry(1, 12, 10), W_, { x: u + 1.42, y: h + 2.13, z: v, sx: .3, sy: .15, sz: .14 }); }
+  { const u = 5.2, v = -2.6, h = S.h(u, v); HK.deve(S.m, u, h, v); }
   for (const [u, v] of [[-11, -2.6], [8.6, -3.2], [9.8, -2.4]]) cone(S, u, v, 2.6); for (const [u, v] of [[4.2, -1.8], [6.2, -1.6], [-5.4, -1.1]]) bush(S, u, v, .75); S.done();
 }
-function bust(S, u, v, { full, h = 2.4 } = {}) { const y = S.h(u, v), Z = '#4a3b2a'; for (let i = 0; i < 3; i++) S.b.box(3 - i * .6, .22, 3 - i * .6, '#9b8a78', { x: u, y: y + .1 + i * .2, z: v }); S.b.box(1.15, h, 1.15, '#8d7565', { x: u, y: y + .6 + h / 2, z: v }); S.b.box(1.35, .16, 1.35, '#a08a78', { x: u, y: y + .6 + h, z: v }); S.col(u, v, 2, 2, 4);
-  if (full) { const m = human({ coat: Z, legs: Z, skin: Z }); m.traverse(o => { if (o.isMesh) o.material = std('#5b4631', { metalness: .65, roughness: .42 }); }); m.scale.setScalar(1.75); m.position.set(u, y + .68 + h, v); S.g.add(m); } else { const k = new Kit(); k.add(new THREE.LatheGeometry([[0, 0], [.22, 0], [.2, .1], [.42, .35], [.36, .55], [.14, .68], [.13, .82]].map(p => new THREE.Vector2(...p)), 18), Z, { sz: .7 }); k.add(new THREE.SphereGeometry(1, 18, 14), Z, { y: 1.05, sx: .21, sy: .28, sz: .24 }); const m = new THREE.Mesh(k.geo(), std('#5b4631', { metalness: .65, roughness: .42 })); m.position.set(u, y + .68 + h, v); m.castShadow = true; S.g.add(m); } }
+function bust(S, u, v, h = 2.4) { const y = S.h(u, v); for (let i = 0; i < 3; i++) S.b.box(3 - i * .6, .22, 3 - i * .6, '#9b8a78', { x: u, y: y + .1 + i * .2, z: v }); S.b.box(1.15, h, 1.15, '#8d7565', { x: u, y: y + .6 + h / 2, z: v }); S.b.box(1.35, .16, 1.35, '#a08a78', { x: u, y: y + .6 + h, z: v }); S.col(u, v, 2, 2, 4);
+  HK.bust(S.g, u, y + .68 + h, v); }
 function squares(scene) {
   const S = new Site(scene, -106.9, -241.5, -Math.PI / 2 - .2); bust(S, 0, 0); for (const [u, v] of [[-5, 3], [5, 3], [-5, -4], [5, -4]]) { bench(S, u, v, u > 0 ? -Math.PI / 2 : Math.PI / 2); lamp(S, u * 1.15, v + 1.8); } for (let i = 0; i < 6; i++) bush(S, -2.6 + i * 1.04, 2.7, .42, '#3c6233'); S.done();
   // çətir-köşk (çəhrayı-ağ)
