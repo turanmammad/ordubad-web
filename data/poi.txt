@@ -1,7 +1,7 @@
 Culfa stansiyası|r|-34701|-5453
 Şahtaxtı stansiyası|r|-80960|-49781
 Nehrəm stansiyası|r|-49024|-15849
-Ordubad stansiyası|r|-1795|3455
+Ordubad stansiyası|r|-1786|3432
 Aşağı Əza stansiyası|r|-15278|-431
 Dərəşam stansiyası|r|-44014|-7586
 Başbaşı stansiyası|r|-65085|-34105

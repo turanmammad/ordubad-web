@@ -115,7 +115,7 @@ export const pedGeos = () => { const b = new Kit(), w = '#ffffff', sk = '#b98a66
 /* ---- qatar ---- */
 export function train() {
   const out = [];
-  for (let i = 0; i < 6; i++) { const k = new Kit(), c = i ? '#2f6f63' : '#a63b2a'; k.box(2.9, 2.5, i ? 15.5 : 13, c, { y: 2.55 }); k.box(2.94, .35, i ? 15.55 : 13.05, '#e7d9b4', { y: 2.0 }); k.add(new THREE.CylinderGeometry(1.45, 1.45, i ? 15.4 : 12.9, 14, 1, false, 0, Math.PI), '#8b9092', { y: 3.75, rx: Math.PI / 2, rz: Math.PI / 2, sx: 1, sz: .35 }); k.box(2.3, .7, 13, '#1b1c1d', { y: .95 }); if (i) for (let w = -6; w <= 6; w += 2) k.box(2.96, .8, 1.15, '#182229', { y: 3.05, z: w }); else { k.box(2.2, .85, 13.1, '#182229', { y: 3.2 }); k.box(.4, .3, 13.2, '#fff3cf', { y: 1.75 }); } out.push(mesh(k)); } return out;
+  for (let i = 0; i < 6; i++) { const k = new Kit(), c = i ? '#2f6f63' : '#a63b2a'; k.box(2.9, 2.5, i ? 15.5 : 13, c, { y: 2.55 }); k.box(2.94, .35, i ? 15.55 : 13.05, '#e7d9b4', { y: 2.0 }); k.add(new THREE.CylinderGeometry(1.45, 1.45, i ? 15.4 : 12.9, 14, 1, false, Math.PI / 2, Math.PI), '#8b9092', { y: 3.79, rx: Math.PI / 2, sx: 1, sz: .35 }); k.box(2.3, .7, 13, '#1b1c1d', { y: .95 }); if (i) for (let w = -6; w <= 6; w += 2) k.box(2.96, .8, 1.15, '#182229', { y: 3.05, z: w }); else { k.box(2.2, .85, 13.1, '#182229', { y: 3.2 }); k.box(.4, .3, 13.2, '#fff3cf', { y: 1.75 }); } out.push(mesh(k)); } return out;
 }
 
 /* ---- abidələr ---- */
