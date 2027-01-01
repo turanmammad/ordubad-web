@@ -298,7 +298,7 @@ const camI = () => mode === 'car' ? (camMode % 4 === 1 && !mdl.car.cock ? 0 : ca
 const KI = { thr: 0, steer: 0, brake: false }, KE = { on: true, hy: C.foot }, EU = new THREE.Euler(0, 0, 0, 'YXZ');
 function drive(dt) {
   let [sx, sy] = ax(); const SP = X.FLEET[carKind], brake = key.Space, on = C.roadDist(car.x, car.z).d < .6, tag = carKind + '/' + mods.eng; car.on = on;
-  if (car.kt !== tag) { const dy = X.DYN[SP.id] || [3.4, 70]; car.k = KN.make(KN.fromFleet(SP, dy, { pow: dy[0] * [1, 1.28, 1.57][mods.eng], vmax: dy[1] * [1, 1.154, 1.308][mods.eng] })); car.kt = tag; car.kOn = false; }
+  if (car.kt !== tag) { const dy = X.DYN[SP.id] || [3.4, 70]; car.k = KN.make(KN.fromFleet(SP, dy, { esp: .8, ...X.TUT[SP.id], pow: dy[0] * [1, 1.28, 1.57][mods.eng], vmax: dy[1] * [1, 1.154, 1.308][mods.eng] })); car.kt = tag; car.kOn = false; }
   const k = car.k; if (!car.kOn || Math.hypot(car.x - k.x, car.z - k.z) > 3) KN.place(k, car.x, car.z, car.yaw); car.kOn = true; k.x = car.x; k.z = car.z; k.yaw = car.yaw; k.v = car.v;
   KI.thr = car.dead ? (car.v > .5 ? -.3 : 0) : sy; KI.steer = sx; KI.brake = brake; KE.on = on; KN.step(k, KI, KE, dt); if (car.dead) sy = 0;
   car.x = k.x; car.z = k.z; car.yaw = k.yaw; car.v = k.v; car.st = k.st; car.a = k.a; let g = fwd(car.yaw);

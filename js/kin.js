@@ -27,7 +27,7 @@ export function make(sp) {
     // ---- spec / derived
     L, lf, lr, T, M, hcg, ro: sp.ro !== undefined ? sp.ro : lr, kind, suv, sport, big,
     pow: sp.pow || 3.4, vmax: sp.vmax || 70, rw: sp.r || .33,
-    mu0: .95 + .12 * sport, muD: .6, drv: sp.drv || (sport || suv ? 'a' : 'r'),
+    mu0: sp.mu || .95 + .12 * sport, esp: sp.esp || 0, muD: .6, drv: sp.drv || (sport || suv ? 'a' : 'r'),
     Iz: M * L * L * .22, Iy: M * (.42 * L) ** 2, Ix: M * (.42 * T) ** 2, hr: hcg * .85,
     kd: sp.kd || .00004 * (suv ? 1.25 : 1) * (big ? 2 : 1),      // small quadratic term; most drag is the old game's .35+.022v so top speeds stay put
     apF: sport ? .115 : .15, apR: sport ? .095 : .12, assist: sp.assist === undefined ? .55 : sp.assist,
@@ -178,10 +178,14 @@ function sub(s, fr) {
   // axle longitudinal commands (tyre frame)
   const dsF = s.drv === 'f' ? 1 : s.drv === 'a' ? .4 : 0, dsR = 1 - dsF;
   let FxF = Fb * .62 + Fe * dsF, FxR = (Fb * .38 + Fe * dsR) * (1 - lam);
-  const bk_ = on_ ? .93 : .75, lf_ = bk_ * capF, lr_ = bk_ * capR;
+  const aF = (vl + s.lf * r - u * dl) / ue, aR = (vl - s.lr * r) / ue;
+  const bk_ = on_ ? .93 : .75; let lf_ = bk_ * capF, lr_ = bk_ * capR;
+  /* dartı nəzarəti: təkər yana işləyəndə qaz yalnız qalan tutuşu alır (əl əyləcində söndürülür) */
+  const esp = s.esp * (1 - lam);
+  if (esp > 0 && Fe * dirn > 0 && brk === 0) { const qF = g4(aF / s.apF), qR = g4(aR / s.apR * 1.25); lf_ *= 1 - esp * (1 - .9 * Math.sqrt(Math.max(.02, 1 - qF * qF))); lr_ *= 1 - esp * (1 - .9 * Math.sqrt(Math.max(.02, 1 - qR * qR))); }
+  if (esp > 0 && brk > 0 && au > 3) { const qR = g4(aR / s.apR * 1.25), qF = g4(aF / s.apF); lr_ *= 1 - esp * (1 - .7 * Math.sqrt(Math.max(.01, 1 - qR * qR))); lf_ *= 1 - esp * .35 * Math.abs(qF); }   /* ABS: döngədə əyləc arxanı buraxmır */
   FxF = FxF > lf_ ? lf_ : FxF < -lf_ ? -lf_ : FxF; FxR = FxR > lr_ ? lr_ : FxR < -lr_ ? -lr_ : FxR;
   const eF = capF > 1 ? Math.sqrt(Math.max(0, 1 - (FxF / capF) ** 2)) : 0, eR = capR > 1 ? Math.sqrt(Math.max(0, 1 - (FxR / capR) ** 2)) : 0;
-  const aF = (vl + s.lf * r - u * dl) / ue, aR = (vl - s.lr * r) / ue;
   let FyF = -capF * g4(aF / s.apF) * eF, FyR = -capR * g4(aR / s.apR) * eR * (1 - lam);
   // locked rear (handbrake): kinetic friction opposing patch velocity
   let FxL = 0;
@@ -197,7 +201,9 @@ function sub(s, fr) {
   const w = smooth(1.5, 5, au);
   const ax = (FxT + Fres) / s.M + vl * r - G * Q.sinG;
   const ayL = FyT / s.M - u * r + G * Q.bank * w;
-  const rd = (s.lf * FyFb - s.lr * FyR) / s.Iz;
+  let rd = (s.lf * FyFb - s.lr * FyR) / s.Iz;
+  /* dayanıqlıq nəzarəti: sükanın istədiyindən artıq fırlanma söndürülür */
+  if (esp > 0 && u > 4) { const gl = mu * G / u, rw = clamp(u * Math.tan(dl) / s.L, -gl, gl), e = r - rw; if (e * r > 0) rd -= clamp(e * 7, -5, 5) * esp * smooth(4, 9, u); }
   u += ax * H; vl += ayL * H; r += rd * H;
   // kinematic bicycle blend below ~5 m/s (and keep dynamics when sliding on handbrake)
   let wd = w; const wh2 = lam * .9 * smooth(.5, 3, au), ws = smooth(1, 3, Math.abs(vl)) * smooth(.5, 2, au); if (wh2 > wd) wd = wh2; if (ws > wd) wd = ws;

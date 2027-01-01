@@ -14,13 +14,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#17262b">
 <meta name="claude:search" content="A 3D open-world simulation of the whole Nakhchivan Autonomous Republic at 1:1 scale, from Sadarak to Ordubad. Drive a car, fly a small plane or walk through real streets, follow a short guided story, change the time of day and search for a street. Azerbaijani and English. Similar to a city driving and flight simulator in the browser.">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="preload" as="image" href="data/giris_en.webp" media="(min-aspect-ratio:1/1)" fetchpriority="high"><link rel="preload" as="image" href="data/giris_uz.webp" media="(max-aspect-ratio:999/1000)" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#fffaf0;--dim:#d8d2c4;--tile:#1d8f97;--apricot:#f0a04b;--veil:rgba(16,24,26,.86)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
-html,body{height:100%;overflow:hidden;background:#17262b;color:var(--ink);font:16px/1.45 Commissioner,system-ui,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html,body{height:100%;overflow:hidden;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#17262b;color:var(--ink);font:16px/1.45 Commissioner,system-ui,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}button:focus-visible,input:focus-visible{outline:3px solid var(--apricot);outline-offset:2px}
 .sh{text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 14px rgba(0,0,0,.3)}
@@ -146,7 +146,7 @@ body.ox #spdb{bottom:var(--y)}body.ox[data-mode=walk] #spdb{right:calc(20px + va
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
 </head><body>
 <canvas id="gl" tabindex="-1" aria-label="Naxçıvan 3D"></canvas>
-<section id="title"><div id="bg" aria-hidden="true"><i></i></div><h1 class="sh">Naxçıvan</h1><p class="sh" data-t="sub">Sədərəkdən Ordubada, bütün muxtar respublika 1:1 miqyasda</p><div id="prog"><i></i></div><div id="ptxt" role="status">Relyef açılır</div><p id="upd"><span data-t="upd">Yenilənmə</span>: 01.01.2027, 08:12<span id="onl"></span></p><div id="ray0" hidden><span id="rq" data-t="rayQ">Harada başlayaq?</span><div id="rl" role="group" aria-labelledby="rq"></div></div><div id="go" hidden><button data-go="free" data-t="start">Başla</button><button data-go="story" data-t="hekaye">Hekayə</button></div><p id="tatt">© OpenStreetMap contributors · Sentinel-2 cloudless, EOX · Overture Maps</p></section>
+<section id="title"><div id="bg" aria-hidden="true"><i></i></div><h1 class="sh">Naxçıvan</h1><p class="sh" data-t="sub">Sədərəkdən Ordubada, bütün muxtar respublika 1:1 miqyasda</p><div id="prog"><i></i></div><div id="ptxt" role="status">Relyef açılır</div><p id="upd"><span data-t="upd">Yenilənmə</span>: 01.01.2027, 12:51<span id="onl"></span></p><div id="ray0" hidden><span id="rq" data-t="rayQ">Harada başlayaq?</span><div id="rl" role="group" aria-labelledby="rq"></div></div><div id="go" hidden><button data-go="free" data-t="start">Başla</button><button data-go="story" data-t="hekaye">Hekayə</button></div><p id="tatt">© OpenStreetMap contributors · Sentinel-2 cloudless, EOX · Overture Maps</p></section>
 <div class="lang"><button data-lang="az">AZ</button><button data-lang="en">EN</button></div>
 <div class="hud sh"><div id="top"><div><div id="where"></div><div id="ray"></div><div id="poi" hidden></div><div id="altv"></div><div id="goal" hidden></div></div><div class="bar">
 <button class="ic" data-mode="car"><svg viewBox="0 0 24 24"><path d="M3 16v-3l2-1 2-4h9l3 4 2 1v3h-2M9 16h6M3 16h1"/><circle cx="6.5" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg></button>
@@ -179,5 +179,13 @@ body.ox #spdb{bottom:var(--y)}body.ox[data-mode=walk] #spdb{right:calc(20px + va
 <section class="pan" id="mapp" hidden><canvas id="mc"></canvas><div id="mtop"><button class="solid" data-a="close" data-t="resume"></button><span><button class="solid" data-a="zin" aria-label="+">+</button> <button class="solid" data-a="zout" aria-label="−">−</button></span></div><div id="matt"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · Sentinel-2 cloudless, EOX</div><div id="mbot"><span id="mtip" class="sh"></span><span id="mbtn" hidden><button class="solid" data-a="mgo" data-t="go"></button><button class="solid" data-a="mroute" data-t="route"></button></span></div></section>
 <section class="pan" id="shot" hidden><img id="shoti" alt="Naxçıvan"><p data-t="photoTip"></p><button class="solid" data-a="close" data-t="resume"></button></section>
 <div id="fps" hidden style="position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:6;font-size:14px;background:rgba(12,20,23,.7);padding:4px 10px;border-radius:4px"></div><div id="brl" aria-hidden="true"></div><div id="brk" role="alertdialog" aria-label="Birgə oyun" hidden><p></p><button class="solid" data-br="he"><kbd>Y</kbd> <span></span></button><button class="solid" data-br="yox"><kbd>N</kbd> <span></span></button></div><div id="toast" role="status"></div><div id="flash"></div><div id="fade"></div>
+<script>
+/* ekran böyüməsin: iki barmaq, ikiqat toxunuş və ctrl+təkər səhifəni zoom etmir (xəritənin öz zoom-u qalır) */
+(d => { const o = { passive: false, capture: true }, x = e => e.cancelable && e.preventDefault();
+  for (const n of ['gesturestart', 'gesturechange', 'gestureend', 'dblclick']) d.addEventListener(n, x, o);
+  d.addEventListener('touchmove', e => { if (e.touches.length > 1) x(e); }, o);
+  addEventListener('wheel', e => { if (e.ctrlKey) x(e); }, o);
+})(document);
+</script>
 <script type="module" src="js/game.js"></script>
 </body></html>
