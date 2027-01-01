@@ -287,7 +287,7 @@ Nərgiz uşaq bağçası|e|-53444|-34994
 4 nömrəli uşaq bağçası|e|-52399|-33920
 Uşaq bağçası|e|-51961|-35247
 Aza poçt|o|-17510|-2611
-Gilan türbəsi|m|-17255|-2586
+Xarabagilan (orta əsr Gilan şəhəri)|m|-15060|-3786
 Kələntər gölü|p|-16621|-3015
 Biləv market|b|-14778|-18609
 Biləv kənd məscidi|w|-14907|-18538
