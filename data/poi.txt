@@ -232,7 +232,7 @@ Melisa Ordubad restoranı|c|-560|528
 Hacı Məmmədəli məscidi|w|-96|41
 Gəmiqaya Holding|o|-257|1136
 Kompüter məktəbi|e|-651|827
-Ambaras çinarı|p|-457|-189
+Ambaras çinarı|p|-500|-165
 Tarix-Diyarşünaslıq Muzeyi (Qeysəriyyə)|m|-121|-184
 Samirin dükanı|b|108|-173
 STYLE MEN geyim mağazası|b|-351|288

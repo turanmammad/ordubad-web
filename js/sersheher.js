@@ -3,6 +3,8 @@ import * as THREE from 'three';
 import * as C from './core.js';
 import * as W from './world.js';
 import { Site } from './city.js';
+import { on } from './krug.js';
+import { torpaq, govde } from './zemin.js';
 const { lerp } = C, PI = Math.PI, KR = '#a98a64', KR2 = '#9b7c58', AG = '#6a4a31', TND = '#4b3626', DAS = '#857d70', SUV = '#c3b193', DAM = '#8f999b', SUSE = [.1, .25, 0, 0];
 /* oxvari tağ konturu: eni 2r, düz hissə h0, tac h1 */
 const oxv = (P, u, y, r, h0, h1) => { P.moveTo(u - r, y); P.lineTo(u - r, y + h0); P.quadraticCurveTo(u - r * .92, y + lerp(h0, h1, .72), u, y + h1); P.quadraticCurveTo(u + r * .92, y + lerp(h0, h1, .72), u + r, y + h0); P.lineTo(u + r, y); P.closePath(); return P; };
@@ -34,8 +36,8 @@ function tag(scene, x, z, ry, qaz) {
 }
 function cinar(scene) {
   const S = new Site(scene, 274.5, -377.8, .36), c = [[-3.75, -3.75], [3.75, -3.75], [3.75, 3.75], [-3.75, 3.75]].map(p => S.h(...p)), y = Math.max(...c) + .7, lo = Math.min(...c) - .5; S.b.box(7.5, y - lo, 7.5, '#9c9280', { y: (y + lo) / 2 }); S.m.box(7.8, .14, 7.8, '#b0a692', { y: y + .03 }); S.m.box(6.6, .06, 6.6, '#6a5c48', { y: y + .1 }); S.col(0, 0, 7.5, 7.5, y - S.y);
-  /* yoğun, düyünlü gövdə: peykdə və fotoda ən iri ağac budur */ const G = ['#a39884', '#8f8470', '#b0a591'], r = C.rng(271), T = new THREE.LatheGeometry([[2.5, 0], [2.05, .5], [1.75, 1.4], [1.62, 3], [1.5, 4.6], [1.25, 6], [.8, 8]].map(p => new THREE.Vector2(...p)), 16), P = T.attributes.position; for (let i = 0; i < P.count; i++) { const X = P.getX(i), Y = P.getY(i), Z = P.getZ(i), a = Math.atan2(Z, X), k = 1 + .09 * Math.sin(a * 5 + Y * .5) + .06 * Math.sin(a * 3 - Y * 1.3); P.setXYZ(i, X * k, Y, Z * k); } T.computeVertexNormals(); S.m.add(T, G[0], { y });
-  for (let i = 0; i < 13; i++) { const a = r() * 6.28, h = .6 + r() * 4.6, R = 1.95 - h * .11; S.m.add(new THREE.IcosahedronGeometry(.34 + r() * .34, 1), G[i % 3], { x: Math.cos(a) * R * .86, y: y + h, z: Math.sin(a) * R * .86, sy: 1.25 }); }
+  /* yoğun, düyünlü gövdə: peykdə və fotoda ən iri ağac budur */ const G = ['#a39884', '#8f8470', '#b0a591'], r = C.rng(271);
+  govde(scene, S.x, y, S.z, [[2.5, 0], [2.05, .5], [1.78, 1.4], [1.64, 3], [1.52, 4.6], [1.27, 6], [.8, 8]], [[.4, 1, .36, .34], [1.3, 2.4, .44, .36], [2.2, 1.5, .34, .3], [3, 3.2, .42, .32], [3.9, 1.2, .4, .36], [4.7, 2.6, .46, .34], [5.5, 3.8, .36, .26], [5.9, 1.4, .34, .3], [2.6, 4.5, .38, .24]], 3);
   for (let i = 0; i < 7; i++) { const a = i * .9 + r() * .4, t = .5 + r() * .3, l = 6.5; S.m.add(new THREE.CylinderGeometry(.16, .5, l, 8).translate(0, l / 2, 0).rotateZ(-t).rotateY(a), G[i % 2], { y: y + 4.6 + r() * 1.4 }); } S.done();
   const t = W.bigTree(); t.position.set(S.x, y + .6, S.z); t.scale.set(21, 19, 21); scene.add(t); W.keeps.push([S.x, S.z, 6]);
   const b = W.bigTree(); b.position.set(253, C.ground(253, -371) - .2, -371); b.rotation.y = 2; b.scale.set(12, 13, 12); scene.add(b); const K = new Site(scene, 253, -371); K.m.cyl(.35, .6, 5, '#857a68', { y: K.y + 2.3 }, 10); K.col(0, 0, .9, .9, 5); K.done();
@@ -46,8 +48,22 @@ function bulaq(scene) {
   S.b.add(new THREE.SphereGeometry(2.25, 20, 7, 0, PI * 2, 0, PI / 2), KR2, { y: y + H + .05, sy: .48 }); S.b.box(4.6, .1, 4.6, KR, { y: y + H - .02 });
   S.b.box(2.5, .6, 2.5, '#a8a192', { y: y + .3 }); S.m.box(2.1, .03, 2.1, '#35564f', { y: y + .61 }, [.2, .06, 0, 0]); S.col(0, 0, 4.6, 4.6, H); S.done();
 }
-export const YER = [[264.2, -392.4, 15], [255.9, -378.7, 5], [280, -387.8, 5], [274.5, -377.8, 6], [283.6, -381.6, 4]];
+/* Aşağı Anbaras meydanı: yol ayrıcında torpaq meydan, tək nəhəng çinar, taxta masa (yer: peyk; görünüş: Commons fotoları 2016; hasarların dəqiq yeri təxminidir) */
+function anbaras(scene) {
+  torpaq(scene, [[-512, -187], [-505.5, -182], [-497, -175], [-483.4, -168], [-482.4, -158], [-485.5, -156.2], [-498, -149.4], [-511, -150.8], [-512.3, -168]], { col: '#a5947b', ot: [[-499.5, -165, 5.5]] });
+  const S = new Site(scene, -499.5, -165, 0), y = S.h(0, 0), r = C.rng(482), G = ['#7d6b55', '#6c5b48', '#8b7a63'];
+  govde(scene, S.x, y, S.z, [[2.5, -.6], [2.2, .15], [1.9, .7], [1.7, 1.6], [1.58, 3], [1.52, 4.4], [1.25, 5.6], [.75, 7]], [[1.9, 1.5, .34, .3], [2.7, 2.6, .4, .26], [.6, 1.1, .3, .28], [4.1, 2.1, .42, .34], [5.2, 3.3, .36, .24], [3.4, .9, .32, .3], [5.8, 1.6, .28, .22]]);
+  for (let i = 0; i < 9; i++) { const a = i * .7 + r() * .4, t = .35 + r() * .45; S.m.add(new THREE.CylinderGeometry(.13, .42, 7, 8).translate(0, 3.5, 0).rotateZ(-t).rotateY(a), i % 3 ? '#b5ab98' : G[0], { y: y + 4.2 + r() * 1.3 }); } S.col(0, 0, 3.4, 3.4, 7);
+  const t = W.bigTree(); t.position.set(S.x, y + 1, S.z); t.scale.set(20, 18, 20); scene.add(t);
+  /* masa və ətrafında kvadrat taxta oturacaq */ const M = new Site(scene, -504.3, -162.4, .45), m = M.m, h = M.h(0, 0), TX = '#8d7a63', BZ = '#4b5557'; m.box(1.9, .06, .75, TX, { y: h + .78 }); for (const e of [-.8, .8]) m.box(.08, .8, .08, BZ, { x: e, y: h + .38 }); for (const e of [-1, 1]) { m.box(3, .06, .28, TX, { y: h + .42, z: e * 1.15 }); m.box(.28, .06, 2.3, TX, { x: e * 1.36, y: h + .42 }); for (const f of [-1, 1]) m.box(.08, .5, .08, BZ, { x: e * 1.36, y: h + .18, z: f * 1.15 }); } M.col(0, 0, 3, 2.5, .8); M.done();
+  for (const [a, b, q] of [[-2.9, 1.6, .28], [2.4, 2, .22], [1.2, -2.9, .25]]) S.m.add(new THREE.IcosahedronGeometry(q, 1), '#b9b1a0', { x: a, y: S.h(a, b) + .08, z: b, sy: .7 }); S.done();
+  /* gil hasar + daş hissədə firuzəyi qapı; suvaqlı hasar + romb naxışlı firuzəyi darvaza, sarı qaz borusu */
+  const FR = '#2f9f97', SR = '#c9a02c', diva = (A, B, c, H, gap) => { const K = on(scene, A, B, [(A[0] + B[0]) / 2, -130]), L = K.L, n = Math.ceil(L / 1.6), w = L / n; for (let i = 0; i < n; i++) { const u = -L / 2 + (i + .5) * w; if (gap && Math.abs(u - gap[0]) < gap[1]) continue; const g = K.h(u, 0); K.m.box(w + .02, H + .6, .4, c, { x: u, y: g + H / 2 - .3, z: -.2 }); K.m.box(w + .04, .1, .52, '#7f7058', { x: u, y: g + H + .04, z: -.2 }); K.m.cyl(.045, .045, w + .02, SR, { x: u, y: g + H * .82, z: .08, rz: PI / 2 }, 8); } return K; };
+  const a = diva([-510.6, -150.9], [-498, -149.5], '#c4ab85', 2.7); { const u = -2.6, g = a.h(u, 0); a.b.box(3.6, 3.1, .5, '#a79a80', { x: u, y: g + 1.3, z: -.12 }); a.m.box(1.25, 2.1, .1, '#1f7f79', { x: u, y: g + 1.02, z: .14 }); for (const e of [-.3, .3]) { a.m.box(.52, .9, .05, FR, { x: u + e, y: g + .6, z: .2 }); a.m.box(.52, .8, .05, FR, { x: u + e, y: g + 1.52, z: .2 }); } a.col(0, -.2, a.L, .5, 2.7); a.done(); }
+  const b = diva([-498, -149.5], [-485.5, -156.3], '#b3a184', 2.5, [0, 1.6]); { const g = b.h(0, 0); b.m.box(3.3, 2.3, .07, FR, { y: g + 1.15, z: -.12 }); for (const e of [-1.7, 0, 1.7]) b.m.box(.09, 2.5, .12, '#27837d', { x: e, y: g + 1.2, z: -.1 }); for (let i = 0; i < 4; i++) b.m.box(.3, .3, .03, '#d8e6df', { x: -1.25 + i * .83, y: g + 1.3, z: -.07, rz: PI / 4, sy: 1.25 }); for (const e of [-1, 1]) b.m.cyl(.05, .05, 2.9, SR, { x: e * 2, y: g + 1.3, z: .1 }, 8); for (let i = 0; i < 3; i++) b.b.box(1.1, .9, .35, '#a5a29b', { x: 3.6 + i * 1.1, y: b.h(3.6 + i * 1.1, .8) + .35, z: .8 }); b.col(0, -.2, b.L, .5, 2.5); b.col(4.7, .8, 3.3, .4, .9); b.done(); }
+}
+export const YER = [[-499, -166, 13], [-509, -178, 4], [-488, -161, 6], [-504, -155, 8], [264.2, -392.4, 15], [255.9, -378.7, 5], [280, -387.8, 5], [274.5, -377.8, 6], [283.6, -381.6, 4]];
 export function build(scene) {
-  for (const k of YER) W.keeps.push(k); mescid(scene); /* hər iki tağ küçəyə perpendikulyardır */ tag(scene, 255.9, -378.7, .354 - PI / 2); tag(scene, 280, -387.8, .69 - PI / 2, 1); cinar(scene); bulaq(scene);
+  for (const k of YER) W.keeps.push(k); mescid(scene); /* hər iki tağ küçəyə perpendikulyardır */ tag(scene, 255.9, -378.7, .354 - PI / 2); tag(scene, 280, -387.8, .69 - PI / 2, 1); cinar(scene); bulaq(scene); anbaras(scene);
   /* qərb tağının cənub dirəyindən suvaqlı palçıq hasar */ const S = new Site(scene, 254.2, -373.6, .354); for (let i = 0; i < 4; i++) { const u = -1.6 - i * 2.6, h = S.h(u, 0); if (C.roadDist(...S.w(u, 0)).d < .5) continue; S.b.box(2.7, 3, .4, SUV, { x: u, y: h + .8 }); S.m.box(2.7, .1, .6, '#8a7a62', { x: u, y: h + 2.34 }); S.col(u, 0, 2.6, .4, 2.3); } S.done();
 }
