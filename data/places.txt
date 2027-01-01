@@ -78,7 +78,7 @@ Qaraqala|1|-47772|-42548|village|
 Heydər Əliyev abidəsi|0|-50437|-27639|memorial|
 Koroğlu abidəsi|0|-51626|-32003|memorial|
 Qoşadizə|1|-50606|-29171|hamlet|
-Nuh Peyqəmbər Türbəsi|0|-52923|-31909|museum|
+Nuh Peyqəmbər Türbəsi|0|-52953|-31920|museum|
 Köhnə qala|0|-52851|-31851|museum|
 Teyvaz|1|-21862|-38520|village|324
 Batabat|0|-19055|-70580|spring|
@@ -183,7 +183,7 @@ Artım|0|-5225|-20708|peak|2734.9
 Ağrıdağ|0|-1625|-6966|peak|1851.5
 Arısu|0|-4525|-3264|peak|1404.6
 Xarxat|0|8555|1024|peak|2378.1
-Yusif Küseyir oğlu türbəsi|0|-52791|-32577|attraction|
+Yusif Küseyir oğlu türbəsi|0|-52811|-32596|attraction|
 Qazançı Körpü (1551 il)|0|-27771|-36128|attraction|
 İlan Dağı Abidəsi|0|-50607|-31521|monument|
 Naxışnərgiz|1|-44240|-38798|village|
