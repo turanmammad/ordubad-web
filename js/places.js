@@ -8,7 +8,7 @@ import { eminRoom } from './market.js';
 import { shopRoom } from './mekan.js';
 import { xanOtaq } from './qab.js';
 import { dukan, binaGiris, DKIND } from './dukan.js';
-import { qapOtaq, ramilOtaq } from './qapiciq.js';
+import { qapOtaq, ramilOtaq } from './qapiciq.js'; import { duzOtaq } from './duzsaxta.js';
 import { bagcaOtaq, xestexanaOtaq, evMuzey } from './otaq.js';
 const TAU = Math.PI * 2, { ground, rng, lerp, clamp } = C;
 const mesh = (k, m = brick) => { const o = new THREE.Mesh(k.geo(), m); o.castShadow = o.receiveShadow = true; return o; };
@@ -87,7 +87,7 @@ const ROOMS = {
     } }),
 };
 
-for (const k in DKIND) ROOMS['d_' + k] = () => room(dukan(k)); ROOMS.d_qap = () => room(qapOtaq()); ROOMS.d_ramil = () => room(ramilOtaq()); ROOMS.bgir = () => room(binaGiris());
+for (const k in DKIND) ROOMS['d_' + k] = () => room(dukan(k)); ROOMS.d_qap = () => room(qapOtaq()); ROOMS.d_duz = () => room(duzOtaq()); ROOMS.d_ramil = () => room(ramilOtaq()); ROOMS.bgir = () => room(binaGiris());
 
 /* ---------- çayxana ---------- */
 const ARM = [[0, 0], [.026, 0], [.03, .006], [.031, .02], [.022, .045], [.021, .055], [.03, .085], [.033, .1]], TEA = [[0, .004], [.027, .006], [.028, .02], [.0195, .045], [.0185, .055], [.0265, .08], [0, .08]];
