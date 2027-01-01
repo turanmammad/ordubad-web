@@ -9,7 +9,9 @@ import * as YS from './yolsat.js';
 import * as QL from './qala.js';
 import * as DZ from './duzdag.js';
 import * as MZ from './merkez.js';
-const B = [NX, N2, GR, YS, QL, DZ, MZ], { lerp, clamp } = C, dist = (P, x, z) => { let m = 1e9; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[j], u = P[i][0] - a, v = P[i][1] - b, t = clamp(((x - a) * u + (z - b) * v) / (u * u + v * v || 1), 0, 1); m = Math.min(m, Math.hypot(a + u * t - x, b + v * t - z)); } return m; };
+import * as K1 from './kend1.js';
+import * as K2 from './kend2.js';
+const B = [NX, N2, GR, YS, QL, DZ, MZ, K1, K2], { lerp, clamp } = C, dist = (P, x, z) => { let m = 1e9; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[j], u = P[i][0] - a, v = P[i][1] - b, t = clamp(((x - a) * u + (z - b) * v) / (u * u + v * v || 1), 0, 1); m = Math.min(m, Math.hypot(a + u * t - x, b + v * t - z)); } return m; };
 /** yollar indekslənməzdən və kənd evləri oxunmazdan əvvəl */
 export const yollar = () => B.forEach(m => m.yollar?.());
 /** carve-dən sonra: meydanların altı hamarlanır. y ədəd və ya f(x,z,köhnə) ola bilər */
