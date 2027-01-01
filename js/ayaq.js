@@ -1,5 +1,6 @@
 // Ayağın altındakı real səth: yaxındakı meşlərə yuxarıdan şüa salınır (plitə, bazar döşəməsi, pilləkən, səki)
 import * as THREE from 'three';
+import * as C from './core.js';
 const rc = new THREE.Raycaster(), D = new THREE.Vector3(0, -1, 0), O = new THREE.Vector3(), B = new THREE.Sphere(); let scene = null, near = [], at = [1e9, 0], tm = 0;
 export const Q = { due: 0 };
 export const init = s => { scene = s; };
@@ -11,7 +12,7 @@ export function work(ms) { if (!JOBS.size) return; const t = performance.now(); 
 export function probe(x, z, y, up = .75, lazy) {
   if (!near.length) return null; const top = y + up, bot = y + up - (up + 1.2); let best = null; const L = near.filter(q => Math.hypot(q.x - x, q.z - z) <= q.r + .1); if (lazy) for (const q of L) if (q.n > HV && !covers(GRID.get(q.o), x, z)) return undefined;
   rc.set(O.set(x, top, z), D); rc.far = up + 1.2;
-  for (const { o, n } of L) { if (n > HV) { const h = gridHit(o, x, z, top, bot); if (h !== null && (best === null || h > best)) best = h; continue; } HIT.length = 0; o.raycast(rc, HIT); for (const q of HIT) if (q.distance <= rc.far && (best === null || q.point.y > best)) best = q.point.y; } return best;
+  for (const { o, n } of L) { if (n > HV) { const h = gridHit(o, x, z, top, bot); if (h !== null && (best === null || h > best)) best = h; continue; } HIT.length = 0; o.raycast(rc, HIT); for (const q of HIT) if (q.distance <= rc.far && (best === null || q.point.y > best)) best = q.point.y; } return best !== null && best < C.foot(x, z) - .3 ? null : best; /* relyefin altında qalan bünövrə ayaqaltı deyil */
 }
 /* ağır meş (bazar tövlələri ~200k üçbucaq) üçün bir dəfəlik 2 m-lik xana cədvəli: şaquli şüa yalnız öz xanasındakı üçbucaqları yoxlayır (əvvəl hər yoxlama ~5 ms idi) */
 const HIT = [], GS = 2, HV = 1500, GRID = new Map(), JOBS = new Map(), V0 = new THREE.Vector3();

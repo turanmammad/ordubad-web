@@ -37,7 +37,7 @@ const QANAD = [[-24107.3, -11093.1, 23, 39, 6, 7.5, '#b9757c'], [-24072.2, -1109
 export function yollar() {
   const A = (x, z) => Math.round(x * 4) * 1e6 + Math.round(z * 4), S = new Set(SAXTA.map(q => A(...q))); for (const q of C.rblocks) if (!q[7] && S.has(A(q[0], q[1]))) q[2] = q[3] = .1;
   for (const [x, z, w, d, a, h, c] of QANAD) C.rblocks.push([x, z, w, d, a * RD, h, 1, c, 0]);
-  for (const Y of YER) for (const B of Y.B) { const P = dordk([B[0], B[1], B[2] + 5, B[3] + 5, B[4]]); kill(P); bos(P, 7); for (const q of C.rblocks) { const r = Math.min(q[2], q[3]) / 2; if (r > .5 && P.some((a, i) => { const b = P[(i + 1) % 4], u = b[0] - a[0], v = b[1] - a[1], t = C.clamp(((q[0] - a[0]) * u + (q[1] - a[1]) * v) / (u * u + v * v), 0, 1); return Math.hypot(a[0] + u * t - q[0], a[1] + v * t - q[1]) < r - 2; })) q[2] = q[3] = .1; } }
+  for (const Y of YER) for (const B of Y.B) { const P = dordk([B[0], B[1], B[2] + 5, B[3] + 5, B[4]]); kill(P); bos(P, 7); const ox = P[0][0], oz = P[0][1]; for (const q of C.rblocks) { const r = Math.min(q[2], q[3]) / 2; if (r > .5 && Math.abs(q[0] - ox) < 300 + r && Math.abs(q[1] - oz) < 300 + r && P.some((a, i) => { const b = P[(i + 1) % 4], u = b[0] - a[0], v = b[1] - a[1], t = C.clamp(((q[0] - a[0]) * u + (q[1] - a[1]) * v) / (u * u + v * v), 0, 1); return Math.hypot(a[0] + u * t - q[0], a[1] + v * t - q[1]) < r - 2; })) q[2] = q[3] = .1; } }
   cek();
 }
 for (const Y of YER) YERLER.push({ x: Y.x, z: Y.z, r: Y.r, f: scene => {

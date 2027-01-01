@@ -11,8 +11,8 @@ export let LITE = false; try { localStorage.removeItem('nx-lite'); const ts = +l
 /* bayraq bütün oyun boyu qalır, yalnız normal çıxışda və səhifə gizlənəndə silinir: oyunun ortasındakı çöküş də tutulur */ function setBoot() { try { if (MOBILE) sessionStorage.setItem('nx-boot', '1'); } catch { } }
 const cix = () => { try { sessionStorage.removeItem('nx-boot'); } catch { } };
 addEventListener('pagehide', cix); addEventListener('pageshow', setBoot); document.addEventListener('visibilitychange', () => document.hidden ? cix() : setBoot());
-/** şəbəkə kəsiləndə üç dəfə yenidən cəhd */
-export async function get(u, n = 3) { for (let i = 0; ; i++) { try { const r = await fetch(u); if (!r.ok) throw new Error(u); return r; } catch (e) { if (i >= n - 1) throw e; await new Promise(q => setTimeout(q, 700 * (i + 1))); } } }
+/** şəbəkə kəsiləndə üç dəfə yenidən cəhd (fayl yarıda qırılanda da: gövdə elə burada oxunur) */
+export async function get(u, n = 3) { for (let i = 0; ; i++) { try { const r = await fetch(u); if (!r.ok) throw new Error(u); return new Response(await r.blob(), { headers: { 'Content-Type': r.headers.get('Content-Type') || '' } }); } catch (e) { if (i >= n - 1) throw e; await new Promise(q => setTimeout(q, 700 * (i + 1))); } } }
 
 export function rng(seed) {
   let a = seed >>> 0;

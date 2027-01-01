@@ -4,7 +4,7 @@ import * as C from './core.js';
 import * as W from './world.js';
 import { Site, bench, lamp, bush, tree, lot } from './city.js';
 import { Yer, on, kor, ic, fl } from './krug.js';
-import { kill, bos, dairev } from './nax.js';
+import { kill, bos, dairev, qutu } from './nax.js';
 import { sign } from './mekan.js';
 const { ground, lerp } = C, PI = Math.PI, MOBILE = C.MOBILE, GL = [.15, .06, 0, 0], MET = [.6, .3, 0, 0], R = (s => () => (s = Math.imul(s ^ s >>> 15, 0x2c1b3c6d) + 0x9e3779b9 | 0, (s >>> 0) / 4294967296))(4711);
 const dolu = (x, z, r) => !!C.pushOut(x, z, r, ground(x, z) + .5), yolda = (x, z, d = .3) => C.roadDist(x, z).d < d;
@@ -40,7 +40,7 @@ const pus = (f, L) => L.map(([P, n, d, k]) => [cev(f, P), n, d, k]), S1 = pus(SR
 const S2 = dq(SR, MEK), D1 = dq(SD, DB), D2 = dq(SD, DM), C2 = dq(CU, [CS]);
 const BAZ = [cev(SR, [[1335, 517], [1393, 452], [1452, 510], [1395, 575]]), cev(SR, [[1297, 545], [1405, 650], [1387, 668], [1279, 563]]), cev(SR, [[1130, 312], [1212, 412], [1170, 446], [1088, 346]])];
 export function yollar() {
-  const sil = (P, k = 2) => { const Q = bol(P, k); kill(Q); for (const b of C.buildings) if (b.p.length > 3 && ic(P, ...orta(b.p))) kill([[-.1, -.1], [.1, -.1], [.1, .1], [-.1, .1]].map(q => [b.p[0][0] + q[0], b.p[0][1] + q[1]])); bos(Q, 8); };
+  const sil = (P, k = 2) => { const Q = bol(P, k); kill(Q); const yaxin = qutu(bol(P, 300)); for (const b of C.buildings) if (b.p.length > 3 && yaxin(b.p[0][0], b.p[0][1]) && ic(P, ...orta(b.p))) kill([[-.1, -.1], [.1, -.1], [.1, .1], [-.1, .1]].map(q => [b.p[0][0] + q[0], b.p[0][1] + q[1]])); bos(Q, 8); };
   for (const [P] of [...S1, ...C1]) sil(P); for (const P of [...S2, ...D1, ...D2, ...C2, ...BAZ]) sil(P); for (const [i, r] of [[0, 22], [1, 23]]) sil(dairev(PV[i], r, 12), 1); for (const P of [SP, CP, DP]) { kill(P); bos(P, 9); }
   for (const [a, b] of HAL) sil(dord(SR(...a), SR(...b), SR(1390, 530), 9), 1); { const P = cev(CU, [[-10, 225], [1190, 140], [1190, 325], [-10, 400]]); kill(P); bos(P, 12); }
 }
