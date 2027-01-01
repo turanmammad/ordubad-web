@@ -132,7 +132,7 @@ export function parseVec(txt) {
     else roads.push({ k, name, p: 'YK'.includes(k) ? p : roundOff(p), w: k === 'S' && name === 'Heydər Əliyev prospekti' && p[0][0] > -5000 ? 10.5 : WIDTH[k] });
   }
 }
-export const buildings = [], rblocks = [];
+export const buildings = [], rblocks = [], /* reklam lövhəsi qoyulmayan meydanlar */ lovsuz = [];
 export async function parseBlocks(buf) { const D = new Uint8Array(await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), n = D.length / 11, b = (k, i) => D[k * n + i], g = (k, i) => b(k, i) | b(k + 1, i) << 8 | b(k + 2, i) << 16; /* sütun-sütun yazılıb, x və z əvvəlkindən fərqdir */ let x = 0, z = 0; for (let i = 0; i < n; i++) { x = x + g(0, i) & 0xffffff; z = z + g(3, i) & 0xffffff; const f = b(8, i); rblocks.push([(x - 4194304) / 4, (z - 4194304) / 4, (b(6, i) | (f & 3) << 8) / 4, (b(7, i) | (f >> 2 & 3) << 8) / 4, b(9, i) / 255 * Math.PI, (b(10, i) & 127) / 5, f >> 4 & 7]); } }
 /* blokların dam rəngi peykdən (data/dam.bin: R, G, B sütunları; 0 = ölçülməyib) */
 export async function parseDam(buf) { const D = new Uint8Array(await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), n = D.length / 3; for (let i = 0; i < n; i++) if (D[i]) rblocks[i].c = (D[i] << 16 | D[n + i] << 8 | D[2 * n + i]); }
