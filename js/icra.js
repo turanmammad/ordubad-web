@@ -88,7 +88,7 @@ function lamp2(S, u, v, y) { const m = S.m; m.cyl(.05, .09, 1.5, '#3a3029', { x:
 /* Qeysəriyyənin yola baxan krem hasarı: dirəklər, tağ naxışlı lövhələr; girişin qabağı açıqdır */
 function qeysHasar(scene) {
   const A = [-104.4, -205], E = [-108.9, -170.5], L = Math.hypot(E[0] - A[0], E[1] - A[1]), n = 14, ry = Math.atan2(-(E[1] - A[1]), E[0] - A[0]);
-  for (let i = 0; i < n; i++) { const t = (i + .5) / n, x = lerp(A[0], E[0], t), z = lerp(A[1], E[1], t), l = L / n; if (Math.abs(z + 184) < 3.6 || C.roadDist(x, z).d < .4) continue; const S = new Site(scene, x, z, ry), m = S.m, y = S.h(0, 0);
+  for (let i = 0; i < n; i++) { const t = (i + .5) / n, x = lerp(A[0], E[0], t), z = lerp(A[1], E[1], t), l = L / n; if (C.roadDist(x, z).d < .4) continue; const S = new Site(scene, x, z, ry), m = S.m, y = S.h(0, 0);
     m.box(l, .5, .22, '#d9c9a0', { y: y + .2 }); m.box(l, .1, .14, '#e6d9b4', { y: y + 1.5 }); m.box(.24, 1.8, .26, '#e6d9b4', { x: -l / 2, y: y + .8 }); m.box(l - .3, .95, .05, '#cdbf98', { y: y + .95 }); for (const e of [-1, 1]) m.box(.07, .75, .1, '#8f9a72', { x: e * .27, y: y + .92, rz: e * .62 }); m.box(l - .5, .06, .1, '#8f9a72', { y: y + .62 }); C.addBox(x, z, l / 2, .15, ry, y + 1.5); S.done(); }
 }
 /* İcranın üzbəüzü: 6 mərtəbə (hündürlüyü peykdəki kölgədən), üstü mansard, ölçüsü peykdən (25 × 18.6 m), üzü videodan; önündə pilləli zolaq bağ */
