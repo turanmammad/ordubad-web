@@ -8,6 +8,10 @@ import { Site, bench, lamp, cone, tree, bush, fence } from './city.js';
 import { sign, clear, PLACES } from './mekan.js';
 import { asphalt, bina } from './kend.js';
 import { cup } from './places.js';
+import * as SH from './seher.js';
+import * as SS from './sersheher.js';
+import * as PK from './park.js';
+import * as GZ from './genze.js';
 const PI = Math.PI, TAU = PI * 2, R = C.rng(77), { lerp } = C;
 /* peyk şəklinin pikseli → metr */ const P = (x, y) => [-596 + (480 + x * .7587 - 728) * .1469, 105.45 + (80 + y * .7587 - 408.5) * .1469];
 const HUE = ['#e2483d', '#2f8fc4', '#f0b82c', '#3d9a4a', '#7a4fb5', '#ef7d2e'];
@@ -19,6 +23,7 @@ const TORPAQ = [[-661.5, 82.9], [-642.3, 88.3], [-634.6, 97.6], [-633, 110], [-6
 /* bu sərhəd daxilində uydurma ev qoyulmur; ağaclar peykdə yaşıl olan yerlərdədir */
 const HUD = [[-722, 14], [-642, 20], [-628, 24], [-612, 22.5], [-590, 34], [-590, 50], [-604, 79], [-632, 80], [-628, 110], [-601, 127], [-602, 143], [-618, 163], [-640, 188], [-652, 200], [-722, 200]];
 export function yer() {
+  W.parseHeyet(PK.YER); W.parseHeyet(GZ.YER);
   const r = C.rng(91), T = [], ev = [E1, E2, E3, E4, E5, E6, E6b, E10, A1, A2, A3, A4, A5, A6, T7], seg = (x, z, a, b) => { const X = b[0] - a[0], Z = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * X + (z - a[1]) * Z) / (X * X + Z * Z))); return Math.hypot(x - a[0] - t * X, z - a[1] - t * Z); }, near = (x, z, P, d) => C.inPoly(P, x, z) || P.some((a, i) => seg(x, z, a, P[(i + 1) % P.length]) < d);
   const BAG = [[[-696, 74], [-675, 85], [-679, 104], [-698, 104], [-703, 92]], [[-703, 122], [-684, 128], [-679, 143], [-700, 141]], [[-635, 131], [-614, 142], [-632, 163], [-648, 163], [-642, 140]], [[-697, 18], [-650, 22], [-628, 50], [-651, 73], [-667, 60], [-686, 48], [-696, 32]], [[-721, 18], [-707, 18], [-700, 45], [-694, 60], [-704, 88], [-721, 86]], [[-700, 160], [-645, 166], [-640, 185], [-676, 183], [-705, 173]], [[-721, 116], [-704, 122], [-702, 170], [-721, 168]], [[-650, 120], [-637, 120], [-634, 130], [-645, 134]]];
   for (let i = 0; i < 9000 && T.length < 460; i++) { const x = -722 + r() * 110, z = 15 + r() * 185; if (!BAG.some(b => C.inPoly(b, x, z)) || ev.some(e => near(x, z, e, e === E1 ? 4.4 : 2.4)) || YOL.some((a, j) => j && seg(x, z, YOL[j - 1], a) < 3.6) || T.some(q => Math.hypot(q[0] - x, q[1] - z) < 2.7)) continue; T.push([x, z]); }
@@ -83,7 +88,7 @@ function dalan(scene) {
   for (const [x, z, a] of [[-650, 82, 1.9], [-690, 53, 1.6]]) MK.walker({ w: (u, v) => [x + u, z + v], h: (u, v) => C.surface(x + u, z + v) }, x > -660 ? [[-6, -3], [8, 4]] : [[-3, -6], [7, 4]], .8, 6);
 }
 export function build(scene) {
-  dalan(scene);
+  SH.build(scene); SH.build(scene, GZ.HASAR, GZ.DARVAZA, GZ.FASAD); SS.build(scene); PK.build(scene); dalan(scene);
   const S = new Site(scene, ...P(225, 330), 2.643), m = S.m, L = ([x, z]) => { const a = x - S.x, b = z - S.z; return [a * S.c - b * S.s, a * S.s + b * S.c]; }, Q = (x, y) => L(P(x, y)), H = (u, v) => C.surface(...S.w(u, v));
   const YARD = [[25, 222], [62, 458], [308, 592], [452, 462], [355, 372], [300, 200], [215, 120], [100, 98], [50, 200]].map(q => P(...q));
   const small = b => Math.abs(b.p.reduce((a, p, i) => { const q = b.p[(i + 1) % b.p.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2 < 420; for (const b of C.buildings) { const x = b.p.reduce((a, q) => a + q[0], 0) / b.p.length, z = b.p.reduce((a, q) => a + q[1], 0) / b.p.length; if (Math.hypot(x - S.x, z - S.z) < 45 && C.inPoly(YARD, x, z) && small(b)) { const o = b.p[0]; b.p = [[o[0], o[1]], [o[0] + .5, o[1]], [o[0], o[1] + .5]]; } }

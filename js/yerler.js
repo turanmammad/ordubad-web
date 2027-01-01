@@ -13,11 +13,13 @@ import * as K1 from './kend1.js';
 import * as K2 from './kend2.js';
 import * as CX from './cixis.js';
 import * as KH from './kehf.js';
-const B = [NX, N2, GR, YS, QL, DZ, MZ, K1, K2, CX, KH], { lerp, clamp } = C, dist = (P, x, z) => { let m = 1e9; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[j], u = P[i][0] - a, v = P[i][1] - b, t = clamp(((x - a) * u + (z - b) * v) / (u * u + v * v || 1), 0, 1); m = Math.min(m, Math.hypot(a + u * t - x, b + v * t - z)); } return m; };
+import * as HY from './kendhey.js';
+const B = [NX, N2, GR, YS, QL, DZ, MZ, K1, K2, CX, KH, HY], { lerp, clamp } = C, dist = (P, x, z) => { let m = 1e9; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[j], u = P[i][0] - a, v = P[i][1] - b, t = clamp(((x - a) * u + (z - b) * v) / (u * u + v * v || 1), 0, 1); m = Math.min(m, Math.hypot(a + u * t - x, b + v * t - z)); } return m; };
 /** yollar indekslənməzdən və kənd evləri oxunmazdan əvvəl */
 export const yollar = () => B.forEach(m => m.yollar?.());
 /** carve-dən sonra: meydanların altı hamarlanır. y ədəd və ya f(x,z,köhnə) ola bilər */
 export function relyef() {
+  B.forEach(m => m.evler?.());
   for (const m of B) for (const q of m.RELYEF || []) { const X = q.P ? q.P.map(p => p[0]) : [q.x], Z = q.P ? q.P.map(p => p[1]) : [q.z], e = q.P ? q.e ?? 40 : q.r1, x0 = Math.min(...X) - e, x1 = Math.max(...X) + e, z0 = Math.min(...Z) - e, z1 = Math.max(...Z) + e;
     for (const g of [...C.GRIDS, ...C.RAY]) for (let j = Math.max(0, Math.ceil((z0 - g.z0) / g.cell)); j < Math.min(g.n, (z1 - g.z0) / g.cell); j++) for (let i = Math.max(0, Math.ceil((x0 - g.x0) / g.cell)); i < Math.min(g.n, (x1 - g.x0) / g.cell); i++) {
       const x = g.x0 + i * g.cell, z = g.z0 + j * g.cell, d = q.P ? (C.inPoly(q.P, x, z) ? 0 : dist(q.P, x, z)) : Math.max(0, Math.hypot(x - q.x, z - q.z) - q.r0), t = clamp(1 - d / (q.P ? e : q.r1 - q.r0), 0, 1); if (!t) continue;

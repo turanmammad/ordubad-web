@@ -67,12 +67,18 @@ function poz(o, dt) {
   else if (m === 2) { g.position.set(o.x, o.y, o.z); g.rotation.set(0, 0, 0); g.rotateY(o.w); g.rotateX(o.i); g.rotateZ(-o.r); if (g.prop) g.prop.rotation.z += dt * (o.v > 1 ? 46 : 18); }
   else { g.position.set(o.x, o.y, o.z); g.rotation.y = o.w; g.drive(dt, Math.abs(o.v)); }
 }
+/** sürücünün yanında və arxada oturanlar: sürücü fiqurunun öz həndəsəsi və materialı ilə, yeni material yaranmır */
+const YER = [[.72, 0], [.72, .86], [0, .86], [.36, .88]];
+const say = n => { let k = min.on?.n === n ? 1 : 0; for (const o of O.values()) if (o.h.m === 4 && o.h.u === n) k++; return Math.min(4, k); };
+function otuzdur(g, k) {
+  if (!g?.driver || !k && !g.yan) return; g.yan ||= []; while (g.yan.length < k) { const q = g.driver.clone(), y = YER[g.yan.length]; q.position.x += y[0]; q.position.z += y[1]; g.driver.parent.add(q); g.yan.push(q); } for (let i = 0; i < g.yan.length; i++) g.yan[i].visible = i < k;
+}
 const mas = []; let gorT = 0;
 export const masinlar = () => mas;
 /** nəqliyyat səsi üçün: uzaq maşınlar da siyahıya qoşulur */
 export const sesli = T => mas.length ? T.concat(mas.map(b => b.s)) : T;
 export function tick(dt) {
-  mas.length = 0; if (!O.size) { if (min.on) dus(); return; } const t = now(), P = G.yer(), ev = G.oz();
+  mas.length = 0; if (!O.size) { otuzdur(G.masin(), 0); if (min.on) dus(); return; } const t = now(), P = G.yer(), ev = G.oz();
   for (const o of O.values()) {
     const h = o.h, a = Math.min((t - o.t) / 1000, 1.1), w = h.w + (o.dw || 0) * Math.min(a, .4), f = fwd(h.m === 1 ? h.w + (o.dw || 0) * Math.min(a, .4) / 2 : h.w), c = h.m === 2 ? Math.cos(h.i) : 1, x = h.x + f[0] * h.v * a * c, z = h.z + f[1] * h.v * a * c, y = h.y + (h.m === 2 ? Math.sin(h.i) * h.v * a : 0);
     o.v += (h.v - o.v) * Math.min(1, dt * 8);
@@ -82,9 +88,10 @@ export function tick(dt) {
   if (min.on && !otur(dt)) dus();
   if (t > gorT) { gorT = t + 400; const l = [...O.values()].filter(o => o.h.m < 3 && o.d < (o.h.m === 2 ? GOR * 4 : GOR) * (o.g ? 1.1 : 1)).sort((a, b) => (b === min.on) - (a === min.on) || a.d - b.d).slice(0, MAKS); for (const o of O.values()) { o.sec = l.includes(o); if (o.g && (!o.sec || o.nv !== nov(o.h))) cixar(o); } if (!qurur && t > qurT) { const o = l.find(o => !o.g && !(o.pis > t)); if (o) qur(o); } }
   for (const o of O.values()) {
-    const g = o.g; if (!g) continue; if (o.nv !== nov(o.h)) { cixar(o); continue; } /* hamı eyni yerdən başlayır: üst-üstə düşən maşın çəkilmir */ const m = o.h.m, ust = m === 1 && o !== min.on && ev && Math.hypot(o.x - ev.x, o.z - ev.z) < 3.2; g.visible = !ust; poz(o, dt);
+    const g = o.g; if (!g) continue; if (o.nv !== nov(o.h)) { cixar(o); continue; } /* hamı eyni yerdən başlayır: üst-üstə düşən maşın çəkilmir */ const m = o.h.m, es = ev ? Math.hypot(o.x - ev.x, o.z - ev.z) : 99; /* bir dəfə aralanandan sonra maşınlar bərkdir: yan-yana və dəyəndə də görünür, game.js drive() toqquşdurur */ o.ayr = es > 3.2 || !!o.ayr && es > 1.2 && G.rej() === 'car'; const ust = m === 1 && o !== min.on && !o.ayr; g.visible = !ust; poz(o, dt); if (m === 1) otuzdur(g, say(o.n));
     if (m === 1 && !ust) { const s = o.ses; s.x = o.x; s.z = o.z; s.yaw = o.w; s.v = o.v; s.big = o.sp === 'bus' ? 1 : 0; mas.push({ o, s, x: o.x, z: o.z, yaw: o.w, v: o.v, n: 1, len: g.len / 2, wd: g.spec.w / 2 }); }
   }
+  otuzdur(G.masin(), G.rej() === 'car' ? say(men) : 0);
 }
 const V = new THREE.Vector3();
 /** ad yazıları ekranın üstündə ayrıca qatdır: səhnəyə yeni material gətirmir */
