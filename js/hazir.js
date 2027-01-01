@@ -17,7 +17,7 @@ export const META = {
   p911: { file: ['p911.glb', 'p911_s.glb'], R: .3563, WX: .814, AX: [-1.26, 1.19], PLATE: [[.36, -2.3, 0], [.47, 2.35, 0]], drv: [-.02, -.12, .15], tint: .35, z: [-2.38, 2.38] } };
 const V = {}, wait = {}; export const ready = k => !!V[k];
 
-const hook = (m, key, f) => { m.onBeforeCompile = s => { Object.assign(s.uniforms, bend); f(s); }; m.customProgramCacheKey = () => key; return m; };
+export const hook = (m, key, f) => { m.onBeforeCompile = s => { Object.assign(s.uniforms, bend); f(s); }; m.customProgramCacheKey = () => key; return m; };
 const lak = () => LITE ? new THREE.MeshStandardMaterial() : new THREE.MeshPhysicalMaterial({ clearcoat: 1, clearcoatRoughness: .04 });
 const COAT = ['#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\nmaterial.clearcoat*=pnt;material.clearcoatF90=.3;\n#endif'];
 /** ZAZ-dan başqa hamısı: hər təpədə rəng + (metal, kələ-kötürlük, boya payı, işıq növü) */

@@ -1,5 +1,6 @@
 // Birgə oyun: başqa oyunçular öz maşını ilə görünür, yaxınlaşanda səslə danışmaq və maşınına minmək olur.
 // Serverdən yalnız yer, model, rəng və nömrə nişanı keçir. Səs cihazdan cihaza gedir (WebRTC), serverdən keçmir və yazılmır.
+import * as PI from './piper.js';
 import * as THREE from 'three';
 import * as C from './core.js';
 import * as X from './cars.js';
@@ -56,7 +57,7 @@ async function qur(o) {
   qurur = true; const h = o.h, nv = nov(h); try {
     let g, sp = h.m === 1 ? duz(h.k) : 0; const i = havuz.findIndex(q => q[0] === nv); if (i >= 0) g = havuz.splice(i, 1)[0][1];
     else {
-      if (h.m === 1) { if (X.isHazir(sp)) await X.loadHazir(sp); g = typeof sp === 'number' ? X.playerCar(sp, h.c, h.p) : RD.make(sp, h.p, h.c); } else if (h.m === 2) g = M.plane(); else g = PP.person({ who: 1 + o.n % 8 });
+      if (h.m === 1) { if (X.isHazir(sp)) await X.loadHazir(sp); g = typeof sp === 'number' ? X.playerCar(sp, h.c, h.p) : RD.make(sp, h.p, h.c); } else if (h.m === 2) { await PI.load().catch(() => { }); g = PI.plane(); } else g = PP.person({ who: 1 + o.n % 8 });
       g.traverse(q => { if (q.isLight) q.visible = false; }); if (g.brake) g.brake.visible = false; if (g.driver) g.driver.visible = true; g.visible = true; await G.warm(g);
     }
     if (O.get(o.n) !== o || nov(o.h) !== nv || o.g) havuz.push([nv, g, sp]); else { o.g = g; o.nv = nv; o.sp = sp; g.visible = false; G.sehne().add(g); poz(o, 0); }
@@ -64,7 +65,7 @@ async function qur(o) {
 }
 function poz(o, dt) {
   const g = o.g, m = o.h.m; if (m === 1) { RD.put(g, o.x, o.z, o.w); for (const w of g.wheels) { w.w.rotation.x -= o.v * dt / g.spec.r; if (w.front) w.p.rotation.y = Math.abs(o.v) > 1 ? clamp((o.dw || 0) * 2.6 / o.v, -.5, .5) : 0; } }
-  else if (m === 2) { g.position.set(o.x, o.y, o.z); g.rotation.set(0, 0, 0); g.rotateY(o.w); g.rotateX(o.i); g.rotateZ(-o.r); if (g.prop) g.prop.rotation.z += dt * (o.v > 1 ? 46 : 18); }
+  else if (m === 2) { g.position.set(o.x, o.y, o.z); g.rotation.set(0, 0, 0); g.rotateY(o.w); g.rotateX(o.i); g.rotateZ(-o.r); PI.anim(g, { v: o.v, thr: o.v > 1 ? .7 : 0, sx: clamp((o.r || 0) * .4, -.4, .4), gnd: false }, dt); }
   else { g.position.set(o.x, o.y, o.z); g.rotation.y = o.w; g.drive(dt, Math.abs(o.v)); }
 }
 /** sürücünün yanında və arxada oturanlar: sürücü fiqurunun öz həndəsəsi və materialı ilə, yeni material yaranmır */
