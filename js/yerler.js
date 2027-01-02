@@ -28,9 +28,10 @@ import * as T2 from './tebiet2.js';
 import * as BQ from './babek.js';
 import * as BC from './bilcay.js';
 import * as BM from './bilmrk.js';
-const B = [NX, N2, GR, YS, QL, DZ, MZ, K1, K2, CX, KH, HY, TV, ST, XG, DR, TB, ZR, DS, NA, NB, N3, T2, BQ, BC, BM], { lerp, clamp } = C, dist = (P, x, z) => { let m = 1e9; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[j], u = P[i][0] - a, v = P[i][1] - b, t = clamp(((x - a) * u + (z - b) * v) / (u * u + v * v || 1), 0, 1); m = Math.min(m, Math.hypot(a + u * t - x, b + v * t - z)); } return m; };
+import * as CM from './cimme.js';
+const B = [NX, N2, GR, YS, QL, DZ, MZ, K1, K2, CX, KH, HY, TV, ST, XG, DR, TB, ZR, DS, NA, NB, N3, T2, BQ, BC, BM, CM], { lerp, clamp } = C, dist = (P, x, z) => { let m = 1e9; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[j], u = P[i][0] - a, v = P[i][1] - b, t = clamp(((x - a) * u + (z - b) * v) / (u * u + v * v || 1), 0, 1); m = Math.min(m, Math.hypot(a + u * t - x, b + v * t - z)); } return m; };
 /** yollar indekslənməzdən və kənd evləri oxunmazdan əvvəl */
-export const yollar = () => B.forEach(m => m.yollar?.());
+export const yollar = () => { B.forEach(m => m.yollar?.()); for (const q of CM.YERLER) Q.push({ r: 60, ...q, o: null }); };   // çay və göllərin yeri yollar oxunandan sonra bilinir
 /** carve-dən sonra: meydanların altı hamarlanır. y ədəd və ya f(x,z,köhnə) ola bilər */
 export function relyef() {
   B.forEach(m => m.evler?.());
@@ -44,8 +45,9 @@ const qur = q => { const n = sc.children.length; try { q.f(sc); } catch (e) { co
 /** sınaq və ilk kadr üçün: nöqtənin ətrafını dərhal qur */
 export function hazir(x, z, r = 400) { if (sc) for (const q of Q) if (!q.o && Math.hypot(q.x - x, q.z - z) < r + q.r) qur(q); }
 let say = 0;
-export function tick(dt, cam, t, night) { const { x, y, z } = cam.position; let bir = 0;
-  if (++say % 6 === 0) for (const q of Q) { const d = Math.hypot(q.x - x, q.z - z, y > 2600 ? y - 2600 : 0) - q.r; if (!q.o) { if (!bir && d < (q.q || QUR)) { bir = 1; qur(q); } } else { const v = d < (q.q ? q.q * 1.6 : GOR); if (q.v !== v) { q.v = v; for (const o of q.o) o.visible = v; } } }
+export function tick(dt, cam, t, night) { const { x, y, z } = cam.position; let bir = null, en = 1e9;
+  if (++say % 6 === 0) for (const q of Q) { const d = Math.hypot(q.x - x, q.z - z, y > 2600 ? y - 2600 : 0) - q.r; if (!q.o) { if (d < en && d < (q.q || QUR)) { bir = q; en = d; } } else { const v = d < (q.q ? q.q * 1.6 : GOR); if (q.v !== v) { q.v = v; for (const o of q.o) o.visible = v; } } }
+  if (bir) qur(bir);   // ən yaxın yer birinci qurulur
   for (const m of B) m.tick?.(dt, cam, t, night); }
 /** «Bax» siyahısı üçün yerlər */
 export const baxis = () => B.flatMap(m => Object.values(m.AT || {}));
