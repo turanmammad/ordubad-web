@@ -19,6 +19,7 @@ vec4 TX(int l,vec2 u){return texture(uTx,vec3(u,float(l)));}
 vec3 DT(int l,vec2 u){return TX(l,u).rgb/AV[l];}
 vec4 TD(int l,vec2 u,vec2 a,vec2 b){vec4 t=textureGrad(uTx,vec3(u,float(l)),a,b);t.rgb/=AV[l];return t;} /* budaq içində də düzgün mip */
 vec2 DH(int l,vec2 u,float k){float h=TX(l,u).a;return vec2(TX(l,u+dFdx(u)).a-h,TX(l,u+dFdy(u)).a-h)*k;}
+vec2 DHG(int l,vec2 u,vec2 a,vec2 b,float k){vec3 p=vec3(u,float(l));float h=textureGrad(uTx,p,a,b).a;return vec2(textureGrad(uTx,p+vec3(a,0.),a,b).a-h,textureGrad(uTx,p+vec3(b,0.),a,b).a-h)*k;}
 vec3 BP(vec3 N,vec3 P,vec2 d){vec3 sx=dFdx(P),sy=dFdy(P),R1=cross(sy,N),R2=cross(N,sx);float e=dot(sx,R1);vec3 g=sign(e)*(d.x*R1+d.y*R2);return normalize(abs(e)*N-g);}
 `;
 export const useTex = (s, bump = true) => { s.uniforms.uTx = uTex; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + GL); if (bump) s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal=BP(normal,-vViewPosition,gDh);'); };

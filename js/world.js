@@ -289,14 +289,21 @@ export function buildWater(scene) {
 }
 
 /* ---------- fasad ---------- */
+/** yaxın divarda daş və kərpicin dərinliyi: baxış şüası hündürlük xəritəsi boyu addımlanır (yalnız kompüterdə, 20 m-ə qədər) */
+const PARALAKS = `vec2 su=vF.xy*.5+vSd, gx1=dFdx(vF.xy), gy1=dFdy(vF.xy); float ao=1.; vec3 dvx=dFdx(vViewPosition), dvy=dFdy(vViewPosition);
+    if(vFogDepth<20.&&!big){ vec3 v0=normalize(vViewPosition),n0=normalize(vNormal); if(dot(v0,n0)<0.)n0=-n0; vec3 u0=(viewMatrix*vec4(0.,1.,0.,0.)).xyz,t0=normalize(cross(u0,n0)); float s0=-sign(dot(dvx,t0)*gx1.x+dot(dvy,t0)*gy1.x);
+      bool bz=vF.y<.62+.12*r1; if(bz||brick){ int pl0=bz?1:0; float dq=(bz?.055:.035)*(1.-smoothstep(9.,20.,vFogDepth)); vec2 dr=vec2(-dot(v0,t0)*s0,-dot(v0,u0))*dq/max(dot(v0,n0),.3)*.5, b0=bz?su:tu, ga=gx1*.5, gb=gy1*.5;
+        float ph=1.,pt=0.,t=0.,hh=0.; for(int i=0;i<10;i++){ hh=clamp((textureGrad(uTx,vec3(b0+dr*t,float(pl0)),ga,gb).a-.27)*1.7,0.,1.); if(1.-t<=hh) break; ph=1.-t-hh; pt=t; t+=.1; }
+        float e1=max(hh-(1.-t),0.); t=mix(pt,t,ph/max(ph+e1,1e-3)); su+=bz?dr*t:vec2(0.); tu+=bz?vec2(0.):dr*t; ao=mix(1.,1.-.45*t,clamp(dq*30.,0.,1.)); } }
+    vec3 det=TD(ly,tu,gx1*tk,gy1*tk).rgb*(brick?ao:1.); vec2 dh=DHG(ly,tu,gx1*tk,gy1*tk,brick?.05:big?.03:.018);`;
 const FACADE = `
   varying vec4 vF; flat varying vec3 vWall; flat varying vec2 vSd; uniform sampler2D uN; uniform float uNight; uniform vec3 uHor,uSkyC;
   float h1(vec2 p){p=fract(p*vec2(.1031,.1130)+vec2(.37,.71));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*17.17);}
   vec3 facade(out vec3 em){ em=vec3(0.); float n=texture2D(uN,vF.xy*.11+vSd).r, n2=texture2D(uN,vF.xy*.6).r, nr=1.-smoothstep(25.,190.,vFogDepth), n3=1.-smoothstep(20.,90.,vFogDepth);
     if(vF.x<-.5) return vWall*DT(2,vF.yz*.3)*(.8+.3*n2);
     bool brick=vSd.y>.62, big=vF.w>8.4; float r1=h1(vSd*3.),r2=h1(vSd*7.),r3=h1(vSd*11.),r4=h1(vSd*5.);
-    int ly=brick?0:2; float tk=brick?.5:.36; vec2 tu=vF.xy*tk+vSd*7.; vec3 det=DT(ly,tu); vec2 dh=DH(ly,tu,brick?.05:big?.03:.018);
-    vec3 st=DT(1,vF.xy*.5+vSd), pl=DT(2,vF.xy*.21+vSd.yx); vec2 dhs=DH(1,vF.xy*.5+vSd,.05);
+    int ly=brick?0:2; float tk=brick?.5:.36; vec2 tu=vF.xy*tk+vSd*7.; ${!MOBILE ? PARALAKS : 'vec3 det=DT(ly,tu); vec2 dh=DH(ly,tu,brick?.05:big?.03:.018);'}
+    vec3 st=${!MOBILE ? 'TD(1,su,gx1*.5,gy1*.5).rgb*ao' : 'DT(1,vF.xy*.5+vSd)'}, pl=DT(2,vF.xy*.21+vSd.yx); vec2 dhs=${!MOBILE ? 'DHG(1,su,gx1*.5,gy1*.5,.05)' : 'DH(1,vF.xy*.5+vSd,.05)'};
     vec3 c=vWall*mix(vec3(1.),det,big?.6:.95)*(.86+.26*n)*mix(vec3(1.06,1.,.92),vec3(.95,1.,1.04),r2)*(.9+.2*r3);
     float H=vF.w, sh=big?3.05:H/max(1.,floor(H/2.8)), fl=floor(vF.y/sh), y=vF.y-fl*sh;
     float drip=smoothstep(.45,.8,texture2D(uN,vec2(vF.x*.055,vF.y*.013+vSd.x)).r); c*=1.-.24*drip*smoothstep(.25,1.,vF.y/H); c*=.8+.2*smoothstep(-.2,1.6,vF.y);
