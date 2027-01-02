@@ -115,7 +115,7 @@ const landMat = g => patch(new THREE.MeshLambertMaterial({ map: g.map, side: THR
 });
 export function buildTerrain(scene) {
   for (const g of [...C.ZONES, C.REG]) {
-    const n = g === C.REG ? 40 : g.zi !== undefined ? 64 : 32, N1 = n + 1, base = N1 * N1, cnt = (g.n - 1) / n, mat = landMat(g), H = g.H, NG = g.n, sk = g === C.REG ? 260 : 80, holes = g === C.REG ? C.ZONES : [];
+    const n = g === C.REG ? 40 : g.zi !== undefined ? 64 : 32, N1 = n + 1, base = N1 * N1, cnt = (g.n - 1) / n, mat = landMat(g), H = g.H, NG = g.n, sk = g === C.REG ? 260 : 80, holes = g === C.REG ? C.ZONES : C.ZONES.filter(q => q.ic === g.name);
     const edge = (e, i) => e === 0 ? i : e === 1 ? n * N1 + i : e === 2 ? i * N1 : i * N1 + n;
     const index = (st, skip) => { const o = []; for (let j = 0; j < n; j += st) for (let i = 0; i < n; i += st) { if (skip && skip(i, j)) continue; const a = j * N1 + i, c = a + st, b = a + st * N1, d = b + st; o.push(a, b, c, b, d, c); } if (!skip) for (let e = 0; e < 4; e++) for (let i = 0; i < n; i += st) { const a = edge(e, i), b = edge(e, i + st), p = base + e * N1 + i, q = p + st; o.push(a, b, p, b, q, p); } return new THREE.BufferAttribute(new Uint16Array(o), 1); };
     const strides = g === C.REG ? [1, 2, 4, 8] : [1, 2, 8], I = strides.map(s => index(s)), dist = g === C.REG ? (MOBILE ? [6e3, 16e3, 4e4] : [11e3, 26e3, 7e4]) : [1500, 3400];

@@ -3,13 +3,15 @@ import * as THREE from 'three';
 import * as C from './core.js';
 import { torpaq } from './zemin.js';
 import { agacsiz } from './world.js';
+import { Site } from './city.js';
 const { ground, lerp, clamp, MOBILE } = C, PI = Math.PI, TAU = PI * 2;
 const R = (s => () => (s = Math.imul(s ^ s >>> 15, 2246822519) + 0x9e3779b9 | 0, ((s ^ s >>> 13) >>> 0) / 4294967296))(4127), ara = (a, b) => lerp(a, b, R());
-const BURC = [-15168, -3606];
-export const YERLER = [{ x: -15030, z: -3812, r: 90, f: qazinti }, { x: BURC[0], z: BURC[1], r: 90, f: burc }];
+const BURC = [-15168, -3606], TURBE = [-15085, -3790];
+/** türbənin qapısı, yolun tərəfində */ export const QAPI = [TURBE[0], TURBE[1] + 5.2];
+export const YERLER = [{ x: -15030, z: -3812, r: 90, f: qazinti }, { x: BURC[0], z: BURC[1], r: 90, f: burc }, { x: TURBE[0], z: TURBE[1], r: 90, f: turbe }];
 /* bürc konus təpənin başındadır */
 export const RELYEF = [{ x: BURC[0], z: BURC[1], r0: 9, r1: 46, y: (x, z, o) => o + 9 }];
-export const AT = { gilan: ['Xarabagilan', 'Kharabagilan ruins', -15040, -3800, .9, 34] };
+export const AT = { gturbe: ['Gilan türbəsi', 'Gilan Mausoleum', TURBE[0], TURBE[1], 0, 12], gilan: ['Xarabagilan', 'Kharabagilan ruins', -15040, -3800, .9, 34] };
 /* magistraldan çay yatağı boyunca, sonra təpəyə */
 const YOL = [[-15450, -2540], [-15415, -2603], [-15510, -2665], [-15640, -2755], [-15725, -2850], [-15775, -2950], [-15790, -3040], [-15735, -3135], [-15655, -3255], [-15608, -3395], [-15550, -3475], [-15465, -3520], [-15400, -3545], [-15345, -3580], [-15290, -3650], [-15240, -3715], [-15197, -3755], [-15150, -3767], [-15088, -3763]];
 export function yollar() {
@@ -57,6 +59,20 @@ function qazinti(s) {
   for (const [x, z, r, n] of [[-15037, -3797, 17, 150], [-15046, -3826, 13, 110], [-14988, -3833, 14, 120]]) D.sep(x, z, r, n * 2, .12, .45); D.sep(-15040, -3805, 75, 1300, .12, .55);
   const Q = RENG.slice(4, 6).concat(RENG[1]); for (const [x, z] of [[-15085, -3835], [-15100, -3815], [-14985, -3800], [-14972, -3785]]) D.lay(x, z, 26, Q);
   D.bitir(s); kol(s, kollar(-15040, -3808, 70, 150));
+}
+
+/** Gilan türbəsi: altı yonma daşdan düzbucaqlı sərdabə, üstündə uçmuş kərpic qüllənin künc qalığı. Görünüş fotodan, yeri və ölçüsü təxminidir */
+function turbe(s) {
+  const [X, Z] = TURBE, E = 3.9, D = new Das(), S = new Site(s, X, Z, 0), m = S.m, ks = [-E, 0, E], al = Math.min(...ks.flatMap(u => ks.map(v => ground(X + u, Z + v)))), on = ground(X, Z + E), Y = Math.max(on + 2.35, ...ks.map(u => ground(X + u, Z - E) + .5)), BZ = ['#c2b8a0', '#d2c6a8', '#b5aa94', '#ddd0ae', '#c6b898'].map(c => new THREE.Color(c)), KR = ['#d9bd8c', '#cdae7c', '#e2c999', '#bf9f6e'].map(c => new THREE.Color(c));
+  /* nüvə və cərgələr; qabaqda qapı boşluğu */ const H = Y - al + .5; for (const e of [-1, 1]) m.box(E - .55, H, .5, '#a89d86', { x: e * (E + .45) / 2, y: Y - H / 2, z: E - .32 }); m.box(E * 2 - .2, H, E * 2 - .9, '#a89d86', { y: Y - H / 2, z: -.35 }); m.box(1.1, Y - on - 1.75, .5, '#a89d86', { y: (Y + on + 1.75) / 2, z: E - .32 }); m.box(1, 1.8, .06, '#15100c', { y: on + .88, z: E - .42 }); C.addBox(X, Z, E, E, 0, Y);
+  for (let y = Y - .24, j = 0; y > al - .4; y -= .5, j++) for (const [nx, nz] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) { let u = -E; while (u < E - .05) { let w = Math.min(ara(.9, 1.9), E - u); if (E - u - w < .5) w = E - u; const c = u + w / 2; let a = u, b = u + w; if (nz > 0 && y - .25 < on + 1.72 && a < .55 && b > -.55) { if (a < -.55) b = -.55; else if (b > .55) a = .55; else { u += w; continue; } } D.qoy(X + (nz ? (a + b) / 2 : nx * E), y, Z + (nz ? nz * E : (a + b) / 2), (b - a) * 1.06, .55, .36, nz ? 0 : PI / 2, BZ[R() * 5 | 0]); void c; u += w; } }
+  D.qoy(X, on + 1.93, Z + E + .04, 1.9, .42, .44, 0, BZ[1]); for (let u = -E + .5; u < E; u += 1) for (let v = -E + .5; v < E; v += 1) D.qoy(X + u, Y + .03, Z + v, 1.1, .16, 1.1, R() * .1, BZ[R() * 5 | 0]);
+  /* kərpic qalıq: künc hörgüsü, naxışlı taxça, künc sütunu */ const q0 = E - .3, kh = (a, b, h, z, d = .5) => { for (let y = 0, j = 0; y < h - .03; y += .13, j++) for (let u = a + (j % 2 ? -.13 : 0); u < b - .02; u += .27) { const l = Math.max(a, u), r = Math.min(b, u + .26); if (r - l > .05) m.box(r - l - .015, .115, d, '#' + KR[(j * 3 + (u * 7 | 0) + 40) % 4].getHexString(), { x: (l + r) / 2, y: Y + .16 + y, z }); } };
+  kh(-E + .1, -E + .95, 1.75, q0); kh(-.05, .35, 1.5, q0); m.box(2.2, 1.9, .34, '#b39a72', { x: -1.4, y: Y + 1, z: q0 - .1 }); for (const x of [-2.9, -.08]) m.box(.1, 1.85, .56, '#d8bd8c', { x, y: Y + .98, z: q0 });
+  for (let j = 0; j < 2; j++) for (let i = 0; i < 3; i++) { const cx = -2.38 + i * .9, cy = Y + .56 + j * .86, r = .43; for (let k = 0; k < 8; k++) { const a = k * PI / 4 + PI / 8, t = a + PI * .75, x0 = Math.cos(a) * r, y0 = Math.sin(a) * r, x1 = Math.cos(t) * r, y1 = Math.sin(t) * r; m.box(Math.hypot(x1 - x0, y1 - y0) + .05, .055, .07, '#e0c797', { x: cx + (x0 + x1) / 2, y: cy + (y0 + y1) / 2, z: q0 + .1 + (k % 2) * .006, rz: Math.atan2(y1 - y0, x1 - x0) }); } m.box(.1, .1, .05, '#4b8f98', { x: cx, y: cy, z: q0 + .09, rz: PI / 4 }); }
+  m.cyl(.3, .32, 1.55, '#cfb080', { x: .72, y: Y + .9, z: q0 }, 12); const u0 = [1.1, E - .1]; for (let u = u0[0]; u < u0[1]; u += .3) for (let y = 0; y < 1.25 - (u - u0[0]) * .3 + ara(-.15, .15); y += .2) D.qoy(X + u, Y + .2 + y, Z + q0 - .15, .36, .24, .6, R() * .3, KR[R() * 4 | 0]);
+  for (let v = q0 - .3; v > -E + .4; v -= .26) for (let y = 0; y < 1.5 * Math.max(.12, (v + E) / (2 * E)) + ara(-.1, .12); y += .15) D.qoy(X - E + .35, Y + .18 + y, Z + v, .5, .17, .28, R() * .15, KR[R() * 4 | 0]);
+  /* uçan hissənin ovuntusu və qapıya cığır */ D.sep(X + 2, Z - 1, 9, 160, .12, .4, KR.concat(BZ)); torpaq(s, daire(X, Z + 9, 3.4, 5.5), { col: '#c9bb9c', yum: 3, yol: 2 }); S.done(); D.bitir(s);
 }
 
 /** bürc: altı daş, üstü çiy kərpic, ortası uçub */

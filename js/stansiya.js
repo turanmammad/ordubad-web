@@ -32,6 +32,8 @@ const cek = (S, P, f, d = 5) => { for (let i = 1; i < P.length; i++) { const [a,
 /** alçaq krem divar: üstü ağ daş */
 const divar = (S, P, h = 1.1) => cek(S, P, (a, b) => { uzun(S, a, b, .28, h + .4, '#dccfae', h / 2 - .2); uzun(S, a, b, .4, .1, '#f2ecdc', h + .04); const o = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; C.addBox(...o, Math.hypot(b[0] - a[0], b[1] - a[1]) / 2, .16, -Math.atan2(b[1] - a[1], b[0] - a[0]), ground(...o) + h); });
 
+/** zalın qapıları: [x, z, divara doğru istiqamət]; bina qurulanda dolur, əvvəlcə hesablanır */
+export function qapilar() { const S = on(null, q(-1808.3, 3432.5), q(-1780, 3442.8), q(-1797, 3430)), e = Math.sign(S.w(1, 0)[0] - S.x) || 1, u = 5.3 * e; return [[...S.w(u, 2.4), ...[S.w(0, -1), S.w(0, 0)].reduce((a, b) => [a[0] - b[0], a[1] - b[1]])], [...S.w(u, -17.8), ...[S.w(0, 1), S.w(0, 0)].reduce((a, b) => [a[0] - b[0], a[1] - b[1]])]]; }
 function bina(scene) {
   const S = on(scene, q(-1808.3, 3432.5), q(-1780, 3442.8), q(-1797, 3430)), m = S.m, DV = '#e6d6b4', TR = '#f6f1e4', RD = '#8b2a33', BS = '#a5977f', H = 4.95;
   const hs = [-15, 0, 15].flatMap(u => [S.h(u, .5), S.h(u, -15.5)]), y = Math.max(...hs) + .4, o = { fl: 1, fh: 4.6, wall: DV, base: BS, trim: TR, y, cap: 1, skip: () => true };
@@ -40,7 +42,7 @@ function bina(scene) {
   /* damlar: qərb qanadı uzununa, əsas hissə iki eninə damın arasında hündür */ const Y = y + H + .2; dam(S, sol, -7, 8.8, 15.2, Y, RD, 2.5); for (const k of [-6.2, 6.2]) dam(S, sag + k, -7.8, 8.6, 16.8, Y, RD, 2.3); dam(S, sag, -7.8, 20.6, 9, Y, '#8f2c35', 2.6); dam(S, sag - 1.5 * e, -4.6, 7.6, 10.6, Y + .02, '#943038', 2.9);
   /* pəncərələr: platforma və meydan tərəfdə tağlı, yanlarda düz */
   const uz2 = [[S, 1], [new Site(scene, ...S.w(0, -15.6), S.ry + PI), -1]];
-  for (const [T, i] of uz2) { const qp = sag * i; for (const p of [-7.6, -4.6, 0, 4.6, 7.6]) { if (p) taq(T, qp + p, y + .95, 1.5, 2.9, { trim: TR }); else { gate(T, qp, y + .02, .06, 2, 'GİRİŞ'); T.m.box(3.4, 3.5, .1, TR, { x: qp, y: y + 1.75, z: .02 }); } } for (const p of [-9.5, -6.1, -3.1, 3.1, 6.1, 9.5]) T.m.box(.42, H, .2, TR, { x: qp + p, y: y + H / 2, z: .08 }); T.m.box(19.6, .35, .22, TR, { x: qp, y: y + H - .35, z: .08 });
+  for (const [T, i] of uz2) { const qp = sag * i; for (const p of [-7.6, -4.6, 0, 4.6, 7.6]) { if (p) taq(T, qp + p, y + .95, 1.5, 2.9, { trim: TR }); else { gate(T, qp, y + .02, .06, 2, 'GİRİŞ', true); T.m.box(3.4, 3.5, .1, TR, { x: qp, y: y + 1.75, z: .02 }); } } for (const p of [-9.5, -6.1, -3.1, 3.1, 6.1, 9.5]) T.m.box(.42, H, .2, TR, { x: qp + p, y: y + H / 2, z: .08 }); T.m.box(19.6, .35, .22, TR, { x: qp, y: y + H - .35, z: .08 });
     for (const p of [-1.9, 1.9]) taq(T, sol * i + p, y + .95, 1.5, 2.9, { trim: TR }); sign(T, qp, y + 4.15, .2, 6.4, .78, [['ORDUBAD', 1, '#fff', '#0d2f5c']], '#1d4f8f', { em: .45 }); }
   /* çardaq və pillə: platforma tərəfdə krem daş döşəmə yola qədər enir */ pille(S, sag, y, .1, 5.4, '#d8ccb0', 2.6); m.box(5.6, .2, 2.5, TR, { x: sag, y: y + 3.45, z: 1.3 }); for (const k of [-2.5, 2.5]) m.cyl(.13, .15, 3.4, TR, { x: sag + k, y: y + 1.72, z: 2.3 }, 14); const N = uz2[1][0]; pille(N, -sag, y, .1, 4.4, '#d8ccb0', 1.6); N.m.box(5, .2, 1.8, TR, { x: -sag, y: y + 3.45, z: .95 }); N.done();
   const G = new Yer(scene, 6); G.ort(S.w(-10, .2), S.w(5, .2), S.w(5, 9.6), S.w(-10, 9.6), (i, j) => (i + j) % 2 ? '#bdb08c' : '#b5a884', .14, 1.5); G.done(2); for (const u of [-11.8 * e, 12.6 * e]) bench(S, u, 1.5, PI);

@@ -217,7 +217,9 @@ export function surface(x, z) { for (const d of decks) { const a = x - d[0], b =
 /** ayağın basdığı yer: asfalt, səki, plitə və ya torpaq */
 /** hündür pilləkənlər: ayaq pillənin üstündə durur */
 export const stairs = [];
-const onStair = (x, z, y) => { for (const q of stairs) { const a = x - q.x, b = z - q.z; if (Math.abs(a) > 40 || Math.abs(b) > 40) continue; const u = a * q.c - b * q.s - q.u, v = a * q.s + b * q.c; if (Math.abs(u) < q.hw && v > q.v0 && v < q.v2) y = Math.max(y, v < q.v1 ? q.y : q.y + (q.g - q.y) * (v - q.v1) / (q.v2 - q.v1)); } return y; };
+const onStair = (x, z, y, kp) => { for (const q of stairs) { if (kp && !q.kp) continue; const a = x - q.x, b = z - q.z; if (Math.abs(a) > 40 || Math.abs(b) > 40) continue; const u = a * q.c - b * q.s - q.u, v = a * q.s + b * q.c; if (Math.abs(u) < q.hw && v > q.v0 && v < q.v2) y = Math.max(y, v < q.v1 ? q.y : q.y + (q.g - q.y) * (v - q.v1) / (q.v2 - q.v1)); } return y; };
+/** körpünün üstündədirsə ayağın hündürlüyü: altdakı dirək və daş yolu kəsmir */
+export function korpude(x, z) { const y = onStair(x, z, -1e9, 1); return y > -1e8 ? y - .2 : -1e9; }
 export function foot(x, z) { return stairs.length ? onStair(x, z, foot0(x, z)) : foot0(x, z); }
 /** kruq meydanı: P asfaltın kənarı (qapalı xətt), b çərçivəsi, S səkilər [nöqtələr, enlər], ada orta dairə [x,z,r]. js/krug.js doldurur */
 export const meydan = { P: null, b: null, S: [], ada: null };

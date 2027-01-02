@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { text } from './city.js';
 import { ev, okno, qapiIc, isiq } from './otaq.js';
 import * as HK from './heykel.js';
+import { human } from './models.js';
 const PI = Math.PI, TAU = PI * 2, GO = [.9, .3, 0, 0], ME = [.1, .25, 0, 0], M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .9, ...o }), { max, min, abs, cos, sin } = Math;
 const R = (s => () => (s = Math.imul(s ^ s >>> 15, 0x2c1b3c6d) + 0x9e3779b9 | 0, (s >>> 0) / 4294967296))(77);
 /** kərpic hörgüsü: bir lövhə 1 × 0,66 m, on sıra, sırada beş kərpic; ikinci kətan relyefdir */
@@ -34,17 +35,43 @@ const lov = (b, L, w, h, x, y, z, ry, bg = '#efe6d2', fr = '#8a6a3a') => b.plane
 const cirag = (b, x, z, c = '#ff9a45', i = 5) => { b.m.cyl(.09, .11, .1, '#2a2522', { x, y: .05, z }, 12); b.m.cyl(.07, .07, .012, '#ffe2b0', { x, y: .107, z }, 12, [0, .3, 2.4, 0]); b.lamp(x * .94, .5, z * .94, c, i, 9); };
 
 /** sərdabə: ortada bir sütun, ondan açılan tağlar divara enir. Ri sütun, A divar, n bölmə */
-function serdab(b, { n = 10, A = 5.3, Ri = .62, H = 3.75, ton = '#a58470', yer = '#8d7f73', uz = 0 }) {
-  const { S } = b, mat = ker(ton), bas = 1.35, K = H - bas, sm = (a, c, x) => { const t = max(0, min(1, (x - a) / (c - a))); return t * t * (3 - 2 * t); }, pr = t => { const q = abs(2 * t - 1); return (1 - q ** 1.9) ** .8 * .93 + .07 * (1 - q); }, off = PI / 2 - PI / n;
-  const Y = (t, f) => bas + K * max(pr(t), pr(.5 + f / 2) * .9 * sm(.5, .78, t)); doseme(S, uz ? n : 0, A, ker(yer, { bumpScale: .8 }));
+function serdab(b, { n = 10, A = 5.3, Ri = .62, H = 3.75, ton = '#a58470', yer = '#8d7f73', uz = 0, mat = ker(ton), rb: RB = rbM, yerM = ker(yer, { bumpScale: .8 }) }) {
+  const { S } = b, bas = 1.35, K = H - bas, sm = (a, c, x) => { const t = max(0, min(1, (x - a) / (c - a))); return t * t * (3 - 2 * t); }, pr = t => { const q = abs(2 * t - 1); return (1 - q ** 1.9) ** .8 * .93 + .07 * (1 - q); }, off = PI / 2 - PI / n;
+  const Y = (t, f) => bas + K * max(pr(t), pr(.5 + f / 2) * .9 * sm(.5, .78, t)); doseme(S, uz ? n : 0, A, yerM);
   for (let s = 0; s < n; s++) { const P = (u, t, y, V) => { const a = (s + u) / n * TAU + off, W = uz ? A / cos((u - .5) * TAU / n) : A, r = Ri + (W - Ri) * t; return [cos(a) * r, y, sin(a) * r, (u - .5) * r * TAU / n, V]; }; sath(S, (u, v) => P(u, v, Y(v, 2 * u - 1), v * 7), 16, 40, mat); sath(S, (u, v) => P(u, 1, v * Y(1, 2 * u - 1), v * Y(1, 2 * u - 1)), 16, 1, mat);
-    /* qabırğa */ const a = s / n * TAU + off, W = uz ? A / cos(PI / n) : A, rb = []; for (let i = 0; i <= 26; i++) { const t = .02 + i / 26 * .975; rb.push(new THREE.Vector3(cos(a) * (Ri + (W - Ri) * t), Y(t, 1) - .02, sin(a) * (Ri + (W - Ri) * t))); } for (let i = 0; i < 26; i++) { const p = rb[i], q = rb[i + 1], l = p.distanceTo(q), o = new THREE.Mesh(box, rbM); o.scale.set(.15, .13, l * 1.06); o.position.copy(p).lerp(q, .5); o.lookAt(q); S.add(o); } }
+    /* qabırğa */ const a = s / n * TAU + off, W = uz ? A / cos(PI / n) : A, rb = []; for (let i = 0; i <= 26; i++) { const t = .02 + i / 26 * .975; rb.push(new THREE.Vector3(cos(a) * (Ri + (W - Ri) * t), Y(t, 1) - .02, sin(a) * (Ri + (W - Ri) * t))); } for (let i = 0; i < 26; i++) { const p = rb[i], q = rb[i + 1], l = p.distanceTo(q), o = new THREE.Mesh(box, RB); o.scale.set(.15, .13, l * 1.06); o.position.copy(p).lerp(q, .5); o.lookAt(q); S.add(o); } }
   sath(S, (u, v) => { const a = u * TAU, r = Ri + (v < .04 ? .12 : .005); return [cos(a) * r, v * bas * 1.02, sin(a) * r, u * 4, v * bas]; }, 32, 25, mat);
 }
 const box = new THREE.BoxGeometry(1, 1, 1), rbM = M('#8c6a55'); box.userData.bos = 1;
 
+/** ağ məhlul arasında tünd boz qırıq daşlar (Gilan sərdabəsi) */
+function dasSuvaq() { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); g.fillStyle = '#dcd8cc'; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 2400; i++) { g.fillStyle = `rgba(${R() > .5 ? '255,255,250' : '120,112,98'},${R() * .2})`; g.fillRect(R() * 512, R() * 512, 1 + R() * 9, 1 + R() * 4); }
+  for (let j = 0; j < 9; j++) for (let i = 0; i < 7; i++) { if (R() < .22) continue; const x = 14 + (i + (j % 2) * .5) * 70 + R() * 12, y = 10 + j * 56 + R() * 10, w = 26 + R() * 30, h = 14 + R() * 22, v = 88 + R() * 50 | 0; if (x + w > 505) continue; g.fillStyle = `rgb(${v},${v - 3},${v - 9})`; g.beginPath(); for (let k = 0; k < 7; k++) { const a = k / 7 * TAU, q = .8 + R() * .3; g[k ? 'lineTo' : 'moveTo'](x + w / 2 + cos(a) * w / 2 * q, y + h / 2 + sin(a) * h / 2 * q); } g.fill(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(.5, .5); t.anisotropy = 8; t.colorSpace = THREE.SRGBColorSpace; return new THREE.MeshStandardMaterial({ map: t, bumpMap: t, bumpScale: -1, roughness: .95, side: THREE.DoubleSide }); }
+
 const qeyd = (x, z, az, en, r) => [x, z, az, en, r];
 export const TURBE = {
+  gilan: () => ({
+    sky: '#fff0dc', gnd: '#5a5044', amb: .85, hw: 3.2, hd: 3.2, rad: 3.2, mil: .6, start: [0, 2.2, 0], exit: [0, 2.9], az: 'Gilan türbəsi: sərdabə', en: 'Gilan Mausoleum: vault',
+    info: [qeyd(0, 0, 'Gilan türbəsi 1979-cu ildə təsadüfən tapılıb, memarlığına görə XII əsrə aid edilir. Sərdabə içəridən səkkizguşə, bayırdan düzbucaqlıdır, tavanı ortadakı göbələk formalı səkkizguşə sütun saxlayır. Ölçülər təxminidir.', 'Found by chance in 1979 and dated by its architecture to the 12th century. The vault is octagonal inside and rectangular outside, its ceiling resting on a mushroom-shaped octagonal column. Dimensions are approximate.', 1.9)], acts: [],
+    build(b) { const { S, k, lamp } = b, mat = dasSuvaq(); serdab(b, { n: 8, A: 3.2, Ri: .46, H: 2.8, uz: 1, mat, rb: M('#cbc6b8'), yerM: M('#cfc9bb') }); tagca(S, 0, 0, 3.18, PI, 1, 1.25, 1.85, gun(), mat, .18); for (let i = 0; i < 3; i++) k.box(1, .24 * (i + 1), .2, '#a9a294', { x: 0, y: .12 * (i + 1), z: 2.62 + i * .18 }); for (const a of [-.4, .9, 2.4, 3.7, 4.7]) cirag(b, cos(a) * 2.8, sin(a) * 2.8, '#ffb46a', 4); lamp(0, 1.9, 2, '#fff3dc', 6, 7); }
+  }),
+  vagzal: () => ({
+    sky: '#fffaf0', gnd: '#a8977c', amb: 1.25, hw: 8.5, hd: 6, start: [0, 4.6, 0], exit: [0, 5.7], az: 'Ordubad dəmir yolu vağzalı', en: 'Ordubad railway station',
+    info: [qeyd(5.4, -4.6, 'Ordubad stansiyası Naxçıvan dəmir yolunun şərq ucundadır, xətt Araz boyunca Culfa və Naxçıvana gedir. Zalın içi təxmini qurulub.', 'Ordubad station stands at the eastern end of the Nakhchivan railway, whose line follows the Araz to Julfa and Nakhchivan. The hall interior is approximate.', 2.2)], acts: [[-4.4, -3.7, 2.4, 'vg1', 'Kassaya yaxınlaş', 'Go to the ticket window']],
+    build(b) {
+      const { S, k, m, lamp, plane, col, chand } = b, W = 8.5, D = 6, h = 4.5; ev(b, W, D, h, '#efe4c9', '#b9ab93', '#8a6a5a', 1.1); qapiIc(b, D, 0); isiq(b, [[-5, -3], [5, -3], [-5, 3], [5, 3]], h, '#fff0d4'); chand(0, 3.7, 0, .9, 8);
+      for (let i = -8; i <= 8; i++) m.box(.02, .004, D * 2, '#9a8c74', { x: i, y: .004 }); for (let i = -5; i <= 5; i++) m.box(W * 2, .004, .02, '#9a8c74', { y: .004, z: i });
+      for (const e of [-1, 1]) { for (const z of [-3, 0, 3]) okno(b, e * (W - .02), 2.4, z, -e * PI / 2, 1.5, 2.1); okno(b, e * 4.6, 2.4, D - .02, PI, 1.5, 2.1); } m.box(W * 2, .2, .2, '#ffffff', { y: h - .1, z: -D + .1 }); m.box(W * 2, .2, .2, '#ffffff', { y: h - .1, z: D - .1 });
+      /* kassa: iki pəncərə, içəridə kassir */ k.box(5.2, 1.05, .7, '#6b3d20', { x: -4.9, y: .53, z: -5 }); k.box(5.4, .07, .9, '#4d2a14', { x: -4.9, y: 1.08, z: -5 }); col.push([-4.9, -5.3, 2.8, .8]); for (const x of [-7.5, -4.9, -2.3]) k.box(.14, 2, .14, '#5b3218', { x, y: 2.1, z: -4.85 }); k.box(5.4, .5, .16, '#5b3218', { x: -4.9, y: 3.1, z: -4.85 }); lov(b, [['KASSA', 1, '#ffffff']], 2.6, .42, -4.9, 3.1, -4.76, 0, '#1d4f8f', '#ffffff');
+      { const g = new THREE.Mesh(new THREE.PlaneGeometry(5.1, 1.35), new THREE.MeshStandardMaterial({ color: '#cfe9ee', transparent: true, opacity: .16, depthWrite: false })); g.position.set(-4.9, 2.15, -4.84); S.add(g); const p = human({ clip: 'talk', who: 3 }); p.position.set(-4.3, 0, -5.55); p.rotation.y = PI; S.add(p); m.box(.5, .34, .04, '#1b2023', { x: -5.7, y: 1.36, z: -5.15 }); m.box(.34, .02, .24, '#f4ecd6', { x: -3.6, y: 1.13, z: -4.9 }); }
+      /* perrona çıxan qapı, üstündə saat */ k.box(2.4, 3, .12, '#6b3d20', { x: .6, y: 1.5, z: -D + .07 }); for (const e of [-1, 1]) m.box(.95, 1.5, .05, '#bcdcea', { x: .6 + e * .55, y: 1.95, z: -D + .14 }); k.box(.05, 2.9, .05, '#3a2010', { x: .6, y: 1.45, z: -D + .16 }); lov(b, [['PERRON', 1, '#ffffff']], 1.5, .32, .6, 3.2, -D + .08, 0, '#1d4f8f', '#ffffff');
+      m.add(new THREE.CylinderGeometry(.42, .42, .08, 36).rotateX(PI / 2), '#2d2a28', { x: .6, y: 3.88, z: -D + .1 }, ME); m.add(new THREE.CylinderGeometry(.37, .37, .09, 36).rotateX(PI / 2), '#fbf8ee', { x: .6, y: 3.88, z: -D + .1 }); for (let i = 0; i < 12; i++) m.box(.02, .06, .01, '#222222', { x: .6 + sin(i / 12 * TAU) * .32, y: 3.88 + cos(i / 12 * TAU) * .32, z: -D + .15, rz: -i / 12 * TAU }); for (const [l, a, w] of [[.2, 5.2, .03], [.29, 1.05, .02]]) m.box(w, l, .012, '#222222', { x: .6 + sin(a) * l / 2, y: 3.88 + cos(a) * l / 2, z: -D + .16, rz: -a });
+      lov(b, [['NAXÇIVAN DƏMİR YOLU', 1.1, '#1d4f8f'], ['Ordubad · Culfa · Naxçıvan · Şərur', 1, '#2b2b2b'], ['GÖZLƏMƏ ZALI', .9, '#8b2a33']], 4, 1.7, 5.4, 2.5, -D + .06, 0, '#fbf8ee', '#1d4f8f');
+      /* skamyalar və sərnişinlər */ [[-4, 1.2, 0], [4, 1.2, 0], [-4, 2.5, PI], [4, 2.5, PI]].forEach(([x, z, a], j) => { const e = a ? -1 : 1; m.box(3.8, .07, .5, '#5b3218', { x, y: .46, z }); m.box(3.8, .55, .06, '#5b3218', { x, y: .82, z: z + e * .26 }); for (const u of [-1.7, 0, 1.7]) m.box(.06, .46, .44, '#2d2a28', { x: x + u, y: .23, z }, ME); for (let i = 0; i < 3; i++) if ((i * 2 + j) % 4 === 0) { const p = human({ clip: 'sit' }); p.position.set(x - 1.2 + i * 1.2, .02, z); p.rotation.y = a; S.add(p); } }); col.push([-4, 1.85, 2, 1], [4, 1.85, 2, 1]);
+      for (const [x, z, c] of [[-1.5, 1.1, '#2c4a63'], [6.5, 1.1, '#7a1f24']]) { m.box(.42, .6, .24, c, { x, y: .34, z }); m.box(.2, .05, .03, '#222222', { x, y: .68, z }); } for (const x of [-7.7, 7.7]) { m.cyl(.26, .2, .45, '#a5532f', { x, y: .22, z: 5.2 }, 16); for (let i = 0; i < 7; i++) m.box(.1, .8, .012, '#3f7a3a', { x: x + cos(i * .9) * .13, y: .8, z: 5.2 + sin(i * .9) * .13, rz: cos(i * .9) * -.3 }); } lamp(0, 3, 3.5, '#fff6e4', 8, 10);
+    }
+  }),
   momine: () => ({
     sky: '#ffeeda', gnd: '#6b4a34', amb: 1.05, hw: 5.3, hd: 5.3, rad: 5.3, start: [0, 3.5, 0], exit: [0, 5], az: 'Möminə Xatun türbəsi', en: 'Momine Khatun Mausoleum',
     info: [qeyd(0, 0, 'Türbə 1186-cı ildə tamamlanıb, memarı Əcəmi Naxçıvanidir. Bayırdan ongüşəli olan qüllə içəridən dairəvidir, üstü sivri günbəzlə örtülüb.', 'Completed in 1186 by the architect Ajami Nakhchivani. Ten-sided outside, the tower is round inside and covered by a pointed dome.', 2.4)],
