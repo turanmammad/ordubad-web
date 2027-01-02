@@ -11,15 +11,15 @@ import { Das } from './xaraba.js';
 const { ground, lerp, clamp, smooth, MOBILE } = C, PI = Math.PI, TAU = PI * 2, GL = [.15, .06, 0, 0], SUSE = '#2a343c';
 const uz = (S, u, v, a) => ({ ...uz0(S, u, v, a), ry: S.ry + a });
 const R = (s => () => (s = Math.imul(s ^ s >>> 15, 2246822519) + 0x9e3779b9 | 0, ((s ^ s >>> 13) >>> 0) / 4294967296))(7351), ara = (a, b) => lerp(a, b, R()), renk = L => L.map(c => new THREE.Color(c));
-const xett = (P, x, z) => { let b = 1e9, k = 0; for (let i = 1; i < P.length; i++) { const p = P[i - 1], q = P[i], X = q[0] - p[0], Z = q[1] - p[1], t = clamp(((x - p[0]) * X + (z - p[1]) * Z) / (X * X + Z * Z), 0, 1), d = Math.hypot(p[0] + X * t - x, p[1] + Z * t - z); if (d < b) { b = d; k = i - 1 + t; } } return [b, k]; };
-const uzaq = (P, x, z) => C.inPoly(P, x, z) ? 0 : xett([...P, P[0]], x, z)[0];
+export const xett = (P, x, z) => { let b = 1e9, k = 0; for (let i = 1; i < P.length; i++) { const p = P[i - 1], q = P[i], X = q[0] - p[0], Z = q[1] - p[1], t = clamp(((x - p[0]) * X + (z - p[1]) * Z) / (X * X + Z * Z), 0, 1), d = Math.hypot(p[0] + X * t - x, p[1] + Z * t - z); if (d < b) { b = d; k = i - 1 + t; } } return [b, k]; };
+export const uzaq = (P, x, z) => C.inPoly(P, x, z) ? 0 : xett([...P, P[0]], x, z)[0];
 /* kiçik relyef zonası: kənarı ətrafla eyni qalır. ic: böyük zonanın içindədirsə onun adı */
-function zona(name, zi, x0, z0, c, f, ic) {
-  const n = 129, size = c * (n - 1), g = { name, x0, z0, cell: c, n, q: .1, size, H: new Float32Array(n * n), zi, kic: true, ic };
+export function zona(name, zi, x0, z0, c, f, ic, n = 129) {
+  const size = c * (n - 1), g = { name, x0, z0, cell: c, n, q: .1, size, H: new Float32Array(n * n), zi, kic: true, ic };
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = Math.min(x0 + i * c, x0 + size - .01), z = Math.min(z0 + j * c, z0 + size - .01), h = ground(x, z), e = Math.min(i, j, n - 1 - i, n - 1 - j) * c; g.H[j * n + i] = e ? lerp(h, f(x, z, h), smooth(0, 24, e)) : h; }
   if (ic) C.RAY.unshift(g); else C.RAY.push(g); C.ZONES.push(g); return g;
 }
-const nov = (P, w) => { const k = new THREE.CatmullRomCurve3(P.map(q => new THREE.Vector3(q[0], 0, q[1])), false, 'centripetal'), L = k.getLength(), n = Math.round(L / 2); return Array.from({ length: n + 1 }, (_, i) => { const q = k.getPointAt(i / n), t = k.getTangentAt(i / n), d = i / n * L; return { x: q.x, z: q.z, tx: t.x, tz: t.z, d, w: w * (1 + .1 * Math.sin(d * .11) + .07 * Math.sin(d * .27)) }; }); };
+export const nov = (P, w) => { const k = new THREE.CatmullRomCurve3(P.map(q => new THREE.Vector3(q[0], 0, q[1])), false, 'centripetal'), L = k.getLength(), n = Math.round(L / 2); return Array.from({ length: n + 1 }, (_, i) => { const q = k.getPointAt(i / n), t = k.getTangentAt(i / n), d = i / n * L; return { x: q.x, z: q.z, tx: t.x, tz: t.z, d, w: w * (1 + .1 * Math.sin(d * .11) + .07 * Math.sin(d * .27)) }; }); };
 /* ================= yerlər ================= */
 const XH = [[-26708, -31177], [-26667, -31158], [-26673, -31137], [-26712, -31137]], XS = { x: -26688.7, z: -31150, a: .087 }, XY = 1347;
 const CAY = [[-27700, -36235], [-27720, -36210], [-27740, -36170], [-27757, -36148], [-27775, -36136], [-27795, -36120], [-27830, -36085], [-27870, -36055], [-27900, -36015]], CZ = { x: -28000, z: -36320, s: 320 }, CB = [[-27569, -36409], ...CAY, [-27926, -35986]], KS = { x: -27772.2, z: -36137.9, a: -.694 };
@@ -38,7 +38,7 @@ export function yollar() {
   for (let i = 0; i < IN.length; i += 3) W.agacsiz.push([IN[i].x, IN[i].z, 7]); W.agacsiz.push([KS.x, KS.z, 16], [-27755, -36124, 14], [XS.x, XS.z - 2, 27], [D1.x, D1.z, 24], [-29840, -10290, 24], [D2.x, D2.z, 20], [-29895, -10350, 14]); temizle(XH); temizle(DH);
 }
 /** üzə tək-tək daş hörgü: T üzün yerlisi, ok(u,y) daş qoyulan yer */
-function horgu(D, T, u0, u1, y0, y1, t, w, pal, ok, q = MOBILE ? 1.6 : 1) { for (let y = y0; y < y1 - .05;) { const h = Math.min(ara(.8, 1.2) * t * q, y1 - y); let u = u0 - ara(0, .2); while (u < u1) { const l = ara(.65, 1.35) * w * q, a = Math.max(u, u0), b = Math.min(u + l, u1), c = (a + b) / 2; if (b - a > .08 && (!ok || ok(c, y + h / 2, (b - a) / 2))) { const [x, z] = T.w(c, 0); D.qoy(x, y + h / 2, z, (b - a) * 1.02, h * 1.02, ara(.1, .2), T.ry, pal[R() * pal.length | 0]); } u += l; } y += h; } }
+export function horgu(D, T, u0, u1, y0, y1, t, w, pal, ok, q = MOBILE ? 1.6 : 1) { for (let y = y0; y < y1 - .05;) { const h = Math.min(ara(.8, 1.2) * t * q, y1 - y); let u = u0 - ara(0, .2); while (u < u1) { const l = ara(.65, 1.35) * w * q, a = Math.max(u, u0), b = Math.min(u + l, u1), c = (a + b) / 2; if (b - a > .08 && (!ok || ok(c, y + h / 2, (b - a) / 2))) { const [x, z] = T.w(c, 0); D.qoy(x, y + h / 2, z, (b - a) * 1.02, h * 1.02, ara(.1, .2), T.ry, pal[R() * pal.length | 0]); } u += l; } y += h; } }
 
 /* ================= Əlincəçay xanəgahı: +u şərq, +v cənub (yamacın aşağısı) ================= */
 function xaneg(scene) {

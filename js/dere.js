@@ -38,7 +38,7 @@ export const geo = () => GE ||= [0, 1].map(k => { const g = new THREE.Icosahedro
 export const das = () => dm ||= (() => { const k = document.createElement('canvas'); k.width = k.height = 128; const g = k.getContext('2d'); g.fillStyle = '#dedede'; g.fillRect(0, 0, 128, 128); for (let i = 0; i < 2200; i++) { const v = R() * 255 | 0; g.fillStyle = `rgba(${v},${v},${v},.13)`; g.fillRect(R() * 128, R() * 128, 1 + R() * 4, 1 + R() * 3); } const t = new THREE.CanvasTexture(k); t.colorSpace = THREE.SRGBColorSpace; return new THREE.MeshLambertMaterial({ map: t }); })();
 export function daslar(s, A) {
   const L = [[], []], o = new THREE.Object3D(), x0 = A[0].x, z0 = A[0].z, qoy = (x, z, w, b) => { if (C.roadDist(x, z).d < .8) return; const h = w * ara(.5, .85); o.position.set(x - x0, ground(x, z) + h * b, z - z0); o.rotation.set(ara(-.3, .3), R() * TAU, ara(-.3, .3)); o.scale.set(w, h, w * ara(.65, 1)); o.updateMatrix(); L[R() * 2 | 0].push([o.matrix.clone(), DAS[R() * DAS.length | 0], ara(.8, 1.1)]); }, q = MOBILE ? .4 : 1;
-  for (const a of A) { const ac = aciq(a.z); for (const e of [-1, 1]) {
+  for (const a of A) { const ac = a.ac ?? aciq(a.z); for (const e of [-1, 1]) {
     /* su kənarı cərgəsi */ for (let i = 0; i < 2; i++) if (R() < q + .1) qoy(...kes(a, e, a.w / 2 + ara(-.25, .9)), ara(.45, 1.15), .2);
     if (R() < .24 * q) qoy(...kes(a, e, a.w / 2 + ara(.3, 2.2)), ara(1.3, 2.5), .22);
     /* çınqıl */ for (let i = 0; i < (5 + 7 * ac) * q; i++) qoy(...kes(a, e, a.w / 2 + Math.pow(R(), .8) * (2.6 + 4.5 * ac)), ara(.12, .42), .12); }
@@ -47,15 +47,17 @@ export function daslar(s, A) {
 }
 /* ---- sahil: kollar və çinar, söyüd kölgəsi ---- */
 const evde = (x, z, r) => C.rblocks.some(q => Math.abs(q[0] - x) < 30 && Math.abs(q[1] - z) < 30 && Math.hypot(q[0] - x, q[1] - z) < Math.hypot(q[2], q[3]) / 2 + r) || C.pushOut(x, z, r);
-function yasil(s, A) {
+export function yasil(s, A) {
   const K = [[], []], x0 = A[0].x, z0 = A[0].z, o = new THREE.Object3D(), c = new THREE.Color(), dub = (x, z) => Math.hypot(x + 150, z + 262) < 21, at = (k, x, z, h, w, b) => { if (C.roadDist(x, z).d < (k ? 2.4 : 1) || dub(x, z) || evde(x, z, k ? 2 : .5)) return; K[k].push([x, ground(x, z) - b * h, z, h, w]); };
-  A.forEach((a, i) => { const ac = aciq(a.z); for (const e of [-1, 1]) {
+  A.forEach((a, i) => { const ac = a.ac ?? aciq(a.z); for (const e of [-1, 1]) {
     for (let j = 0; j < (MOBILE ? 1 : 2); j++) if (R() < .8 - .45 * ac) { const h = ara(1, 2.3); at(0, ...kes(a, e, a.w / 2 + ara(1.7, 4.6) + 5 * ac), h, h * ara(1, 1.4), .34); }
     if (i % (MOBILE ? 6 : 4) === (e > 0 ? 0 : 2) && R() < .85 - .6 * ac) { const h = ara(6.5, 10); at(1, ...kes(a, e, a.w / 2 + ara(4, 8) + 4 * ac), h, h * ara(.85, 1.15), .02); } } });
   K.forEach((l, k) => { if (!l.length) return; const m = new THREE.InstancedMesh(W.TG[k ? 2 : 0], W.treeMat, l.length); m.position.set(x0, 0, z0); l.forEach(([x, y, z, h, w], i) => { o.position.set(x - x0, y, z - z0); o.rotation.set(0, R() * TAU, 0); o.scale.set(w, h, w); o.updateMatrix(); m.setMatrixAt(i, o.matrix); m.setColorAt(i, c.setHSL(.2 + R() * .05, .3 + R() * .15, .5 + R() * .12)); }); m.castShadow = !!k; m.computeBoundingSphere(); s.add(m); });
 }
+export function yataq(s, A) {
+  /* çınqıl zolağı, 30 m-lik parçalarla */ for (let i = 0; i < A.length - 1; i += 15) { const a = A.slice(Math.max(0, i - 2), i + 18), r = q => q.w / 2 + 2.6 + 4.5 * (q.ac ?? aciq(q.z)) + .8 * Math.sin(q.d * .3); torpaq(s, [...a.map(q => kes(q, 1, r(q))), ...a.map(q => kes(q, -1, r(q))).reverse()], { col: '#a7a294', yum: 1.8, yol: .3 }); }
+}
 function hisse(s, A) {
-  /* çınqıl zolağı, 30 m-lik parçalarla */ for (let i = 0; i < A.length - 1; i += 15) { const a = A.slice(Math.max(0, i - 2), i + 18), r = q => q.w / 2 + 2.6 + 4.5 * aciq(q.z) + .8 * Math.sin(q.d * .3); torpaq(s, [...a.map(q => kes(q, 1, r(q))), ...a.map(q => kes(q, -1, r(q))).reverse()], { col: '#a7a294', yum: 1.8, yol: .3 }); }
-  axin(s, A); daslar(s, A); yasil(s, A);
+  yataq(s, A); axin(s, A); daslar(s, A); yasil(s, A);
   /* körpü yanında daş hörgülü kanal */ const D = new Das(); let v = 0; for (let i = 0; i + 4 < A.length; i += 4) { const a = A[i], b = A[i + 4], m = A[i + 2], d = C.roadDist(m.x, m.z).d; if (d > 11 || d < 3.2) continue; v = 1; for (const e of [-1, 1]) D.divar(kes(a, e, a.w / 2 + .5), kes(b, e, b.w / 2 + .5), [.75, .75], .45); } if (v) D.bitir(s);
 }

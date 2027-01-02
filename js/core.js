@@ -4,6 +4,8 @@ import * as THREE from 'three';
 
 export const LAT0 = 38.9083, LON0 = 46.0236;
 export const MOBILE = matchMedia('(pointer:coarse)').matches || innerWidth < 760;
+/** tam foto tekstura və qatlı material: kompüter və planşet (qısa tərəfi 700 px-dən böyük) */
+export const HI = !MOBILE || Math.min(screen.width, screen.height) >= 700;
 
 /** yüngül rejim: telefon əvvəlki açılışda yarımçıq qalıbsa özü yandırılır */
 /* Yüngül rejim yalnız real çöküşdən sonra və 1 gün müddətinə (əvvəl həmişəlik qalırdı: telefon bir dəfə ilişəndə oyun bir daha tam keyfiyyətə qayıtmırdı). */
@@ -103,7 +105,7 @@ export function blendEdges() {
 /** Duzdağ oteli kompleksi: 160 m tora sığmayan terras üçün 800 m-lik 12.5 m zona. Hündürlüyünü ümumi relyefdən alır, sonra duzdag.js hamarlayır */
 export function kicik() { const g = Object.assign(grid('z12', -60000, -41440, 12.5, 65, .1), { zi: 12, kic: true }); for (let j = 0; j < g.n; j++) for (let i = 0; i < g.n; i++) g.H[j * g.n + i] = tri(REG, g.x0 + i * g.cell, g.z0 + j * g.cell); RAY.push(g); ZONES.push(g); }
 export const inGrid = (g, x, z) => x > g.x0 && z > g.z0 && x < g.x0 + g.size && z < g.z0 + g.size;
-export const gridAt = (x, z) => inGrid(ORD, x, z) ? ORD : inGrid(CITY, x, z) ? CITY : inGrid(BIL, x, z) ? BIL : inGrid(ASA, x, z) ? ASA : inGrid(REG, x, z) ? RAY.find(g => inGrid(g, x, z)) || REG : OUT;
+export const gridAt = (x, z) => inGrid(ORD, x, z) ? ORD : inGrid(CITY, x, z) ? CITY : inGrid(BIL, x, z) ? RAY.find(g => g.ic === 'bil' && inGrid(g, x, z)) || BIL : inGrid(ASA, x, z) ? ASA : inGrid(REG, x, z) ? RAY.find(g => inGrid(g, x, z)) || REG : OUT;
 export const ground = (x, z) => tri(gridAt(x, z), x, z);
 export function normalAt(x, z, e = 4) {
   return new THREE.Vector3(ground(x - e, z) - ground(x + e, z), 2 * e, ground(x, z - e) - ground(x, z + e)).normalize();

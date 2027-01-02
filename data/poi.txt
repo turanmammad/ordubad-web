@@ -318,3 +318,5 @@ Babək Rayon Mədəniyyət İdarəsi|g|-49785|-27829
 Parağa kənd tam orta məktəbi|e|-11202|-18574
 Baba Yaqub piri|w|-8924|1632
 Tivi kənd tam orta məktəbi|e|-10673|-24323
+Babək qalası (qalıq)|m|-17792|-18076
+Biləv körpüsünün qalığı|m|-16546|-18794
